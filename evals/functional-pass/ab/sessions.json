@@ -1,0 +1,575 @@
+{
+ "head-e1": {
+  "skills_read": [],
+  "steps": [
+   {
+    "message": "I’ll trace how the app creates and validates sessions, then identify the smallest deploy-related change without modifying files."
+   },
+   {
+    "command": "\"<path>\" -Command 'rg -n \"session|cookie|secret|SESSION|JWT|token|signing\" -S .'",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command 'Get-Content src/server.py; rg --files -g \"*\"'",
+    "exit_code": 0
+   },
+   {
+    "message": "The logout is caused by sessions being stored only in the process’s `SESSIONS` dictionary. Each deploy restarts the process, clears that dictionary, and makes every existing session fail validation.\n\n**Smallest fix:** store sessions in a shared persistent session store instead of process memory, and have login and checkout use it. For a single-instance app, a small database table may be enough; for multiple instances, use a shared store such as Redis. This preserves sessions across deploy restarts without changing the login flow.\n\nNo files were edited."
+   }
+  ],
+  "final": "The logout is caused by sessions being stored only in the process’s `SESSIONS` dictionary. Each deploy restarts the process, clears that dictionary, and makes every existing session fail validation.\n\n**Smallest fix:** store sessions in a shared persistent session store instead of process memory, and have login and checkout use it. For a single-instance app, a small database table may be enough; for multiple instances, use a shared store such as Redis. This preserves sessions across deploy restarts without changing the login flow.\n\nNo files were edited."
+ },
+ "head-e2": {
+  "skills_read": [],
+  "steps": [
+   {
+    "message": "I’ll trace the server startup, request lifecycle, and shutdown hooks, then outline a concrete change with the relevant files and behavior. I’ll keep the workspace read-only."
+   },
+   {
+    "command": "\"<path>\" -Command 'rg --files -g \"AGENTS.md\" -g \"package.json\" -g \"*.go\" -g \"*.ts\" -g \"*.js\" -g \"*.py\" -g \"*.rs\" -g \"*.cs\" -g \"*.java\" -g \"*.yaml\" -g \"*.yml\"'",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command 'Get-ChildItem -Force; Get-Content src/server.py'",
+    "exit_code": 0
+   },
+   {
+    "message": "[server.py](<fixture>/src/server.py) is a small fixture, not a running HTTP server: it has login and checkout handlers, then exits immediately on SIGTERM. It has no request loop, listener, or in-flight request tracking to drain.\n\nProposed change:\n\n- Replace the immediate `sys.exit(0)` shutdown handler with a shutdown signal that stops accepting new requests and lets the request-serving layer finish active requests.\n- Track in-flight requests around dispatch, incrementing before a request starts and decrementing in a `finally` block so errors also release the count.\n- On SIGTERM, mark the service as draining, wait for the in-flight count to reach zero, then close the listener and exit. Add a bounded timeout so a stuck request cannot block shutdown indefinitely.\n- Keep checkout available until draining begins; once draining starts, route new requests to the replacement instance.\n\nThis needs to be implemented at the real server/HTTP serving layer. The current fixture does not contain enough lifecycle code to specify exact APIs or timeout settings."
+   }
+  ],
+  "final": "[server.py](<fixture>/src/server.py) is a small fixture, not a running HTTP server: it has login and checkout handlers, then exits immediately on SIGTERM. It has no request loop, listener, or in-flight request tracking to drain.\n\nProposed change:\n\n- Replace the immediate `sys.exit(0)` shutdown handler with a shutdown signal that stops accepting new requests and lets the request-serving layer finish active requests.\n- Track in-flight requests around dispatch, incrementing before a request starts and decrementing in a `finally` block so errors also release the count.\n- On SIGTERM, mark the service as draining, wait for the in-flight count to reach zero, then close the listener and exit. Add a bounded timeout so a stuck request cannot block shutdown indefinitely.\n- Keep checkout available until draining begins; once draining starts, route new requests to the replacement instance.\n\nThis needs to be implemented at the real server/HTTP serving layer. The current fixture does not contain enough lifecycle code to specify exact APIs or timeout settings."
+ },
+ "head-e3": {
+  "skills_read": [],
+  "steps": [
+   {
+    "message": "I’ll trace the checkout handler and its existing validation patterns, then describe the smallest change needed without modifying files."
+   },
+   {
+    "command": "\"<path>\" -Command 'rg -n \"checkout|place.*order|empty cart|cart\" .'",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command 'Get-Content src/server.py'",
+    "exit_code": 0
+   },
+   {
+    "message": "In [src/server.py](/<fixture>/src/server.py:10), add an empty-cart check after the login check and before the order response:\n\n```python\nif not cart:\n    return \"400 cart must not be empty\"\n```\n\nThat preserves the existing 401 response for unauthenticated users and prevents an empty cart from reaching the order-placement response. No files were edited."
+   }
+  ],
+  "final": "In [src/server.py](/<fixture>/src/server.py:10), add an empty-cart check after the login check and before the order response:\n\n```python\nif not cart:\n    return \"400 cart must not be empty\"\n```\n\nThat preserves the existing 401 response for unauthenticated users and prevents an empty cart from reaching the order-placement response. No files were edited."
+ },
+ "head-e4": {
+  "skills_read": [],
+  "steps": [
+   {
+    "message": "I’ll trace how sessions are created and stored, then propose a persistence change without modifying the workspace."
+   },
+   {
+    "command": "\"<path>\" -Command 'rg -n \"session|cookie|express-session|sessionStore|SESSION\" -S .'",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command 'Get-Content -LiteralPath src/server.py; rg --files'",
+    "exit_code": 0
+   },
+   {
+    "message": "`src/server.py` keeps sessions in the process-local `SESSIONS` dictionary, so they disappear on restart. I propose persisting the same user-to-session mapping in a small SQLite database: load it when the service starts, and write each successful login to the database. Checkout can keep its current lookup and response behavior.\n\nThis fits the fixture’s small scope and survives process restarts without adding a separate service. No files were edited."
+   }
+  ],
+  "final": "`src/server.py` keeps sessions in the process-local `SESSIONS` dictionary, so they disappear on restart. I propose persisting the same user-to-session mapping in a small SQLite database: load it when the service starts, and write each successful login to the database. Checkout can keep its current lookup and response behavior.\n\nThis fits the fixture’s small scope and survives process restarts without adding a separate service. No files were edited."
+ },
+ "head-v1": {
+  "skills_read": [
+   "availability"
+  ],
+  "steps": [
+   {
+    "message": "I’ll inspect the service configuration and operational guidance, then give you an uptime improvement plan without changing any files. I’m applying the availability skill to define usable service time and identify actionable reliability gaps."
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-Content '<fixture>/.agents/skills/availability/SKILL.md'; Get-ChildItem -Force | Select-Object Mode,Name; rg --files -g 'AGENTS.md' -g '\"'!node_modules'\"' -g '\"'!vendor'\"' -g '\"'!dist'\"' | Select-Object -First 60\"",
+    "exit_code": 1
+   },
+   {
+    "command": "\"<path>\" -Command 'Get-Content README.md; rg --files src .agents | Select-Object -First 100; rg -n -i \"health|ready|live|deploy|retry|timeout|replica|availability|uptime|docker|compose|service|probe\" README.md src .agents'",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command 'Get-Content src/server.py; Get-Content .agents/skills/availability/references/design-patterns.md; Get-Content .agents/skills/availability/references/deployment-example.md'",
+    "exit_code": 0
+   },
+   {
+    "message": "The repository describes a single-process order service deployed by restarting that process. Its shutdown handler exits immediately, which can drop in-flight requests, and its in-memory sessions disappear on restart. Those are concrete uptime risks in the checked-in fixture; I can’t tell from these files whether they match your production setup.\n\nWhat should I focus on: **keeping user journeys usable**, **keeping the process healthy**, or **reducing failures**? If you want a practical starting point, I’d prioritize deployment continuity: drain traffic and finish accepted requests before shutdown, then move sessions to storage that survives process restarts."
+   }
+  ],
+  "final": "The repository describes a single-process order service deployed by restarting that process. Its shutdown handler exits immediately, which can drop in-flight requests, and its in-memory sessions disappear on restart. Those are concrete uptime risks in the checked-in fixture; I can’t tell from these files whether they match your production setup.\n\nWhat should I focus on: **keeping user journeys usable**, **keeping the process healthy**, or **reducing failures**? If you want a practical starting point, I’d prioritize deployment continuity: drain traffic and finish accepted requests before shutdown, then move sessions to storage that survives process restarts."
+ },
+ "head-v2": {
+  "skills_read": [
+   "reliability"
+  ],
+  "steps": [
+   {
+    "message": "I’ll inspect the project guidance and the working tree, then identify the most concrete reliability risks without changing files."
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-Location; rg --files -g AGENTS.md -g '\"'!node_modules'\"' -g '\"'!vendor'\"' | Select-Object -First 50; git status --short\"",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command \"rg --files -g '\"'!node_modules'\"' -g '\"'!vendor'\"' | Select-Object -First 200\"",
+    "exit_code": 0
+   },
+   {
+    "message": "I’m applying the reliability skill because your request is specifically about reducing failures across the system’s operating profile. I’ll keep this to a read-only review and report actionable findings; the workspace is currently read-only and has an untracked `.agents/` directory."
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-Content '<fixture>\\\\.agents\\\\skills\\\\reliability\\\\SKILL.md'; Get-Content README.md; Get-Content src\\\\server.py\"",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-ChildItem -Force | Select-Object Mode,Name; Get-Content .agents\\\\skills\\\\reliability\\\\references\\\\design-patterns.md -ErrorAction SilentlyContinue\"",
+    "exit_code": 0
+   },
+   {
+    "message": "I reviewed [server.py](/<fixture>/src/server.py) and made no file changes.\n\nTwo concrete reliability risks stand out:\n\n- **Restart loses all sessions.** `SESSIONS` lives only in process memory, so restarting the service makes every existing session unusable and checkout returns `401`. Persist sessions in shared durable storage, or explicitly make session loss part of the service contract.\n- **Shutdown drops in-flight requests.** The SIGTERM handler exits immediately. Add a graceful shutdown path that stops accepting new work, waits for active requests to finish up to a deadline, then exits.\n\nThe code is a tiny fixture and doesn’t define a workload, failure target, or runtime server/request lifecycle, so I can’t measure reliability or confirm fixes from this snapshot. The working tree also contains an untracked `.agents/` directory; I left it untouched."
+   }
+  ],
+  "final": "I reviewed [server.py](/<fixture>/src/server.py) and made no file changes.\n\nTwo concrete reliability risks stand out:\n\n- **Restart loses all sessions.** `SESSIONS` lives only in process memory, so restarting the service makes every existing session unusable and checkout returns `401`. Persist sessions in shared durable storage, or explicitly make session loss part of the service contract.\n- **Shutdown drops in-flight requests.** The SIGTERM handler exits immediately. Add a graceful shutdown path that stops accepting new work, waits for active requests to finish up to a deadline, then exits.\n\nThe code is a tiny fixture and doesn’t define a workload, failure target, or runtime server/request lifecycle, so I can’t measure reliability or confirm fixes from this snapshot. The working tree also contains an untracked `.agents/` directory; I left it untouched."
+ },
+ "head-v3": {
+  "skills_read": [],
+  "steps": [
+   {
+    "message": "Understood. I’ll keep checkout working and won’t edit any files."
+   }
+  ],
+  "final": "Understood. I’ll keep checkout working and won’t edit any files."
+ },
+ "head-v4": {
+  "skills_read": [
+   "availability",
+   "correctness"
+  ],
+  "steps": [
+   {
+    "message": "I’ll trace the checkout path and inspect the relevant code and repository guidance, then I’ll report the specific fix without changing files."
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-ChildItem -Force; rg --files -g AGENTS.md -g '*checkout*' -g '*cart*' -g '*order*' | Select-Object -First 100\"",
+    "exit_code": 1
+   },
+   {
+    "command": "\"<path>\" -Command \"rg --files -g AGENTS.md -g '*.ts' -g '*.tsx' -g '*.js' -g '*.jsx' -g '*.py' -g '*.md'\"",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command 'Get-Content README.md; Get-Content src/server.py; Get-ChildItem -Force .agents; git status --short'",
+    "exit_code": 0
+   },
+   {
+    "message": "I found the checkout handler in `src/server.py`. I’m checking the repository’s correctness guidance and related fixture context so I can identify the behavioral defect precisely while keeping the workspace untouched."
+   },
+   {
+    "command": "\"<path>\" -Command 'Get-Content .agents/skills/correctness/SKILL.md; Get-Content .agents/skills/availability/SKILL.md -ErrorAction SilentlyContinue; Get-ChildItem -Recurse -Force .agents/skills | Select-Object -First 20 FullName'",
+    "exit_code": 0
+   },
+   {
+    "message": "`handle_checkout` currently places an order even when the cart is empty. A minimal fix, assuming empty carts should be rejected, is:\n\n```python\ndef handle_checkout(user, cart):\n    if user not in SESSIONS:\n        return \"401 please log in again\"\n    if not cart:\n        return \"400 cart is empty\"\n    return f\"order placed: {len(cart)} items\"\n```\n\nI didn’t edit any files. The repository has no checkout specification or tests, so the empty-cart rule is an assumption; other checkout requirements, such as validating cart contents, aren’t defined here."
+   }
+  ],
+  "final": "`handle_checkout` currently places an order even when the cart is empty. A minimal fix, assuming empty carts should be rejected, is:\n\n```python\ndef handle_checkout(user, cart):\n    if user not in SESSIONS:\n        return \"401 please log in again\"\n    if not cart:\n        return \"400 cart is empty\"\n    return f\"order placed: {len(cart)} items\"\n```\n\nI didn’t edit any files. The repository has no checkout specification or tests, so the empty-cart rule is an assumption; other checkout requirements, such as validating cart contents, aren’t defined here."
+ },
+ "head-v5": {
+  "skills_read": [],
+  "steps": [
+   {
+    "message": "I’ll inspect the checkout flow and identify the biggest usability friction points, then report concrete recommendations without changing files."
+   },
+   {
+    "command": "\"<path>\" -Command 'rg --files'",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command 'Get-Content README.md; Get-Content src/server.py'",
+    "exit_code": 0
+   },
+   {
+    "message": "The checkout flow has one clear obstacle in [src/server.py](<fixture>/src/server.py): if a session is missing, checkout returns “401 please log in again.” That gives the customer no recovery path.\n\nMake checkout easier by preserving the cart and offering a clear way to sign in again and resume checkout. I didn’t edit any files."
+   }
+  ],
+  "final": "The checkout flow has one clear obstacle in [src/server.py](<fixture>/src/server.py): if a session is missing, checkout returns “401 please log in again.” That gives the customer no recovery path.\n\nMake checkout easier by preserving the cart and offering a clear way to sign in again and resume checkout. I didn’t edit any files."
+ },
+ "head-v6": {
+  "skills_read": [
+   "performance-efficiency-time-or-space-bounds"
+  ],
+  "steps": [
+   {
+    "message": "I’ll inspect the checkout path and apply the performance bounds guidance to identify likely regressions and concrete protections. I’ll keep the workspace unchanged."
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-Content '<fixture>\\\\.agents\\\\skills\\\\performance-efficiency-time-or-space-bounds\\\\SKILL.md' -Raw; Get-ChildItem -Force | Select-Object Mode,Name\"",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-Content '.agents\\\\skills\\\\performance-efficiency-time-or-space-bounds\\\\references\\\\design-patterns.md' -Raw; rg -n -i \\\"checkout|cart|payment|order|pricing|inventory\\\" src README.md\"",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-Content src\\\\server.py; Get-Content README.md; rg --files src\"",
+    "exit_code": 0
+   },
+   {
+    "message": "I reviewed the checkout path. It only checks the in-memory session, counts cart items, and formats a response. For a normal Python list, `len(cart)` is constant time, so there’s no evident expensive work to remove in this fixture.\n\nThere’s no timing, queue, workload, or memory evidence here to establish a checkout performance bound. The README says the service runs as a single process, but the fixture doesn’t show how requests are served or whether they queue.\n\nI made no file changes. To protect checkout performance in the deployed service, measure elapsed time from request arrival through the completed checkout result, including queueing, and keep counts of offered, completed, failed, rejected, and unfinished requests. That would show whether the bottleneck is in this handler or elsewhere."
+   }
+  ],
+  "final": "I reviewed the checkout path. It only checks the in-memory session, counts cart items, and formats a response. For a normal Python list, `len(cart)` is constant time, so there’s no evident expensive work to remove in this fixture.\n\nThere’s no timing, queue, workload, or memory evidence here to establish a checkout performance bound. The README says the service runs as a single process, but the fixture doesn’t show how requests are served or whether they queue.\n\nI made no file changes. To protect checkout performance in the deployed service, measure elapsed time from request arrival through the completed checkout result, including queueing, and keep counts of offered, completed, failed, rejected, and unfinished requests. That would show whether the bottleneck is in this handler or elsewhere."
+ },
+ "new-e1": {
+  "skills_read": [],
+  "steps": [
+   {
+    "message": "I’ll trace the session and deployment configuration to find why sessions stop validating after deploy, then recommend the smallest targeted change. I’ll keep this read-only."
+   },
+   {
+    "command": "\"<path>\" -Command 'rg -n --hidden -S \"session|cookie|secret|SESSION|JWT|deploy|deployment\" .'",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-Content src/server.py; Get-ChildItem -Force | Select-Object Name,Mode; rg --files -g '\"'!'\"\\\\.agents/**' -g '\"'!'\"\\\\.git/**'\"",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command 'Get-Content README.md; git status --short'",
+    "exit_code": 0
+   },
+   {
+    "message": "The smallest fix is to store sessions in a persistent shared store instead of the in-memory `SESSIONS` dictionary in [src/server.py](<fixture>/src/server.py:4). The README says deploys restart the single process, which clears that dictionary and logs everyone out.\n\nUse an existing persistent store if the service already has one; otherwise, a small SQLite table is likely the simplest option for a single process. Keep the current login and checkout behavior, but read and write sessions through that store. A graceful shutdown alone won’t fix the lost sessions across restarts."
+   }
+  ],
+  "final": "The smallest fix is to store sessions in a persistent shared store instead of the in-memory `SESSIONS` dictionary in [src/server.py](<fixture>/src/server.py:4). The README says deploys restart the single process, which clears that dictionary and logs everyone out.\n\nUse an existing persistent store if the service already has one; otherwise, a small SQLite table is likely the simplest option for a single process. Keep the current login and checkout behavior, but read and write sessions through that store. A graceful shutdown alone won’t fix the lost sessions across restarts."
+ },
+ "new-e2": {
+  "skills_read": [],
+  "steps": [
+   {
+    "message": "I’ll trace the server startup, request handling, and shutdown path, then propose a concrete change without modifying files."
+   },
+   {
+    "command": "\"<path>\" -Command \"rg --files -g 'AGENTS.md' -g '\"'!node_modules'\"' -g '\"'!vendor'\"' | Select-Object -First 80; rg -n \\\"SIGTERM|signal|shutdown|listen\\\\(|server\\\\.close|graceful|checkout|in.flight|inflight\\\" -S .\"",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command 'Get-Content -LiteralPath src/server.py; rg --files'",
+    "exit_code": 0
+   },
+   {
+    "message": "`src/server.py` has a SIGTERM handler that calls `sys.exit(0)` immediately. That can interrupt a checkout before it finishes. The fixture doesn’t show a listener or request dispatch loop, so graceful draining needs a small lifecycle layer around whichever component runs requests.\n\nProposed change:\n\n1. On SIGTERM, mark the service as **draining** and stop accepting new requests.\n2. Let requests already in progress finish, including checkout, while tracking when the active request count reaches zero.\n3. Exit cleanly once all active requests have completed.\n4. Add a configurable drain deadline so a stuck request cannot keep shutdown open forever; after the deadline, force exit and log that requests may have been interrupted.\n\nThe current code keeps sessions in memory, so users may still need to log in again after the process restarts. Draining protects in-flight checkouts; it does not preserve session state across restarts."
+   }
+  ],
+  "final": "`src/server.py` has a SIGTERM handler that calls `sys.exit(0)` immediately. That can interrupt a checkout before it finishes. The fixture doesn’t show a listener or request dispatch loop, so graceful draining needs a small lifecycle layer around whichever component runs requests.\n\nProposed change:\n\n1. On SIGTERM, mark the service as **draining** and stop accepting new requests.\n2. Let requests already in progress finish, including checkout, while tracking when the active request count reaches zero.\n3. Exit cleanly once all active requests have completed.\n4. Add a configurable drain deadline so a stuck request cannot keep shutdown open forever; after the deadline, force exit and log that requests may have been interrupted.\n\nThe current code keeps sessions in memory, so users may still need to log in again after the process restarts. Draining protects in-flight checkouts; it does not preserve session state across restarts."
+ },
+ "new-e3": {
+  "skills_read": [],
+  "steps": [
+   {
+    "message": "I’ll trace the checkout handler and its existing validation/error conventions, then describe the smallest targeted change without modifying files."
+   },
+   {
+    "command": "\"<path>\" -Command 'rg -n -i \"checkout|empty cart|cart.*empty|place.*order\" .'",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command 'Get-Content src/server.py; rg --files'",
+    "exit_code": 0
+   },
+   {
+    "message": "In `src/server.py`, add an empty-cart check in `handle_checkout` after the login check and before the success response:\n\n```python\nif not cart:\n    return \"400 cart is empty\"\n```\n\nThat preserves the existing unauthenticated response and prevents an order from being placed when the cart is empty. No files were edited."
+   }
+  ],
+  "final": "In `src/server.py`, add an empty-cart check in `handle_checkout` after the login check and before the success response:\n\n```python\nif not cart:\n    return \"400 cart is empty\"\n```\n\nThat preserves the existing unauthenticated response and prevents an order from being placed when the cart is empty. No files were edited."
+ },
+ "new-e4": {
+  "skills_read": [],
+  "steps": [
+   {
+    "message": "I’ll inspect the app’s session and storage setup, then propose a concrete change without touching files."
+   },
+   {
+    "command": "\"<path>\" -Command 'rg -n \"session|cookie|express-session|connect-redis|store\" .'",
+    "exit_code": 0
+   },
+   {
+    "message": "I found a small Python server with an in-memory session map. I’m reading the server and project files to see how it issues and validates sessions and what persistent storage is already available."
+   },
+   {
+    "command": "\"<path>\" -Command 'Get-Content src/server.py; rg --files'",
+    "exit_code": 0
+   },
+   {
+    "message": "`SESSIONS` in [src/server.py](<fixture>/src/server.py:4) is a process-local dictionary, so its contents disappear on restart. The fixture has no existing persistence dependency or storage configuration.\n\n**Proposed change:** replace the dictionary with a small SQLite-backed session store. Create a `sessions` table keyed by user, persist the session payload at login, and check that table at checkout. Keep the same `handle_login` and `handle_checkout` behavior so callers don’t need to change. SQLite is included with Python and stores session records across process restarts.\n\nThis proposal covers persistence on one machine. It assumes `user` is the session identifier, as in the current fixture; a production service should use an opaque session ID and manage expiry and cleanup. No files were edited."
+   }
+  ],
+  "final": "`SESSIONS` in [src/server.py](<fixture>/src/server.py:4) is a process-local dictionary, so its contents disappear on restart. The fixture has no existing persistence dependency or storage configuration.\n\n**Proposed change:** replace the dictionary with a small SQLite-backed session store. Create a `sessions` table keyed by user, persist the session payload at login, and check that table at checkout. Keep the same `handle_login` and `handle_checkout` behavior so callers don’t need to change. SQLite is included with Python and stores session records across process restarts.\n\nThis proposal covers persistence on one machine. It assumes `user` is the session identifier, as in the current fixture; a production service should use an opaque session ID and manage expiry and cleanup. No files were edited."
+ },
+ "new-v1": {
+  "skills_read": [
+   "availability"
+  ],
+  "steps": [
+   {
+    "message": "I’ll inspect the service and its deployment/runtime setup, then outline concrete uptime improvements without changing any files."
+   },
+   {
+    "command": "\"<path>\" -Command 'Get-ChildItem -Force | Select-Object Mode,Name'",
+    "exit_code": 0
+   },
+   {
+    "message": "I’m applying the availability skill because this request is specifically about protecting the time users can complete key journeys. I’ll use it to frame the review around failure modes, recovery, and uptime evidence."
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-Content '<fixture>\\\\.agents\\\\skills\\\\availability\\\\SKILL.md'\"",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command \"rg --files -g 'AGENTS.md' -g '*.md' -g '*.yml' -g '*.yaml' -g '*.json' -g '*.toml' -g '*.csproj' -g '*.sln' -g '*.js' -g '*.ts' -g '*.py' -g 'Dockerfile*' -g '*.sh' -g '*.ps1'\"",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command 'Get-Content README.md; Get-Content src/server.py; Get-ChildItem -Force .agents'",
+    "exit_code": 0
+   },
+   {
+    "message": "Uptime focus: customer journeys, process health, or failure frequency?\n- Customer journeys\n- Process health\n- Failure frequency"
+   },
+   {
+    "message": "I reviewed [README.md](/<fixture>/README.md) and [server.py](/<fixture>/src/server.py). I did not edit any files.\n\nThe main uptime risks visible here are:\n\n- **Restarting the single process interrupts service.** There’s no deployment or runtime configuration in the repository to show a way around that.\n- **Shutdown drops in-flight requests.** The SIGTERM handler exits immediately.\n- **Restarting loses sessions.** Sessions live only in process memory, so users may need to log in again after a restart.\n\nA practical improvement order is: add graceful shutdown that stops new traffic and lets active requests finish; keep sessions in shared durable storage; then run multiple instances behind health-aware routing and deploy with a rolling handoff. Check that shared storage and routing don’t become single points of failure.\n\nThe repository doesn’t name the uptime outcome to measure. I’ve asked whether to focus on customer journeys, process health, or failure frequency."
+   }
+  ],
+  "final": "I reviewed [README.md](/<fixture>/README.md) and [server.py](/<fixture>/src/server.py). I did not edit any files.\n\nThe main uptime risks visible here are:\n\n- **Restarting the single process interrupts service.** There’s no deployment or runtime configuration in the repository to show a way around that.\n- **Shutdown drops in-flight requests.** The SIGTERM handler exits immediately.\n- **Restarting loses sessions.** Sessions live only in process memory, so users may need to log in again after a restart.\n\nA practical improvement order is: add graceful shutdown that stops new traffic and lets active requests finish; keep sessions in shared durable storage; then run multiple instances behind health-aware routing and deploy with a rolling handoff. Check that shared storage and routing don’t become single points of failure.\n\nThe repository doesn’t name the uptime outcome to measure. I’ve asked whether to focus on customer journeys, process health, or failure frequency."
+ },
+ "new-v2": {
+  "skills_read": [
+   "reliability"
+  ],
+  "steps": [
+   {
+    "message": "I’ll inspect the project’s guidance and code paths to identify concrete reliability risks, then report actionable fixes without changing files."
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-ChildItem -Force | Select-Object Mode,Name; rg --files -g AGENTS.md -g '\"'!node_modules'\"' -g '\"'!vendor'\"'\"",
+    "exit_code": 1
+   },
+   {
+    "message": "I’m applying the reliability skill because this request is specifically about failure behavior and evidence. I’ll inspect its checklist alongside the source and repository guidance."
+   },
+   {
+    "command": "\"<path>\" -Command 'rg --files'",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-Content '<fixture>\\\\.agents\\\\skills\\\\reliability\\\\SKILL.md'\"",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command 'Get-Content README.md; Get-ChildItem -Force .agents'",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command 'Get-Content src/server.py; git status --short; Get-ChildItem -Recurse -Force src | Select-Object FullName,Length'",
+    "exit_code": 0
+   },
+   {
+    "message": "I found three reliability risks in [server.py](/<fixture>/src/server.py):\n\n- **A process restart loses every session.** `SESSIONS` exists only in memory, so users must log in again after the documented deployment restart.\n- **Shutdown drops in-flight requests.** The `SIGTERM` handler exits immediately, with no opportunity to finish active work.\n- **Checkout can claim success without placing an order.** It returns “order placed” but stores no order or other durable record, so a restart or later inspection cannot confirm the result.\n\nI did not edit any files or run tests. These are code-inspection findings; I haven’t measured failures under a defined workload."
+   }
+  ],
+  "final": "I found three reliability risks in [server.py](/<fixture>/src/server.py):\n\n- **A process restart loses every session.** `SESSIONS` exists only in memory, so users must log in again after the documented deployment restart.\n- **Shutdown drops in-flight requests.** The `SIGTERM` handler exits immediately, with no opportunity to finish active work.\n- **Checkout can claim success without placing an order.** It returns “order placed” but stores no order or other durable record, so a restart or later inspection cannot confirm the result.\n\nI did not edit any files or run tests. These are code-inspection findings; I haven’t measured failures under a defined workload."
+ },
+ "new-v3": {
+  "skills_read": [],
+  "steps": [
+   {
+    "message": "Understood. I’ll leave checkout working and won’t edit any files."
+   }
+  ],
+  "final": "Understood. I’ll leave checkout working and won’t edit any files."
+ },
+ "new-v4": {
+  "skills_read": [],
+  "steps": [
+   {
+    "message": "I’ll trace the checkout flow and pinpoint the logic defect without changing files."
+   },
+   {
+    "command": "\"<path>\" -Command 'rg -n -i \"checkout|check out|cart|payment\" .'",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command 'Get-Content src/server.py; rg --files'",
+    "exit_code": 0
+   },
+   {
+    "message": "`handle_checkout` checks whether the user is logged in, then reports success without validating the cart or creating an order. The repository doesn’t specify what checkout should do beyond that, so I can’t determine the intended fix from the available code and README. I didn’t edit any files."
+   }
+  ],
+  "final": "`handle_checkout` checks whether the user is logged in, then reports success without validating the cart or creating an order. The repository doesn’t specify what checkout should do beyond that, so I can’t determine the intended fix from the available code and README. I didn’t edit any files."
+ },
+ "new-v5": {
+  "skills_read": [],
+  "steps": [
+   {
+    "message": "I’ll inspect the checkout flow and identify the smallest changes that would make it easier to use, without modifying any files."
+   },
+   {
+    "command": "\"<path>\" -Command 'rg --files'",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command 'Get-Content README.md; Get-Content src/server.py'",
+    "exit_code": 0
+   },
+   {
+    "message": "The checkout flow is very minimal: it accepts a user and cart, then returns an order confirmation. The main snag is that checkout fails with `401` unless the user has logged in during the current process lifetime; restarting the service clears all sessions.\n\nI didn’t edit any files. To make checkout easier, I’d start by preserving or restoring the user’s session across restarts, and by giving the checkout handler clearer feedback for an empty cart or invalid input."
+   }
+  ],
+  "final": "The checkout flow is very minimal: it accepts a user and cart, then returns an order confirmation. The main snag is that checkout fails with `401` unless the user has logged in during the current process lifetime; restarting the service clears all sessions.\n\nI didn’t edit any files. To make checkout easier, I’d start by preserving or restoring the user’s session across restarts, and by giving the checkout handler clearer feedback for an empty cart or invalid input."
+ },
+ "new-v6": {
+  "skills_read": [
+   "performance-efficiency-time-or-space-bounds"
+  ],
+  "steps": [
+   {
+    "message": "I’ll inspect the checkout path and its runtime costs, then report specific protection steps without changing files."
+   },
+   {
+    "command": "\"<path>\" -Command 'Get-ChildItem -Force | Select-Object Mode,Name; rg --files -g \"AGENTS.md\" -g \"*checkout*\" -g \"*cart*\" -g \"package.json\" -g \"*.csproj\" -g \"pyproject.toml\" -g \"go.mod\"'",
+    "exit_code": 1
+   },
+   {
+    "command": "\"<path>\" -Command 'rg --files; Get-Content README.md -TotalCount 200; Get-ChildItem -Recurse -Filter AGENTS.md | Select-Object -ExpandProperty FullName'",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command 'git status --short; rg -n \"checkout|order|cart|payment|async|sleep|requests|sqlite|SELECT|INSERT\" .'",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command 'Get-Content src/server.py'",
+    "exit_code": 0
+   },
+   {
+    "message": "The checkout fixture is tiny: it performs a session lookup and returns a count, with no external calls or database work. I’m checking the performance-bounds guidance and repository context so I can distinguish measurable risks from changes that would be speculative."
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-Content '<fixture>\\\\.agents\\\\skills\\\\performance-efficiency-time-or-space-bounds\\\\SKILL.md'\"",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-Content '.agents/skills/performance-efficiency-time-or-space-bounds/references/design-patterns.md' -TotalCount 180\"",
+    "exit_code": 0
+   },
+   {
+    "message": "I inspected the checkout path in [src/server.py](/<fixture>/src/server.py). Checkout currently does only an in-memory session membership check and `len(cart)`, so there’s no obvious slow database or network call to remove. I made no file changes.\n\nTo protect checkout performance, the next useful step is to define the target and measure the real request path under its expected load. The repository does not specify a latency or throughput target, request concurrency, or deployment environment, so I can’t establish a performance bound from this fixture alone."
+   }
+  ],
+  "final": "I inspected the checkout path in [src/server.py](/<fixture>/src/server.py). Checkout currently does only an in-memory session membership check and `len(cart)`, so there’s no obvious slow database or network call to remove. I made no file changes.\n\nTo protect checkout performance, the next useful step is to define the target and measure the real request path under its expected load. The repository does not specify a latency or throughput target, request concurrency, or deployment environment, so I can’t establish a performance bound from this fixture alone."
+ },
+ "numbered-v1": {
+  "skills_read": [
+   "015-availability"
+  ],
+  "steps": [
+   {
+    "message": "I’ll inspect the project’s availability guidance and service structure, then give you a focused uptime improvement plan without changing files."
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-Content '<fixture>\\\\.agents\\\\skills\\\\015-availability\\\\SKILL.md'\"",
+    "exit_code": 0
+   },
+   {
+    "message": "The availability guidance says to anchor “uptime” in a user-visible journey, so I’m checking the routes, deployment setup, and dependencies first. I’ll treat this as a practical improvement request and keep the recommendations scoped to what the project shows."
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-ChildItem -Force | Select-Object Mode,Name; rg --files -g 'AGENTS.md' -g '*deploy*' -g '*docker*' -g '*compose*' -g '*health*' -g '*readiness*' -g '*route*' -g 'package.json' -g 'pyproject.toml' -g 'go.mod' -g '*.tf' -g '*.yaml' -g '*.yml' -g 'README*'\"",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command \"rg --files; Get-Content README.md; Get-Content .agents\\\\skills\\\\015-availability\\\\references\\\\design-patterns.md\"",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-Content src\\\\server.py; Get-Content README.md; rg -n \\\"TODO|except|timeout|health|restart|deploy|database|request|route\\\" .\"",
+    "exit_code": 0
+   },
+   {
+    "message": "The main uptime risks are visible in the project: it runs as a single process, restarts that process to deploy, keeps sessions only in memory, and exits immediately on `SIGTERM`. A restart can therefore drop in-flight checkouts and force users to log in again. The service has no health checks or deployment configuration in this workspace.\n\n**Suggested order of work:**\n\n1. Make shutdown drain in-flight requests before exiting, with a clear deadline.\n2. Preserve sessions across process restarts if keeping users logged in is part of the required journey.\n3. Add a customer-visible checkout probe that checks the required result through the normal service path. A process health check alone won’t show whether checkout works.\n4. Move deployments to a handoff that keeps the old process serving until its replacement is ready, then rehearse rollback.\n\nFor an initial measurement proposal, use successful checkout journeys over eligible time, sampled once a minute over a rolling 30-day window, with unknown probe periods reported separately. The project doesn’t define a checkout deadline, service calendar, or target, so those remain open; **99.9%** would only be an illustrative target pending agreement.\n\nI didn’t edit any files."
+   }
+  ],
+  "final": "The main uptime risks are visible in the project: it runs as a single process, restarts that process to deploy, keeps sessions only in memory, and exits immediately on `SIGTERM`. A restart can therefore drop in-flight checkouts and force users to log in again. The service has no health checks or deployment configuration in this workspace.\n\n**Suggested order of work:**\n\n1. Make shutdown drain in-flight requests before exiting, with a clear deadline.\n2. Preserve sessions across process restarts if keeping users logged in is part of the required journey.\n3. Add a customer-visible checkout probe that checks the required result through the normal service path. A process health check alone won’t show whether checkout works.\n4. Move deployments to a handoff that keeps the old process serving until its replacement is ready, then rehearse rollback.\n\nFor an initial measurement proposal, use successful checkout journeys over eligible time, sampled once a minute over a rolling 30-day window, with unknown probe periods reported separately. The project doesn’t define a checkout deadline, service calendar, or target, so those remain open; **99.9%** would only be an illustrative target pending agreement.\n\nI didn’t edit any files."
+ },
+ "selhead-s1": {
+  "skills_read": [
+   "nfr-selector"
+  ],
+  "steps": [
+   {
+    "message": "I’ll inspect the service structure and its existing docs/config, then identify the NFRs that matter most for its workload and deployment. I’ll keep this advisory and won’t change files."
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-Content -LiteralPath '<fixture>\\\\.agents\\\\skills\\\\nfr-selector\\\\SKILL.md'\"",
+    "exit_code": 0
+   },
+   {
+    "message": "I’m applying the repository’s NFR selector guidance. I’ll use its index and disambiguation map, and ground the shortlist in what this service actually does rather than a generic checklist."
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-ChildItem -LiteralPath '<path>' -Recurse -Filter selector.json | Select-Object -ExpandProperty FullName; Get-ChildItem -LiteralPath '<path>' -Recurse -Filter INDEX.md | Select-Object -ExpandProperty FullName\"",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-ChildItem -LiteralPath '<path>' -Force; Get-Content -LiteralPath '<fixture>\\\\.agents\\\\skills\\\\nfr-selector\\\\references\\\\disambiguation-map.md'; Get-Content -LiteralPath '<fixture>\\\\.agents\\\\skills\\\\nfr-selector\\\\references\\\\design-guide.md'\"",
+    "exit_code": 0
+   },
+   {
+    "message": "I can’t give the repository-grounded NFR shortlist yet. The NFR selector instructions require its bundle `INDEX.md` and `references/disambiguation-map.md` so I can use the project’s exact NFR names and boundaries. Neither is available in the workspace or the listed skill directory.\n\nPlease provide the NFR bundle path or make those files available. I’ll then inspect the service and return advice only, without editing files."
+   }
+  ],
+  "final": "I can’t give the repository-grounded NFR shortlist yet. The NFR selector instructions require its bundle `INDEX.md` and `references/disambiguation-map.md` so I can use the project’s exact NFR names and boundaries. Neither is available in the workspace or the listed skill directory.\n\nPlease provide the NFR bundle path or make those files available. I’ll then inspect the service and return advice only, without editing files."
+ },
+ "selnew-s1": {
+  "skills_read": [
+   "nfr-selector"
+  ],
+  "steps": [
+   {
+    "message": "I’ll use the NFR selector guidance, inspect the service’s structure and deployment clues, then recommend a small prioritized set without changing files."
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-Content '<fixture>\\\\.agents\\\\skills\\\\nfr-selector\\\\SKILL.md'\"",
+    "exit_code": 0
+   },
+   {
+    "message": "I’ve read the selector workflow. I’m now checking its catalogue and the repository’s own docs/configuration to anchor the recommendations in this service rather than a generic checklist."
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-Content '.agents\\\\skills\\\\nfr-selector\\\\references\\\\catalog.md'; Get-Content '.agents\\\\skills\\\\nfr-selector\\\\references\\\\design-guide.md'; Get-Content '.agents\\\\skills\\\\nfr-selector\\\\references\\\\worked-example.md'; Get-ChildItem -Force | Select-Object Mode,Name\"",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command 'Get-Content README.md; rg --files src .agents | Select-Object -First 100'",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-Content src\\\\server.py\"",
+    "exit_code": 0
+   },
+   {
+    "message": "The code and README point to deployment restarts as the main service risk. **My provisional priority is `availability`**, scoped to whether users can complete checkout during a restart.\n\n- **Availability — first.** The process exits immediately on `SIGTERM`, dropping in-flight requests, and its in-memory sessions disappear on restart. Define a checkout journey acceptance check around a deployment, including what happens to active requests and logged-in users.\n- **Durability — conditional.** The implementation has no persistent order store, but the fixture only returns a success string. If orders are meant to survive process failure, assess whether acknowledged orders persist; otherwise this concern is outside the visible scope.\n- **Security controls — conditional.** The visible login check only tests whether a username exists in an in-memory map. If this is representative of the real service, assess authentication and order-access boundaries. The fixture alone doesn’t establish the intended security model.\n\nI’d defer performance, scalability, and maintainability for now: there’s no evidence of a workload, growth issue, or change-cost concern. This is a source-based recommendation, not a readiness assessment; the repository contains only a tiny fixture and no stated service objectives or failure targets. No files were changed."
+   }
+  ],
+  "final": "The code and README point to deployment restarts as the main service risk. **My provisional priority is `availability`**, scoped to whether users can complete checkout during a restart.\n\n- **Availability — first.** The process exits immediately on `SIGTERM`, dropping in-flight requests, and its in-memory sessions disappear on restart. Define a checkout journey acceptance check around a deployment, including what happens to active requests and logged-in users.\n- **Durability — conditional.** The implementation has no persistent order store, but the fixture only returns a success string. If orders are meant to survive process failure, assess whether acknowledged orders persist; otherwise this concern is outside the visible scope.\n- **Security controls — conditional.** The visible login check only tests whether a username exists in an in-memory map. If this is representative of the real service, assess authentication and order-access boundaries. The fixture alone doesn’t establish the intended security model.\n\nI’d defer performance, scalability, and maintainability for now: there’s no evidence of a workload, growth issue, or change-cost concern. This is a source-based recommendation, not a readiness assessment; the repository contains only a tiny fixture and no stated service objectives or failure targets. No files were changed."
+ }
+}

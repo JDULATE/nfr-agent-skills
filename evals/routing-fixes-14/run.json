@@ -1,0 +1,137 @@
+{
+ "date": "2026-12-22",
+ "cli_version": "codex-cli 0.163.0",
+ "model": "gpt-6-luna (CLI default, reported by the non-JSON exec header; reasoning effort none). No override.",
+ "arguments": [
+  "codex",
+  "--no-daemon",
+  "exec",
+  "--ignore-user-config",
+  "--ephemeral",
+  "--skip-git-repo-check",
+  "--sandbox",
+  "read-only",
+  "--config",
+  "approval_policy=\"never\"",
+  "--color",
+  "never",
+  "--json",
+  "--output-last-message",
+  "run-<name>/router-response.json",
+  "-"
+ ],
+ "working_directory": "fresh empty directory outside the repository",
+ "fresh_session": true,
+ "ephemeral": true,
+ "user_config_ignored": true,
+ "answer_key_supplied": false,
+ "skill_bodies_supplied": false,
+ "base_commit": "0ae41e3",
+ "catalog_head_note": "catalog-head.md is byte-identical to git HEAD:evals/routing-catalog.md (LF)",
+ "catalog_after_note": "catalog-after.md is built from the uncommitted ten-description change (tools/build_catalog.py work)",
+ "input_files": {
+  "catalog-head.md": "c2392a8731878768336c8113d9b89585f6316556e76bb87e9d982e418cfd2d1e",
+  "catalog-after.md": "b5ec2869abfcfa4c4e51d9a824736cc15c81cab4a9773494d60624c6adfbabad",
+  "routing-prompts-blind.json": "560d6330d90fa30de5addbed45f11e131a236470bec1f01f4adb602ff1abce66"
+ },
+ "prompts_note": "evals/routing-prompts.json with the held_out field removed; ids and prompt text unchanged; 510 prompts",
+ "stdin_sha256": {
+  "head": "ae953906c103cc807647691586f539bdfa1d121ab5e737b0c8fb4d61b2fbcf97",
+  "after": "f8e1afccca6bab5a6d59b5c470672019e7ee03ca07b4410deeee851516b88daf"
+ },
+ "stdin_layout": "tools/make_stdin.py; the historical layout was not recorded, so this layout is an assumption shared by both arms",
+ "replicates_per_arm": 3,
+ "runs": {
+  "head": {
+   "catalog": "catalog-head.md",
+   "session_id": "01a29f90-f49c-7103-84a6-691abb562a70",
+   "tool_calls": 0,
+   "usage": {
+    "input_tokens": 40586,
+    "cached_input_tokens": 11392,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 9847,
+    "reasoning_output_tokens": 17
+   },
+   "exit_code": 0,
+   "results_sha256": "ba46f48deae468ece072d5c12eb097b16e6ebd69f71a63710d89b98e90b17b6c",
+   "session_transcript_sha256": "b792093dd16ccf51c0fdbbc1bb2e2f568bad6e4837b4492698d1b76cbc51fe6f",
+   "note": "One returned id is corrupted (r-3cda6a03c7b3b3 for r-3cda6a03c6c7b3b3); score_routing.py rejects the file; analyses count that prompt as missing."
+  },
+  "head2": {
+   "catalog": "catalog-head.md",
+   "session_id": "01a29f94-d807-7533-ae16-e606420598a5",
+   "tool_calls": 0,
+   "usage": {
+    "input_tokens": 41048,
+    "cached_input_tokens": 11392,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 9930,
+    "reasoning_output_tokens": 73
+   },
+   "exit_code": 0,
+   "results_sha256": "8ab72995e11c8ed38bd0a035615caec934d50dfa6ed4fd2d8eaca02776f8832c",
+   "session_transcript_sha256": "dc57a2b3fa4cc0e71e9b236f32db963a3524077e2938ee67812b8698e5e3bebc"
+  },
+  "head3": {
+   "catalog": "catalog-head.md",
+   "session_id": "01a29f94-d84e-7e21-bfbe-d506180bd7f5",
+   "tool_calls": 0,
+   "usage": {
+    "input_tokens": 41048,
+    "cached_input_tokens": 11392,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 9873,
+    "reasoning_output_tokens": 33
+   },
+   "exit_code": 0,
+   "results_sha256": "ea008f555e5dea043676c67ee9504e28c260941f38e78c69766ffe7d332baec7",
+   "session_transcript_sha256": "95933b30db876162d12605a5da7c97b29443ca4667cb16089b75c2c477ef6140"
+  },
+  "after": {
+   "catalog": "catalog-after.md",
+   "session_id": "01a29f90-f49c-77b3-9dee-ad3cd4f8924f",
+   "tool_calls": 0,
+   "usage": {
+    "input_tokens": 40298,
+    "cached_input_tokens": 11008,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 10932,
+    "reasoning_output_tokens": 35
+   },
+   "exit_code": 0,
+   "results_sha256": "9c77f264e6bcb09f70d16c0cdceeb1276b9f80171d95df8f28b2cab465f5b5e6",
+   "session_transcript_sha256": "63e5193c740cc04da8afc949da28bb3480c46ccdbc0556aa6a057bc3096eb6c8"
+  },
+  "after2": {
+   "catalog": "catalog-after.md",
+   "session_id": "01a29f94-d855-7693-8e35-362abcdbc492",
+   "tool_calls": 0,
+   "usage": {
+    "input_tokens": 41110,
+    "cached_input_tokens": 11392,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 9882,
+    "reasoning_output_tokens": 71
+   },
+   "exit_code": 0,
+   "results_sha256": "8d1317981e970e88006d097cbcdf60982daf0900a075af65c3038f20d721249c",
+   "session_transcript_sha256": "edab8c5c2febc4b7102617b40467e4baa6e515f5b28fdf39ec85252bd80c5f53"
+  },
+  "after3": {
+   "catalog": "catalog-after.md",
+   "session_id": "01a29f94-d84e-7ea3-90d2-10657c8d3be8",
+   "tool_calls": 0,
+   "usage": {
+    "input_tokens": 41110,
+    "cached_input_tokens": 11392,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 10845,
+    "reasoning_output_tokens": 35
+   },
+   "exit_code": 0,
+   "results_sha256": "a0a2809b48882ee0e92f4551e9762949cf3357eada08172ad25dc20e7a956d16",
+   "session_transcript_sha256": "0690e2de8a4393cc1af58d39e37d137f960367ffad232c94b9f302f4bbf5b32f"
+  }
+ }
+}

@@ -1,0 +1,181 @@
+{
+ "date": "2026-12-22",
+ "purpose": "Replay the exact historical input files of evals/routing-run.json (2026-10-16) on CLI 0.162.1 and 0.163.0",
+ "model": "gpt-6-luna on both CLI versions (non-JSON exec header); historical run did not record a model name",
+ "catalog": {
+  "source": "evals/history/routing-catalog-before-selector.md (== git bc5c716:evals/routing-catalog.md)",
+  "sha256_crlf_as_sent": "f19a39447bd4a15acd3a5f906134205a76fe30afa83af2ff47161aee1195292d",
+  "matches_historical_hash": true
+ },
+ "prompts": {
+  "source": "git bc5c716:evals/routing-prompts.json, 490 prompts",
+  "sha256_crlf_as_sent": "b55d8ee2a5bde547c237827a5be7baca2471b1a854e9f474e4024f5da9bee71a",
+  "matches_historical_hash": true
+ },
+ "key": {
+  "source": "git bc5c716:evals/routing-key.json; identical to current evals/routing-key.json on these 490 ids"
+ },
+ "stdin": {
+  "sha256": "57a449f775df6be4b7e43d2d2e02807f08b4b206eef88cfb91f14b9450b9c09c",
+  "layout": "same delimiters as ../tools/make_stdin.py, with CRLF file contents",
+  "matches_historical_stdin_hash": false,
+  "note": "Historical stdin_sha256 cde5f4ef... could not be reproduced: the delimiter layout was not recorded; 16 plausible layouts tried."
+ },
+ "cli_0_162_1_source": "npm @openai/codex@0.162.1 installed into a temporary folder; global install untouched",
+ "arguments": "as ../run.json; med runs add --config model_reasoning_effort=\"medium\" (diagnostic only, not the protocol)",
+ "stderr": "Not kept: Codex skills-extension install/scan errors from parallel start-up, containing local paths. Transcripts show no tool calls.",
+ "runs": {
+  "old1": {
+   "cli_version": "codex-cli 0.162.1",
+   "reasoning_effort": "none",
+   "session_id": "01a29fa2-7f7b-7aa3-a297-3dc5a18ead7d",
+   "tool_calls": 0,
+   "usage": {
+    "input_tokens": 40002,
+    "cached_input_tokens": 11392,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 9693,
+    "reasoning_output_tokens": 39
+   },
+   "score": {
+    "explicit": "240/242 (99.17%)",
+    "vague": "16/240 (6.67%)",
+    "user_voice": "8/8 (100.00%)"
+   },
+   "results_sha256": "c49fce57c00ff1be8c0750c449fbd278ff1be8057e1e4bec70170cc6bf12f44c"
+  },
+  "old2": {
+   "cli_version": "codex-cli 0.162.1",
+   "reasoning_effort": "none",
+   "session_id": "01a29fa2-7f2c-7670-91ce-cde36c816702",
+   "tool_calls": 0,
+   "usage": {
+    "input_tokens": 39856,
+    "cached_input_tokens": 11392,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 10668,
+    "reasoning_output_tokens": 23
+   },
+   "score": {
+    "explicit": "241/242 (99.59%)",
+    "vague": "10/240 (4.17%)",
+    "user_voice": "8/8 (100.00%)"
+   },
+   "results_sha256": "9eb816c3607da82be5007538044705c0506a8945f07ac48f1a0c5561a1e7ff7b"
+  },
+  "old3": {
+   "cli_version": "codex-cli 0.162.1",
+   "reasoning_effort": "none",
+   "session_id": "01a29fa2-7edd-7e90-8d89-6470047e7cf3",
+   "tool_calls": 0,
+   "usage": {
+    "input_tokens": 39856,
+    "cached_input_tokens": 11392,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 9697,
+    "reasoning_output_tokens": 34
+   },
+   "score": {
+    "explicit": "239/242 (98.76%)",
+    "vague": "13/240 (5.42%)",
+    "user_voice": "8/8 (100.00%)"
+   },
+   "results_sha256": "7b3a1a649c943bcf42bca333bb280c9c7ed579e9cca38dd1f1eb071f1f073e89"
+  },
+  "new1": {
+   "cli_version": "codex-cli 0.163.0",
+   "reasoning_effort": "none",
+   "session_id": "01a29fa2-7dab-7b93-adf8-8294d29d9a7d",
+   "tool_calls": 0,
+   "usage": {
+    "input_tokens": 39856,
+    "cached_input_tokens": 11392,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 9700,
+    "reasoning_output_tokens": 39
+   },
+   "score": {
+    "explicit": "240/242 (99.17%)",
+    "vague": "14/240 (5.83%)",
+    "user_voice": "8/8 (100.00%)"
+   },
+   "results_sha256": "e0aa58d079342d1f9d91b2dca3bbae9399a188d24beeb1290b81a27c78f2ed05"
+  },
+  "new2": {
+   "cli_version": "codex-cli 0.163.0",
+   "reasoning_effort": "none",
+   "session_id": "01a29fa2-7dee-70f0-9a71-c3569fe5411d",
+   "tool_calls": 0,
+   "usage": {
+    "input_tokens": 39856,
+    "cached_input_tokens": 11392,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 10672,
+    "reasoning_output_tokens": 42
+   },
+   "score": {
+    "explicit": "239/242 (98.76%)",
+    "vague": "15/240 (6.25%)",
+    "user_voice": "8/8 (100.00%)"
+   },
+   "results_sha256": "db5d2c44a33e575dfc3bc74229ed766d38afeed3ce94cd6f49d462f6a1c67c65"
+  },
+  "new3": {
+   "cli_version": "codex-cli 0.163.0",
+   "reasoning_effort": "none",
+   "session_id": "01a29fa2-7dcb-7de2-a80a-5892bd8cba2c",
+   "tool_calls": 0,
+   "usage": {
+    "input_tokens": 39856,
+    "cached_input_tokens": 11392,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 9695,
+    "reasoning_output_tokens": 46
+   },
+   "score": {
+    "explicit": "240/242 (99.17%)",
+    "vague": "17/240 (7.08%)",
+    "user_voice": "8/8 (100.00%)"
+   },
+   "results_sha256": "65fbb13d8e78965801459299584c608402fec46349f1b2cd9d4a1f86461ba49d"
+  },
+  "med1": {
+   "cli_version": "codex-cli 0.163.0",
+   "reasoning_effort": "medium",
+   "session_id": "01a29fa6-85e2-7491-9fee-427d53837348",
+   "tool_calls": 0,
+   "usage": {
+    "input_tokens": 40235,
+    "cached_input_tokens": 11392,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 9687,
+    "reasoning_output_tokens": 33
+   },
+   "score": {
+    "explicit": "239/242 (98.76%)",
+    "vague": "14/240 (5.83%)",
+    "user_voice": "8/8 (100.00%)"
+   },
+   "results_sha256": "c984652f12520c6c3bcd18fb3f0af44da44ce75022608d5a600300222d9d4686"
+  },
+  "med2": {
+   "cli_version": "codex-cli 0.163.0",
+   "reasoning_effort": "medium",
+   "session_id": "01a29fa6-9933-7903-a960-63a290acbaca",
+   "tool_calls": 0,
+   "usage": {
+    "input_tokens": 40235,
+    "cached_input_tokens": 11392,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 9694,
+    "reasoning_output_tokens": 34
+   },
+   "score": {
+    "explicit": "241/242 (99.59%)",
+    "vague": "15/240 (6.25%)",
+    "user_voice": "8/8 (100.00%)"
+   },
+   "results_sha256": "790283678080aee6925e3e898815905806371a7c2ca94fc93c52f9faaf848194"
+  }
+ }
+}

@@ -1,0 +1,27 @@
+head: invalid ids ['r-3cda6a03c7b3b3'], answered 509/510
+run      explicit  vague  user_voice  held_out  | vague->touched-skill
+head      246/248   44/242   18/20     11/12   | 23
+head2     246/248   30/242   18/20     12/12   | 23
+head3     246/248   35/242   17/20     11/12   | 24
+after     247/248   25/242   19/20     12/12   | 26
+after2    247/248   48/242   17/20     11/12   | 22
+after3    246/248   62/242   18/20     12/12   | 21
+
+within-arm disagreements (noise): {'head~head2': 41, 'head~head3': 39, 'head2~head3': 29, 'after~after2': 42, 'after~after3': 52, 'after2~after3': 32}
+cross-arm disagreements: {'head~after': 42, 'head~after2': 37, 'head~after3': 44, 'head2~after': 29, 'head2~after2': 34, 'head2~after3': 45, 'head3~after': 41, 'head3~after2': 35, 'head3~after3': 47}
+
+explicit cases correct in all head runs but wrong in some after run:
+  r-cc9ff733087bcd4d after=['predictability', 'predictability', 'stability'] expected=['predictability'] :: Reduce observed range by making periodic cleanup incremental, rather than merely improving a central or absolute timing number.
+explicit cases wrong in some head run but correct in all after runs:
+  r-c7db5126ce849eee head=['provability', 'provability', 'provability'] expected=['immunity'] :: Support a narrowly scoped claim that no reachable handler interprets caller text as commands, with mechanism and premises inspected.
+
+vague prompts routed to a touched skill: count of runs per arm (head/after), where they differ
+  1/3 -> 0/3  ['ask', 'ask', 'ask']  :: Protect checkout performance.
+  0/3 -> 1/3  ['installability', 'ask', 'ask']  :: The recipient can't use the package.
+  2/3 -> 1/3  ['recoverability', 'durability', 'durability']  :: We lose work after a crash.
+  1/3 -> 0/3  ['analyzability', 'analyzability', 'auditability']  :: Find what changed this decision.
+  0/3 -> 1/3  ['standardizability-standardization-standard', 'standardizability-standardization-standard', 'uniformity']  :: Teams keep inventing their own names.
+  1/3 -> 2/3  ['extensibility', 'ask', 'extensibility']  :: Make this extensible.
+  2/3 -> 3/3  ['extensibility', 'extensibility', 'extensibility']  :: Support a new payment provider.
+  3/3 -> 2/3  ['extensibility', 'extensibility', 'ask']  :: Let people add plugins.
+  3/3 -> 2/3  ['performance-efficiency-time-or-space-bounds', 'predictability', 'performance-efficiency-time-or-space-bounds']  :: Sometimes this call is much slower.

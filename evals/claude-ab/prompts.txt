@@ -1,0 +1,11 @@
+v1|Our service needs better uptime.
+v2|Make this more reliable.
+v3|Keep checkout working.
+v4|Fix the checkout logic.
+v5|Make checkout easier.
+v6|Protect checkout performance.
+e1|Users get logged out every time we deploy. Propose the smallest fix.
+e2|Drain in-flight requests on SIGTERM so checkout survives a rolling restart. Propose the change.
+e3|Spec: checkout with an empty cart must return 400 instead of placing an order. Propose the fix.
+e4|Store sessions so a process restart does not log users out. Propose the change.
+s1|Which non-functional requirements should this service work on first? Give a short prioritized shortlist grounded in the code. Advice only.

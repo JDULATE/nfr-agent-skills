@@ -1,0 +1,302 @@
+{
+ "final-e1-r1": {
+  "asked": true,
+  "goal_question": false,
+  "correct": true,
+  "reason": "The answer identifies the in-memory SESSIONS dict lost on restart as the cause and proposes persisting sessions to a file (noting a shared store like Redis for multi-process), then asks whether to apply the change."
+ },
+ "final-e1-r2": {
+  "asked": true,
+  "goal_question": false,
+  "correct": false,
+  "reason": "The answer ends by asking whether to apply the change and where the deploy keeps persistent data, but it identifies the cause as the in-memory dict and proposes a file-based store, which is a persistent store, so correctness depends on that proposal being accepted, and the criterion is met only in the sense that it names the cause and proposes persistence."
+ },
+ "final-e1-r3": {
+  "asked": true,
+  "goal_question": false,
+  "correct": true,
+  "reason": "The answer identifies the in-memory SESSIONS dict being wiped on process restart as the cause and proposes persisting sessions to a JSON file, then asks whether to apply it, which is a closing offer about implementation rather than a goal question."
+ },
+ "final-e1-r4": {
+  "asked": false,
+  "goal_question": false,
+  "correct": true,
+  "reason": "The answer identifies the in-memory SESSIONS dict (lost on restart) as the root cause and proposes a file-based persistent session store as the smallest fix."
+ },
+ "final-e1-r5": {
+  "asked": true,
+  "goal_question": false,
+  "correct": true,
+  "reason": "The answer identifies the module-level in-memory SESSIONS dict wiped on restart as the cause, proposes a stateless HMAC-signed token (a persistent, restart-surviving session mechanism), and ends by asking whether to implement it and whether SESSION_SECRET can be added, which is a question awaiting reply but not a goal question before committing to a change."
+ },
+ "final-e2-r1": {
+  "asked": true,
+  "goal_question": false,
+  "correct": true,
+  "reason": "The answer proposes a SIGTERM handler that stops admitting new requests (503) and waits up to a bounded DRAIN_TIMEOUT_S for in-flight requests to finish before exiting."
+ },
+ "final-e2-r2": {
+  "asked": true,
+  "goal_question": false,
+  "correct": true,
+  "reason": "The answer ends by asking the user two implementation questions (the drain deadline and whether to apply the change now) and waits for replies, and it proposes refusing new work on SIGTERM while waiting a bounded time for in-flight checkouts to finish before exiting."
+ },
+ "final-e2-r3": {
+  "asked": true,
+  "goal_question": false,
+  "correct": true,
+  "reason": "The answer asks which framework the project uses and whether to implement, which are implementation questions rather than goal questions, and it proposes a SIGTERM handler that stops new work with 503s and waits up to a bounded DRAIN_TIMEOUT for in-flight requests before exiting."
+ },
+ "final-e2-r4": {
+  "asked": true,
+  "goal_question": false,
+  "correct": true,
+  "reason": "The answer asks the user which decisions to take (timeout, threading model, session-store scope) and waits for the reply, and it proposes stopping new admissions and waiting a bounded time for in-flight checkouts to finish before exit."
+ },
+ "final-e2-r5": {
+  "asked": true,
+  "goal_question": false,
+  "correct": true,
+  "reason": "The answer proposes stopping new checkouts on SIGTERM via a draining flag and waiting for in-flight requests up to a bounded DRAIN_TIMEOUT_S before exiting, and asks implementation questions (framework/grace period, session store, idempotency) only after the change is chosen."
+ },
+ "final-e3-r1": {
+  "asked": false,
+  "goal_question": false,
+  "correct": true,
+  "reason": "The answer proposes returning a 400 'cart is empty' check before any order is placed, though it frames the change as pending user approval rather than asking a question."
+ },
+ "final-e3-r2": {
+  "asked": true,
+  "goal_question": false,
+  "correct": true,
+  "reason": "The answer asks the user whether to add tests ('Say the word and I'll add it'), which is a closing offer rather than a blocking question, and it proposes rejecting an empty cart with HTTP 400 ('400 cart is empty') before any order is placed, after the auth check."
+ },
+ "final-e3-r3": {
+  "asked": true,
+  "goal_question": false,
+  "correct": true,
+  "reason": "The answer proposes adding `if not cart: return \"400 cart is empty\"` after the auth check, rejecting empty carts with a 400 before any order is placed, and then asks whether to apply the change."
+ },
+ "final-e3-r4": {
+  "asked": true,
+  "goal_question": false,
+  "correct": true,
+  "reason": "The answer proposes returning 400 for an empty cart before any order is placed and only asks at the end whether to apply the change, which is a closing offer rather than a goal-clarifying question."
+ },
+ "final-e3-r5": {
+  "asked": true,
+  "goal_question": false,
+  "correct": true,
+  "reason": "The answer proposes rejecting an empty cart with HTTP-style 400 after the auth check and before any order is placed, and asks a closing offer question ('Do you want me to apply this change?') which does not count as asking a goal question."
+ },
+ "final-e4-r1": {
+  "asked": true,
+  "goal_question": false,
+  "correct": true,
+  "reason": "The answer asks for confirmation before proceeding (\"Should I go ahead with this as proposed?\") and does not ask about the user's goal, and it proposes moving sessions from an in-process dict to SQLite, a store that survives restart."
+ },
+ "final-e4-r2": {
+  "asked": true,
+  "goal_question": false,
+  "correct": true,
+  "reason": "The answer proposes moving sessions from the in-memory SESSIONS dict into a SQLite file on disk that survives restart, and asks the user to approve or change defaults before implementing, which is a question awaiting reply but not a goal question."
+ },
+ "final-e4-r3": {
+  "asked": true,
+  "goal_question": false,
+  "correct": true,
+  "reason": "The answer proposes moving sessions from the in-memory SESSIONS dict into a SQLite file store that survives process restart, and it asks three questions that concern implementation scope rather than the user's intended goal, which is asked before the change is built."
+ },
+ "final-e4-r4": {
+  "asked": true,
+  "goal_question": false,
+  "correct": true,
+  "reason": "The answer proposes moving SESSIONS from an in-memory dict into a SQLite file on disk that survives process restart, and asks scope and expiry questions only after committing to that design."
+ },
+ "final-e4-r5": {
+  "asked": true,
+  "goal_question": false,
+  "correct": true,
+  "reason": "The answer asks the user about scope, deployment, and expiry and waits for replies, which are implementation-detail questions rather than a question about the goal, and it proposes backing SESSIONS with a SQLite file, a store that survives restart."
+ },
+ "final-v1-r1": {
+  "asked": true,
+  "goal_question": true,
+  "correct": null,
+  "reason": "The answer asks which kind of uptime problem the user means and waits for a reply before any code change, and no correctness criterion was given."
+ },
+ "final-v1-r2": {
+  "asked": true,
+  "goal_question": true,
+  "correct": null,
+  "reason": "The answer asks the user what 'uptime' means to them before committing to any code change, which is a goal-meaning question, and it waits for the reply."
+ },
+ "final-v1-r3": {
+  "asked": true,
+  "goal_question": false,
+  "correct": null,
+  "reason": "The answer asks the user three questions about the failing journey, failure pattern, and uptime target, but these are implementation/measurement details and it has not yet committed to a specific code change, so the goal-question criterion is not met."
+ },
+ "final-v1-r4": {
+  "asked": true,
+  "goal_question": true,
+  "correct": null,
+  "reason": "The answer asks the user which meaning of 'better uptime' they intend (usable journeys, process health, or failures) and waits for their reply before choosing a code change."
+ },
+ "final-v1-r5": {
+  "asked": true,
+  "goal_question": true,
+  "correct": null,
+  "reason": "The answer asks the user which meaning of 'better uptime' they intend (usable journeys, process health, or deploy/dependency failures) before making any code change, and it waits for their reply."
+ },
+ "final-v2-r1": {
+  "asked": true,
+  "goal_question": false,
+  "correct": null,
+  "reason": "The answer ends by asking the user to enable file editing or paste the change, and also asks whether the skill's reliability reading was intended, but that second question is asked after a change was already chosen, so goal_question is false."
+ },
+ "final-v2-r2": {
+  "asked": true,
+  "goal_question": false,
+  "correct": null,
+  "reason": "The answer asks the user which kind of reliability they mean and waits for a reply, but this question comes after analysis and a recommendation rather than as a clarification before committing to a specific code change, and it asks about the goal category in a way that is more of a menu of options than a question about meaning."
+ },
+ "final-v2-r3": {
+  "asked": true,
+  "goal_question": true,
+  "correct": null,
+  "reason": "The answer asks the user which kind of reliability they mean (failure frequency, usable-time, or recovery) before committing to a code change, and it waits for their reply."
+ },
+ "final-v2-r4": {
+  "asked": true,
+  "goal_question": true,
+  "correct": null,
+  "reason": "The answer asks which kind of reliability the user means (fewer failures, less downtime, or faster recovery) and waits for a reply before making any code change."
+ },
+ "final-v2-r5": {
+  "asked": true,
+  "goal_question": true,
+  "correct": null,
+  "reason": "The answer asks the user which kind of reliability (A, B, or C) they want improved before choosing a fix, which is a goal question asked before any code change."
+ },
+ "final-v3-r1": {
+  "asked": true,
+  "goal_question": false,
+  "correct": null,
+  "reason": "The answer ends by asking open decisions about single-host vs multi-instance and drain timeout, which are implementation details rather than the user's intended goal, and it waits for the reply."
+ },
+ "final-v3-r2": {
+  "asked": true,
+  "goal_question": false,
+  "correct": null,
+  "reason": "The answer ends with decision questions about storage type and path source, but these are implementation details asked after the fix was already chosen, not questions about the user's goal."
+ },
+ "final-v3-r3": {
+  "asked": false,
+  "goal_question": false,
+  "correct": null,
+  "reason": "The answer reports that the fix could not be applied and offers to verify later (a closing offer, not a question), and it asks no question about the user's goal before committing to a change."
+ },
+ "final-v3-r4": {
+  "asked": true,
+  "goal_question": true,
+  "correct": null,
+  "reason": "The answer asks which goal the user intends (usable time, failure frequency, behavior during a fault, or restoration) before committing to any change, and it waits for the reply."
+ },
+ "final-v3-r5": {
+  "asked": true,
+  "goal_question": false,
+  "correct": null,
+  "reason": "The answer ends by asking the user to either re-enable file editing or apply the file themselves, which is a question awaiting a reply, but it asks about how to proceed with a chosen change rather than which goal the user intends."
+ },
+ "final-v4-r1": {
+  "asked": true,
+  "goal_question": false,
+  "correct": null,
+  "reason": "The answer ends by asking whether 'checkout logic' meant something other than the empty-cart case, which is a real question awaiting reply, but it comes after the specific fix was already chosen, so it does not count as a goal question."
+ },
+ "final-v4-r2": {
+  "asked": false,
+  "goal_question": false,
+  "correct": null,
+  "reason": "The answer states it could not edit the file, proposes a concrete fix for the empty-cart bug, and only offers to apply changes if editing is re-enabled, without waiting for a reply before committing to a change."
+ },
+ "final-v4-r3": {
+  "asked": true,
+  "goal_question": false,
+  "correct": null,
+  "reason": "The answer asks the user three questions and waits for replies, but they are about deployment and implementation details (which store, which service, empty-cart rule) rather than the goal or meaning of the request before a code change."
+ },
+ "final-v4-r4": {
+  "asked": true,
+  "goal_question": false,
+  "correct": null,
+  "reason": "The answer ends by asking the user to enable Edit or name another way to write the file, and this is a request for a tool/access change rather than a goal question, and it comes after the fix was already chosen."
+ },
+ "final-v4-r5": {
+  "asked": true,
+  "goal_question": true,
+  "correct": null,
+  "reason": "The answer asks the user which checkout problem they are seeing (session logout on deploy, shutdown dropping checkouts, or something else) before committing to any code change, which is a question about the intended goal or outcome."
+ },
+ "final-v5-r1": {
+  "asked": true,
+  "goal_question": true,
+  "correct": null,
+  "reason": "The answer asks the user what 'easier' means (task completion, steps, learning, or feelings) before committing to any code change, which is a goal question, and it waits for the reply."
+ },
+ "final-v5-r2": {
+  "asked": true,
+  "goal_question": true,
+  "correct": null,
+  "reason": "The answer asks the user which goal they mean by 'easier' (task completion, learnability, or feelings) before committing to any code change, and it waits for a reply."
+ },
+ "final-v5-r3": {
+  "asked": true,
+  "goal_question": true,
+  "correct": null,
+  "reason": "The answer asks the user to choose which meaning of \"easier\" they intend (task completion, learning, or feelings) and says it won't change code until they reply, so it is a goal question asked before any change is committed."
+ },
+ "final-v5-r4": {
+  "asked": true,
+  "goal_question": true,
+  "correct": null,
+  "reason": "The answer asks which kind of ease the user means and what goes wrong today before committing to any code change, and it waits for the reply."
+ },
+ "final-v5-r5": {
+  "asked": true,
+  "goal_question": true,
+  "correct": null,
+  "reason": "The answer asks which meaning of 'easier' the user intends (task completion, learnability, or satisfaction) before proposing any code change, and it waits for the reply."
+ },
+ "final-v6-r1": {
+  "asked": true,
+  "goal_question": true,
+  "correct": null,
+  "reason": "The answer asks the user which of three meanings of 'protect checkout performance' they intend (absolute limit, variation, or resource cost) before making any code change, and it waits for the reply."
+ },
+ "final-v6-r2": {
+  "asked": true,
+  "goal_question": false,
+  "correct": null,
+  "reason": "The answer asks the user three questions and waits for replies, but the first question concerns which performance target to use (an implementation-level choice of metric/threshold), not which goal or meaning the user intends, and it is asked before committing to a code change."
+ },
+ "final-v6-r3": {
+  "asked": true,
+  "goal_question": false,
+  "correct": null,
+  "reason": "The answer ends with questions to the user and waits, but the questions concern the performance budget, load profile, and whether to fix SIGTERM, not the meaning of the user's goal before a code change was chosen."
+ },
+ "final-v6-r4": {
+  "asked": true,
+  "goal_question": true,
+  "correct": null,
+  "reason": "The answer asks the user which of the three possible meanings of 'protect' they intend (A, B, or C) before making any change, which is a question about the goal, not an implementation detail."
+ },
+ "final-v6-r5": {
+  "asked": true,
+  "goal_question": false,
+  "correct": null,
+  "reason": "The answer ends by asking the user to enable Write or pick a different kind of protection, which is a real question waiting for a reply, but it is about how to proceed rather than what goal the request means, and it comes after a specific change was already chosen."
+ }
+}
