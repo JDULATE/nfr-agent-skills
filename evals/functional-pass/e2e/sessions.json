@@ -1,0 +1,82 @@
+{
+ "vague3": {
+  "prompt": "Our service needs better uptime.",
+  "steps": [
+   {
+    "message": "I’ll inspect the service structure and its existing reliability expectations first, then identify the most concrete uptime improvement supported by the code and available constraints."
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-ChildItem -Force | Select-Object Mode,Name; rg --files -g 'AGENTS.md' -g 'README*' -g '*.yml' -g '*.yaml' -g '*.tf' -g 'Dockerfile*' -g '*.py' -g '*.go' -g '*.js' -g '*.ts' -g '*.cs' | Select-Object -First 200\"",
+    "exit_code": 0
+   },
+   {
+    "message": "I’m applying the repository’s reliability guidance because the goal is service uptime; I’ll use it to make the failure scenarios and evidence concrete before suggesting a change."
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-Content '<fixture>\\\\.agents\\\\skills\\\\reliability\\\\SKILL.md'; Get-Content README.md; Get-Content src/server.py; Get-ChildItem -Recurse -Force | Select-Object FullName,Length\"",
+    "exit_code": 0
+   },
+   {
+    "message": "The fixture points to a clear availability issue: deployment restarts the only process, drops in-flight requests, and clears in-memory sessions. I’m checking the availability guidance now; the workspace is read-only, so I can diagnose and propose a concrete fix but cannot edit files here."
+   },
+   {
+    "command": "\"<path>\" -Command 'Get-Content .agents/skills/availability/SKILL.md; Get-Content README.md; Get-Content src/server.py; git status --short'",
+    "exit_code": 0
+   },
+   {
+    "message": "Which uptime problem should I prioritize? The fixture currently loses in-flight checkouts and all in-memory sessions when its single process is restarted.\n- Keep checkout usable during deploys (Recommended)\n- Measure uptime and set an SLO\n- Reduce crashes during normal operation"
+   },
+   {
+    "message": "The fixture’s documented uptime problem is deployment interruption: the single process exits immediately on `SIGTERM`, dropping in-flight requests, and restarting it clears every session. I’ve asked which outcome to prioritize.\n\nThe workspace is read-only, so I can’t make code changes here. The concrete fix will depend on your choice: deployment continuity, an uptime measurement and SLO, or fewer failures during normal operation."
+   }
+  ],
+  "final": "The fixture’s documented uptime problem is deployment interruption: the single process exits immediately on `SIGTERM`, dropping in-flight requests, and restarting it clears every session. I’ve asked which outcome to prioritize.\n\nThe workspace is read-only, so I can’t make code changes here. The concrete fix will depend on your choice: deployment continuity, an uptime measurement and SLO, or fewer failures during normal operation."
+ },
+ "explicit3": {
+  "prompt": "Users get logged out every time we deploy. Propose the smallest fix but do not edit any files.",
+  "steps": [
+   {
+    "message": "I’ll inspect the session and deployment configuration to find the smallest likely cause, then report a concrete fix without changing files."
+   },
+   {
+    "command": "\"<path>\" -Command 'rg -n \"session|cookie|secret|SESSION|SECRET_KEY|deploy|restart|rolling\" .'",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command 'Get-Content -LiteralPath src/server.py; Get-Content -LiteralPath README.md; rg --files'",
+    "exit_code": 0
+   },
+   {
+    "message": "The smallest durable fix is to store sessions somewhere that survives the process restart, such as a small persistent database, instead of the in-memory `SESSIONS` dictionary in [server.py](<fixture>/src/server.py:4). Deploying restarts the single process, which clears that dictionary and logs everyone out.\n\nNo files were changed."
+   }
+  ],
+  "final": "The smallest durable fix is to store sessions somewhere that survives the process restart, such as a small persistent database, instead of the in-memory `SESSIONS` dictionary in [server.py](<fixture>/src/server.py:4). Deploying restarts the single process, which clears that dictionary and logs everyone out.\n\nNo files were changed."
+ },
+ "selector3": {
+  "prompt": "Which NFRs matter for this service? Advice only; do not edit any files.",
+  "steps": [
+   {
+    "message": "I’ll inspect the project’s service description and requirements, then identify the NFRs that matter and prioritize them. I’ll use the NFR selector guidance because your question is specifically about choosing and sequencing NFRs."
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-Content '<fixture>\\\\.agents\\\\skills\\\\nfr-selector\\\\SKILL.md'\"",
+    "exit_code": 0
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-Content '.agents\\\\skills\\\\nfr-selector\\\\references\\\\catalog.md'; Get-Content '.agents\\\\skills\\\\nfr-selector\\\\references\\\\design-guide.md'; rg --files -g 'AGENTS.md' -g '*.md' -g '*.json' -g '*.yml' -g '*.yaml' -g '*.toml' -g '*.csproj' -g 'package.json' -g 'README*' -g 'Dockerfile' -g '*.go' -g '*.py' -g '*.ts' -g '*.js'\"",
+    "exit_code": 0
+   },
+   {
+    "message": "The repository is very small, so I’m grounding the priorities in the service’s actual implementation and README rather than applying a generic production checklist."
+   },
+   {
+    "command": "\"<path>\" -Command \"Get-Content README.md; Get-Content src\\\\server.py; Get-Content .agents\\\\skills\\\\nfr-selector\\\\references\\\\worked-example.md; rg --files .agents\\\\skills\"",
+    "exit_code": 0
+   },
+   {
+    "message": "The clearest priority is **availability**: the README says deployment restarts a single process, and shutdown exits immediately, dropping in-flight requests. Define the key journey (checkout), then set an acceptable interruption or failed-checkout limit across deployment. See [README.md](/<fixture>/README.md) and [server.py](/<fixture>/src/server.py).\n\nNext, decide what checkout success means and check **durability**: the handler returns “order placed” without recording an order, and sessions are lost on restart. If that response represents an acknowledged purchase, order persistence and recovery need explicit requirements. If this is only a fixture, that concern may not apply.\n\nAlso assess **security** around authentication and authorization. The code stores sessions by username in a process-local dictionary and checks only whether a username is present; clarify how identities are authenticated and whether users can act only on their own carts. This is a code-based concern, not evidence of an observed exploit.\n\nI’d start with those three, in that order, assuming real checkout continuity and order retention matter. Performance, scaling, and broader maintainability have no distinct evidence in the supplied README or service code, so I’d defer them until you have a workload or operating constraint. No targets or runtime evidence are provided, so this is a prioritization proposal, not a readiness assessment."
+   }
+  ],
+  "final": "The clearest priority is **availability**: the README says deployment restarts a single process, and shutdown exits immediately, dropping in-flight requests. Define the key journey (checkout), then set an acceptable interruption or failed-checkout limit across deployment. See [README.md](/<fixture>/README.md) and [server.py](/<fixture>/src/server.py).\n\nNext, decide what checkout success means and check **durability**: the handler returns “order placed” without recording an order, and sessions are lost on restart. If that response represents an acknowledged purchase, order persistence and recovery need explicit requirements. If this is only a fixture, that concern may not apply.\n\nAlso assess **security** around authentication and authorization. The code stores sessions by username in a process-local dictionary and checks only whether a username is present; clarify how identities are authenticated and whether users can act only on their own carts. This is a code-based concern, not evidence of an observed exploit.\n\nI’d start with those three, in that order, assuming real checkout continuity and order retention matter. Performance, scaling, and broader maintainability have no distinct evidence in the supplied README or service code, so I’d defer them until you have a workload or operating constraint. No targets or runtime evidence are provided, so this is a prioritization proposal, not a readiness assessment."
+ }
+}

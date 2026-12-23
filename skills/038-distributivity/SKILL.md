@@ -1,7 +1,7 @@
 ---
 name: distributivity
 description: >-
-  Defines placement rules when asked "assign key ranges", "prevent duplicate owners", or "redistribute shards". Before routing distribution requests, Ask the user: placement, capacity admission, or workload growth? Not for workload growth curves (see scalability).
+  Defines how keys, data, or work are placed across nodes when asked "assign key ranges", "prevent duplicate owners", or "redistribute shards". Not for workload growth curves (see scalability), admitting new capacity (see expandability), or message meaning between nodes (see interoperability).
 ---
 
 # Distributivity
@@ -20,12 +20,18 @@ resource admission (`expandability`).
   assignments during placement changes.
 - Identify whether replicas may read, write, or merely hold a copy.
 - Route demand-versus-resource growth to `scalability`.
+- Route admitting new storage or compute so its capacity becomes allocatable to `expandability`.
 - Route exchange interpretation between nodes to `interoperability`; correct
   messages alone do not determine who may execute their effects.
 
 ## Workflow
 
-1. Clarify: Read routing code, partition maps, worker startup, state stores,
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Are we deciding where work belongs, measuring growing load, or
+   admitting extra resources into a deployment?", then Ask the user that question
+   and, if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read routing code, partition maps, worker startup, state stores,
    handoff procedures, and failure reports before proposing placement rules.
    Identify the authoritative assignment source and stale participants.
    If "distribute this" lacks an allocation unit, then Ask the user what work
@@ -36,11 +42,10 @@ resource admission (`expandability`).
    If these are missing, then propose a labeled illustrative default:
    exclusive effect authority per shard, stale assignments refused, and new
    ownership published only after a checked handoff; confirm with the user/stakeholder.
-   Ask at most three grouped questions about allocation, authority, and handoff
-   constraints before designing reversible changes.
    State every assumption and proposed default to the user before building; ask at most
    three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   smallest version. Cover allocation, authority, and handoff constraints in those
+   questions before designing reversible changes.
 
 3. Design/Implement: Read [placement decisions](./references/design-guide.md)
    when selecting routing maps, stale-owner fencing, or movement stages.
@@ -77,8 +82,8 @@ confirm with the user/stakeholder, including the behavior while no owner can act
 
 - Distinguish a replica's possession of shard data from authority to apply shard
   effects; copying the data must not silently create another active owner.
-- Enforce assignment revision at the effect boundary, not solely in the router;
-  a stale worker must not retain authority merely because its message was routed earlier.
+- Decide the behavior while no owner can act (paused, refused, or old owner retained)
+  before moving a shard; a move without that decision leaves in-flight effects ownerless.
 - Keep the movement state explicit between source quiescence and target activation;
   an entry in the desired placement map is not proof the target owns complete state.
 - Derive placement from declared node eligibility before balancing assignments;
@@ -93,6 +98,8 @@ Retain stale-router requests and unfinished moves in the evidence.
 Check missing authority, source refusal to quiesce, target state mismatch,
 and attempts by a replica to mutate authoritative state.
 Inspect the real effect-store check separately from controller intent.
+Confirm assignment revision is enforced at the effect boundary, not solely in the
+router; a stale worker must not keep authority because its message was routed earlier.
 Do not substitute throughput measurements for ownership evidence.
 
 ## Done checklist

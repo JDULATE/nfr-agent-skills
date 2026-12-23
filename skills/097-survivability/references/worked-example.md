@@ -26,6 +26,20 @@ Preserve the agreed essential assignment result through 30 minutes of the held
 site loss. Ask which duration, mission decisions, freshness, and authority apply;
 that horizon cannot establish survival of other disruptions or unreachable teams.
 
+## Filled handback case
+
+Fictional state when the normal site returns after 22 minutes:
+
+| Record | Alternate local ledger | Restored central store | Handback decision |
+| --- | --- | --- | --- |
+| assignment-slate | issued 10:04 by operator op-7 (local grant v3, expires 11:00), acked by team-amber 10:05 | absent | import once under its stable id; keep the acknowledgement |
+| assignment-onyx | issued 10:12 to team-amber, ack not received | absent | import as unconfirmed; Ask the user before reissuing |
+| assignment-flint | none | queued 09:58 by central before loss, never sent | conflict: same incident as slate; hold for the mission owner, do not send both |
+
+The local grant v3 with its expiry is the demonstrated degraded authority: if it
+had expired before 10:04, assignment-slate would be an invented permission.
+Only assignment-slate counts as a preserved essential result in this trace.
+
 ## Negative trace and handback
 
 If the alternate must contact central identity before issuing a permitted command,

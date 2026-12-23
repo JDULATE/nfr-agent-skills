@@ -20,10 +20,19 @@ coordination (`security-control-and-security`).
 - Route workload-growth behavior under ordinary service targets to `scalability`.
 - Route normal-profile failure occurrence to `reliability`; include adverse inputs
   here only with an explicit controlled-response contract.
+- Route continued service during an explicitly modeled component fault to
+  `fault-failure-tolerance`; controlled adverse-input response is a different contract.
+- Route adversary-to-asset threat and control design to `security-control-and-security`;
+  bounded adverse response alone is not a threat model.
 
 ## Workflow
 
-1. Clarify: Read input/parser code, allocation and queue paths, error handling,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is this controlled response to adverse exposure, continued service during a
+   component fault, or adversarial threat design?", then Ask the user that question
+   and, if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read input/parser code, allocation and queue paths, error handling,
    dependency boundaries, operating docs, and observed adverse traces first.
    If the request asserts an adversary or harmful outcome, then retain that context
    and separate the security or safety acceptance question instead of assuming benign stress.
@@ -44,14 +53,13 @@ coordination (`security-control-and-security`).
    Status: proposed response criterion, not permission to reject required valid work.
    ```
 
-   Ask at most three groups about adverse classes and valid-work obligations;
-   allowed rejection, budgets and shared-state effects; and exercise boundaries.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about adverse classes and valid-work obligations; allowed rejection,
+   budgets and shared-state effects; and exercise boundaries), and stop for the user's
+   reply only when a decision goes beyond the smallest version.
    Continue to a bounded parser/admission/error-path design with unknown limits explicit.
    If no target exists, then offer the illustrative response trial and confirm
    with the user/stakeholder before using its interval or rejection policy.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [bounded-response patterns](./references/design-patterns.md)
    when locating early limits, partial-effect cleanup, or shared-budget isolation.

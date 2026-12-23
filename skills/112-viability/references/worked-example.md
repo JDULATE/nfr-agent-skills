@@ -33,7 +33,8 @@ Simply pointing to the completed delivery cannot establish maple continuation.
 ## Remediation proposal
 
 The recurring-work ledger attributes 2 of the scenario's slots to the unused
-legacy layout and 2 to the required local report.
+legacy layout (template upkeep=1, rendering test=1) and 2 to the required local
+report (data refresh=1, recipient support=1).
 Propose disabling the legacy layout after confirming the filled no-recipient
 and no-exit-duty assumptions.
 Retain the local report and its recipient workflow.
@@ -57,9 +58,11 @@ the recipient decisions or predict actual future use.
 
 ## Failing and missing-evidence controls
 
-With enabled output unchanged but accepted decisions=[] and upkeep=0,
-the value gate fails even though upkeep is low.
-Recommendation=redesign-or-exit-review.
+In the revised maple fixture (only the required local report enabled), the
+cycle record is present and lists accepted decisions=[], upkeep=2 slots, and
+owner confirmed. The record exists, so this is zero observed outcomes rather
+than missing evidence; the value gate fails even though upkeep is within
+capacity. Recommendation=redesign-or-exit-review.
 
 With decisions=[decision-d,decision-e], upkeep=2, and owner unconfirmed,
 recommendation=decision-required.

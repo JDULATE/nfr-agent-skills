@@ -21,10 +21,17 @@ agreement (`consistency`).
   inaccurate, and an authorized correction may legitimately change a value.
 - Route partial commit visibility alone to `atomicity`; a complete commit may
   still contain an unauthorized or unintended alteration.
+- Route forbidden disclosure to unauthorized recipients to `confidentiality`; unaltered
+  data can still leak, and preventing reads does not detect alteration.
 
 ## Workflow
 
-1. Clarify: Read mutation/import code, allowed-transition rules, provenance and
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Is this unauthorized/unintended alteration, forbidden
+   disclosure, or partial visible commitment?", then Ask the user that question and,
+   if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read mutation/import code, allowed-transition rules, provenance and
    version handling, trusted-source docs, and alteration incidents before specifying.
    If the accepted source or permitted transformation is unknown, then Ask the
    user rather than treating the currently stored value or a supplied checksum as authority.
@@ -37,7 +44,8 @@ agreement (`consistency`).
    Illustrative defaults; confirm with the user/stakeholder:
    Asset: named fields/artifact/behavior and existing approved transition rule.
    Authority: actual permitted writer, trusted comparison/source, and current version policy.
-   Trial gate: 0 accepted prohibited alterations in the agreed tamper/stale-write fixtures.
+   Trial gate: 0 accepted prohibited alterations in the agreed tamper/stale-write fixtures,
+   with every permitted current change still accepted.
    Enforcement: inspect the final mutation/import boundary and alternate writers.
    Detection: compare contents and provenance against independently trusted expectations.
    Mismatch: retain known-good state or approved reconciliation; unknown policy stays open.
@@ -45,14 +53,13 @@ agreement (`consistency`).
    Status: proposed scoped integrity checks, not proof that the value is real-world accurate.
    ```
 
-   Ask at most three groups about asset and permitted changes; origin/version and
-   trust assumptions; and mismatch, recovery or proposed acceptance behavior.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about asset and permitted changes; origin/version and trust
+   assumptions; and mismatch, recovery or proposed acceptance behavior), and stop for
+   the user's reply only when a decision goes beyond the smallest version.
    Continue to a constrained write/import design without inventing the authoritative value.
    If no criterion exists, then offer the illustrative prohibited-alteration gate
    and confirm with the user/stakeholder before adopting its fixture/threat scope.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [alteration-control practices](./references/design-patterns.md)
    when constraining writes, validating provenance, or rejecting obsolete updates.

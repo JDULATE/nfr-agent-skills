@@ -1,7 +1,7 @@
 ---
 name: recoverability
 description: >-
-  Restores state when asked "check restored orders", "verify replay", or "test recovery". For getting service back, Ask the user: restore state, retain writes, or sustain the mission? Not for operation during faults (see fault-failure-tolerance), acknowledged-state retention (see durability), or essential mission continuity (see survivability).
+  Restores usable state after disruption when asked "check restored orders", "verify replay", or "test recovery". For service loss, Ask the user: restore state, retain writes, or sustain the mission? Not for operation during faults (see fault-failure-tolerance), acknowledged-state retention (see durability), or mission continuity (see survivability).
 ---
 # Recoverability
 
@@ -23,7 +23,11 @@ essential mission continuity during severe disruption (`survivability`).
 
 ## Workflow
 
-1. Clarify: Read recovery/startup code, state stores, backup docs, runbooks,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is success restored usable state, uninterrupted fault service, or preservation
+   of already acknowledged changes?", then Ask the user that question and, if the
+   answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Read recovery/startup code, state stores, backup docs, runbooks,
    dependency inventories, and prior recovery traces before proposing a procedure.
    If the required restored result or disruption boundary is unknown, then Ask
    the user; a running process or copied backup is not an assumed recovery endpoint.
@@ -44,14 +48,13 @@ essential mission continuity during severe disruption (`survivability`).
    Status: proposed rehearsal criteria, not permission to replace live state or claim backup success.
    ```
 
-   Ask at most three groups about disruption and usable result; time/loss/authority
-   requirements; and actual restore dependencies, copies, and replay constraints.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about disruption and usable result; time/loss/authority
+   requirements; and actual restore dependencies, copies, and replay constraints), and
+   stop for the user's reply only when a decision goes beyond the smallest version.
    Continue to an isolated procedure design, retaining missing credentials or state decisions.
    If no time target exists, then offer the illustrative recovery trial and
    confirm with the user/stakeholder before adopting its deadline or endpoint.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [restoration practices](./references/design-patterns.md)
    when selecting coherent restore inputs, dependency order, or replay reconciliation.

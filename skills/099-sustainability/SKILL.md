@@ -24,7 +24,11 @@ continued stakeholder value (`viability`).
 
 ## Workflow
 
-1. Clarify: Read workload/resource code, device/lifecycle docs, retained measurement
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is acceptance energy or useful-device-life stewardship, rather than a
+   device-resource ratio alone?", then Ask the user that question and, if the answer
+   names a sibling in Use when / Don't use when, hand off to that skill.
+   Read workload/resource code, device/lifecycle docs, retained measurement
    evidence and stakeholder objectives before proposing a stewardship change.
    If the objective, boundary or source of impact data is unknown, then Ask the
    user; resource savings alone do not establish environmental or lifecycle benefit.
@@ -44,16 +48,16 @@ continued stakeholder value (`viability`).
    Limits: no emissions or total-lifecycle conversion inferred from CPU, price or a device label.
    ```
 
-   Ask at most three groups about objective/output; boundary, horizon and available
-   evidence; and target, device-life or service tradeoffs. Continue to options tied to that objective.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about objective/output; boundary, horizon and available evidence;
+   and target, device-life or service tradeoffs), and stop for the user's reply only
+   when a decision goes beyond the smallest version. Continue to options tied to that
+   objective.
    If no numeric criterion exists for the chosen energy objective, then offer the
    illustrative trial and confirm with the user/stakeholder before adopting it.
    If the chosen objective is device life instead, then specify usable-service
    and review-event evidence with the user rather than imposing the energy target;
    use the device-life example to propose a bounded continued-service trial.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [stewardship-evidence practices](./references/design-patterns.md)
    when reducing measured work, extending useful operation or comparing lifecycle boundaries.

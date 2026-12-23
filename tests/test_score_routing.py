@@ -77,7 +77,8 @@ class RoutingScoreTests(unittest.TestCase):
     def test_key_rejects_conflicting_groups_and_invalid_choices(self):
         for changes in ({"group": "other"}, {"expected": []},
                         {"expected": ["alpha", "alpha"]}, {"expected": [False]},
-                        {"expected": "ask"}, {"group": "vague", "expected": "alpha"}):
+                        {"expected": "ask"}, {"group": "vague", "expected": "alpha"},
+                        {"group": "vague", "expected": ["alpha", "beta"]}):
             key = copy.deepcopy(self.key)
             key[0].update(changes)
             with self.subTest(changes=changes), self.assertRaises(ValueError):
@@ -85,6 +86,12 @@ class RoutingScoreTests(unittest.TestCase):
         for key in ([], {}, self.key + [self.key[0]]):
             with self.assertRaises(ValueError):
                 scorer.score([], key)
+
+    def test_vague_may_also_accept_a_named_skill(self):
+        key = copy.deepcopy(self.key)
+        key[1]["expected"] = ["alpha", "ask"]
+        report = scorer.score([{"id": "x1", "choice": "alpha"}, {"id": "x2", "choice": "alpha"}], key)
+        self.assertEqual(report["groups"]["vague"]["correct"], 1)
 
     def test_empty_group_and_no_mutation(self):
         key = copy.deepcopy(self.key[:1])

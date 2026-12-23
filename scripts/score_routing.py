@@ -11,7 +11,8 @@ Choices must be exact canonical slugs or "ask". Missing answers count as misses
 against the complete key; duplicate and unknown ids are input errors. Accuracy
 is reported separately for held-out cases and the rest, as well as overall
 explicit, vague, and user_voice groups. Optional held_out key fields must be
-booleans; absent means false. Held-out cases also report acceptable_choice,
+booleans; absent means false. A vague prompt must accept "ask"; it may also
+accept the one skill its own wording names (see evals/key-adjudication.md). Held-out cases also report acceptable_choice,
 acceptable_ask, or wrong. A successful exit means valid grading inputs, not
 that the routing answers passed a threshold.
 """
@@ -62,8 +63,8 @@ def score(results, key):
             raise ValueError(f"{label}: expected must be a choice or nonempty list of choices")
         if len(set(choices)) != len(choices):
             raise ValueError(f"{label}: duplicate acceptable choice")
-        if group == "vague" and choices != ["ask"]:
-            raise ValueError(f"{label}: vague prompts must expect ask only")
+        if group == "vague" and "ask" not in choices:
+            raise ValueError(f"{label}: vague prompts must accept ask")
         if group == "explicit" and "ask" in choices:
             raise ValueError(f"{label}: explicit prompts must expect a skill")
         expected[case_id] = (group, choices, held_out)

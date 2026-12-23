@@ -1,7 +1,7 @@
 ---
 name: integratability
 description: >-
-  Bounds integration work when asked "reduce adapter glue", "wire agreed contracts", or "assign glue-code ownership". Before routing connection work, Ask the user: assembly effort, exchange meaning, or joined behavior? Not for exchange meaning (see interoperability).
+  Reduces the work of wiring components together when asked "reduce adapter glue", "wire agreed contracts", or "assign glue-code ownership". Not for exchange meaning (see interoperability) or setting up a packaged deployment (see installability).
 ---
 
 # Integratability
@@ -26,12 +26,14 @@ setup of a supplied deployment (`installability`).
 
 ## Workflow
 
-1. Clarify: Read component interfaces, composition roots, configuration loaders,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is the obstacle assembly work, exchanged meaning, or setup of an already
+   packaged deployment?", then Ask the user that question and, if the answer names a
+   sibling in Use when / Don't use when, hand off to that skill.
+   Read component interfaces, composition roots, configuration loaders,
    startup dependencies, adapter code, and integration docs before specifying.
    Reconstruct the connection from checked-in artifacts rather than an author's
    remembered setup.
-   If the request is merely "connect them," then Ask the user whether assembly
-   work, exchange behavior, or deployment setup is failing.
 
 2. Specify: Name supplied components, permitted glue changes, prerequisites,
    integration owner, effort accounting boundary, and a runnable connected result.
@@ -39,11 +41,10 @@ setup of a supplied deployment (`installability`).
    wire supplied interfaces through the composition layer without editing
    component internals; confirm with the user/stakeholder.
    Count actual tasks, waiting dependencies, and unplanned edits separately.
-   For a fix, ask at most three questions covering the desired path, allowed
-   change surface, and the supplied prerequisites before moving to design.
    State every assumption and proposed default to the user before building; ask at most
    three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   smallest version. For a fix, cover the desired path, allowed change surface, and
+   supplied prerequisites in those questions before moving to design.
 
 3. Design/Implement: Read [assembly decisions](./references/design-guide.md)
    when introducing bindings, prerequisite validation, or an adapter seam.
@@ -82,8 +83,8 @@ Specify; confirm with the user/stakeholder rather than inventing a duration.
   each component to know its neighbor's deployment vocabulary expands assembly work.
 - Charge a missing adapter or prerequisite to the integration ledger even when
   its implementation belongs to another team; "provided elsewhere" is not supplied.
-- Distinguish an adapter using public interfaces from edits to both components'
-  internals; the latter changes the declared integration surface.
+- Count waiting on another team's interface or registration as its own blocked
+  ledger row, not as zero-effort glue; waiting is integration work even with no edit.
 - Keep the connected smoke path executable from the supplied prerequisites;
   undocumented manual registrations make the claimed assembly unreconstructable.
 
@@ -96,6 +97,8 @@ results, including failed setup steps. Do not subtract waiting or rework silentl
 Check that a missing required input fails with a named prerequisite before
 downstream execution.
 Inspect whether a test bypasses the real composition root.
+Compare the diff against the permitted surface: an adapter over public interfaces
+stays inside it, while edits to component internals change the declared surface.
 Use semantic contract tests separately when the request also includes exchange
 meaning; launching both processes is insufficient evidence for either concern.
 

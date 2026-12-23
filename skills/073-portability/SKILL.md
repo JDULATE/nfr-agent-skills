@@ -1,7 +1,7 @@
 ---
 name: portability
 description: >-
-  Moves execution platforms when asked "isolate OS assumptions", "adapt to the target runtime", or "preserve behavior on the new platform". Ask the user if platform differences vs installation alone is unclear. Not for setup on one target (see installability), locale adaptation (see localizability), or user movement (see mobility).
+  Moves software to another execution platform when asked "isolate OS assumptions", "adapt to the target runtime", or "preserve behavior on the new platform". Not for setup on one target (see installability), locale adaptation (see localizability), or user movement (see mobility).
 ---
 
 # Portability
@@ -24,7 +24,12 @@ movement (`mobility`) from migration of the software's execution environment.
 
 ## Workflow
 
-1. Clarify: Read build/deployment definitions, runtime interfaces, filesystem and
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Are we moving software across execution environments, installing
+   on one target, or adapting language and locale?", then Ask the user that question
+   and, if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read build/deployment definitions, runtime interfaces, filesystem and
    process assumptions, configuration, native boundaries, and behavior tests first.
    Record the actual source and target profiles rather than assuming platform facts.
    If a target capability or required behavior is unknown, then Ask the user

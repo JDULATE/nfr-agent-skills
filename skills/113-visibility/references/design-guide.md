@@ -16,8 +16,11 @@ Use a status view to expose known state, not to invent diagnostic explanations.
 subject = resolve_requested_subject(request)
 require existing_policy_allows(actor, subject)
 row = read_projection(subject.identity, actor.scope)
+if read_failed(row): return visible_unreadable(subject)
 if row is absent: return visible_unknown(subject)
 if observation_time_not_comparable(row): return visible_unknown(subject)
+# proposed rule; confirm with the user/stakeholder
+if row.state is terminal: return visible_terminal(subject, row.state, row.observed_at)
 if older_than_confirmed_freshness(row):
   return visible_stale(subject, row.state, row.observed_at)
 return visible_observation(subject, row.state, row.progress, row.observed_at)

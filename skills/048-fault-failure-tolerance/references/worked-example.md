@@ -19,6 +19,23 @@ no actual datastore primitive or atomicity property is assumed here.
 | Replayed op-mint | Same logical result, no duplicate effect | Original identity retained |
 | Fault clears | No stale owner commits conflicting result | Return-to-normal state inspected |
 
+## Ownership transition (candidate design)
+
+One candidate enforcement shows how a stale commit is refused. It uses an owner
+record with a monotonically increasing epoch that the effect write must present;
+whether the real store can check both in one step must be confirmed, not assumed.
+
+| Step | Owner record for op-mint | Commit attempt | Outcome |
+| --- | --- | --- | --- |
+| Admission | owner worker-slate, epoch 1 | none | pending |
+| Takeover after held fail-stop | owner worker-amber, epoch 2 | none | pending |
+| worker-amber commits | unchanged | presents epoch 2 | accepted; result created once |
+| Delayed worker-slate write (extended model) | unchanged | presents epoch 1 | refused as stale; no second effect |
+
+The refusal row belongs to the delayed-ownership extension below, not to the
+fail-stop trial. Without a store check that ties epoch and effect together,
+record the stale-commit risk as unresolved instead of claiming fencing.
+
 ## Requirement proposal
 
 Illustrative fault scope; confirm with the user/stakeholder:

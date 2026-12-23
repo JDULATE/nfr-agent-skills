@@ -17,6 +17,8 @@ Illustrative pseudocode; names belong to this local fixture.
 compose(host_config):
     if not host_config.contains("jobs_address"):
         return MissingPrerequisite("jobs_address")
+    if not host_config.contains("queue_registration"):
+        return MissingPrerequisite("queue_registration")
     transport = make_transport(host_config["jobs_address"])
     worker = make_worker(inbox=transport)
     return worker

@@ -1,7 +1,7 @@
 ---
 name: complexity-interacting-complexity
 description: >-
-  Maps interaction burden when tickets say "these flags change each other", "callbacks trigger a chain reaction", or "how many paths must we reason about". Not for choosing fewer mechanisms (see simplicity) or locating one execution defect (see debuggability).
+  Maps interaction burden when tickets say "these flags change each other", "callbacks trigger a chain reaction", or "how many paths must we reason about". Not for choosing fewer mechanisms (see simplicity), one edit's impact (see modifiability), or locating one execution defect (see debuggability).
 ---
 
 # Complexity/Interacting Complexity
@@ -23,10 +23,16 @@ and finding a particular execution defect (`debuggability`).
 - Route the impact and effort of one requested edit to `modifiability`.
 - Route general cause inspection without an interaction-burden question to
   `analyzability`; do not use this skill as a synonym for all diagnosis.
+- Route localizing one failing execution to `debuggability`.
 
 ## Workflow
 
-1. Clarify: Read call paths, event subscriptions, flag definitions, state
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Are we reducing interaction burden, removing an unnecessary
+   mechanism, or bounding the work for one edit?", then Ask the user that question
+   and, if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read call paths, event subscriptions, flag definitions, state
    ownership, architecture docs, and scenario tests before specifying.
    Identify the decision a maintainer must reason through.
    If "too complex" names no scenario or burden, then Ask the user which paths,
@@ -35,12 +41,12 @@ and finding a particular execution defect (`debuggability`).
 2. Specify: Record elements, dependency types, supported combinations, reachable
    states, interaction evidence, and the proposed acceptance question.
    If no threshold exists, then propose a labeled illustrative default:
-   explain the selected scenario with an explicit path/combination ledger and
-   eliminate unexplained reentry obligations; confirm with the user/stakeholder.
-   Ask at most three questions on scenario scope, required interactions, and
-   acceptable changes before proposing a bounded intervention.
+   record every reentry, cross-flag constraint, and shared ordering decision for
+   the selected scenario in the ledger, and remove or explicitly justify each;
+   confirm with the user/stakeholder.
    State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
+   three questions, on scenario scope, required interactions, and acceptable
+   changes, and stop for the user's reply only when a decision goes beyond the
    smallest version.
 
 3. Design/Implement: Read [interaction decisions](./references/design-guide.md)
@@ -80,8 +86,8 @@ confirm with the user/stakeholder before making it an acceptance gate.
   combination can make a syntactic cycle irrelevant or activate a hidden one.
 - Track callback reentry separately from call count; repeated entry can introduce
   a termination obligation that a shorter static graph conceals.
-- Keep shared decisions visible across module boundaries; moving a dependency
-  behind a facade does not remove the need to coordinate that decision.
+- Record the termination condition for each reachable feedback path; a trace stop
+  guard is an inspection boundary, not evidence that the real execution terminates.
 - Do not equate fewer branches with a smaller supported state space; independent
   choices and cross-choice constraints determine the cases that need reasoning.
 

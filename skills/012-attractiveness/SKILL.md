@@ -1,7 +1,7 @@
 ---
 name: attractiveness
 description: >-
-  Tests appearance when asked "compare these visual styles", "this layout looks dull", or "review the screen design". Ask the user if looks vs feelings after use is unclear. Not for feelings after use (see likeability), recognizing characters (see legibility), or completing tasks (see usability).
+  Evaluates visual appeal, composition, and style when asked "compare these visual styles", "this layout looks dull", or "review the screen design". Ask the user: visual appeal, feelings after use, or recognizing characters? Not for feelings after use (see likeability), recognizing characters (see legibility), or completing tasks (see usability).
 ---
 # Attractiveness
 
@@ -18,10 +18,16 @@ interaction (`likeability`), symbol recognition (`legibility`), and successful t
   an appealing screen can still exclude its intended users.
 - Route complaints about the experience after a task to `likeability` unless
   the user identifies appearance as the acceptance question.
+- Route task completion, errors, and recovery effort to `usability`; a preferred
+  style does not show that users finish the task.
 
 ## Workflow
 
-1. Clarify: Inspect existing presentation code, theme assets, design docs, and
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is acceptance visual appeal, subjective response after interaction, or ability
+   to recognize characters?", then Ask the user that question and, if the answer
+   names a sibling in Use when / Don't use when, hand off to that skill.
+   Inspect existing presentation code, theme assets, design docs, and
    supported viewing contexts before choosing aesthetic changes.
    If the complaint concerns mistakes or unreadable symbols, then separate visual
    appeal from `usability` task checks or `legibility` recognition checks.
@@ -36,20 +42,21 @@ interaction (`likeability`), symbol recognition (`legibility`), and successful t
    Context: same viewport, state, content, and delivery quality for compared variants.
    Task: view each variant without task interaction; describe visual appeal and reasons.
    Response: anchored 5-point visual-appeal scale, low = unappealing, high = appealing.
-   Decision: report response distributions and comments; no winning cutoff is assumed.
+   Decision: prefer a variant only if, within each named audience, more respondents
+   rate it above than below the original; report distributions, comments, and ties;
+   otherwise report no preference.
    Preservation: same information, controls, brand constraints, and recognition checks.
    Evidence: variant revision, viewing context, presentation order, and response records.
    Status: proposed evaluation, not evidence of audience preference.
    ```
 
-   Ask at most three grouped questions: whose appearance judgments matter;
+   Ask at most three questions: whose appearance judgments matter;
    which visual/brand and viewing constraints apply; and which comparison or
    acceptance rule should replace the proposal. Proceed to a reversible style draft.
    If the stakeholder supplies no numeric goal, then use the illustrative scale
    and confirm with the user/stakeholder before selecting an acceptance rule.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   State every assumption and proposed default to the user before building; stop for
+   the user's reply only when a decision goes beyond the smallest version.
 
 3. Design/Implement: Read [visual comparison practices](./references/design-patterns.md)
    when choosing variants or reducing presentation confounds.
@@ -78,7 +85,9 @@ interaction (`likeability`), symbol recognition (`legibility`), and successful t
   `{information_controls_and_recognition_constraints}`, verified by `{render_review}`
   alongside `{separate_aesthetic_comparison}`.
 
-Use the illustrative response scale above when no measure exists; confirm with the user/stakeholder. Ask the user for the decision rule, rather than inventing taste consensus.
+Use the illustrative response scale and per-audience decision rule above when no
+measure exists; confirm with the user/stakeholder. Ask the user to replace the rule
+if it does not fit, rather than inventing taste consensus.
 
 ## Rules of thumb
 
@@ -90,8 +99,9 @@ Use the illustrative response scale above when no measure exists; confirm with t
   can make a layout seem attractive while its actual content changes the composition.
 - Don't choose a visual winner from completion speed; faster interaction can coexist
   with a less appealing style and answers a different acceptance question.
-- Do retain opposing visual preferences by audience/context; averaging away a
-  disliked variant's audience is not evidence that its appearance suits them.
+- Do retain which visual dimension each audience rejected, such as spacing or
+  surface tone; a pooled preference for a bundled variant cannot show that each
+  changed dimension suits every audience.
 
 ## Verification
 

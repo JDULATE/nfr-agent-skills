@@ -26,7 +26,19 @@ evaluate(rule, actor, resource):
     return "unsupported-rule"
 ```
 
-A combining policy must define how no-decision and deny differ.
+A combining policy must define how no-decision and deny differ. The fixture's
+illustrative policy (confirm with the user/stakeholder) reproduces every
+effective result in the worked example:
+
+```text
+combine(local, inherited):
+    if local == "deny": return "deny"
+    if local == "allow": return "allow"
+    if local == "no-decision":
+        return inherited if inherited exists else "deny"
+    if local == "unsupported-rule": return "refused"
+```
+
 Do not present this sketch as a complete access-control mechanism.
 Security enforcement requires its own scoped controls and evidence.
 

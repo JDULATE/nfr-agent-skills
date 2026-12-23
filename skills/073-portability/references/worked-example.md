@@ -53,6 +53,23 @@ No domain source changes are needed for this constructed adaptation.
 Use target-without-store, identical to the target profile except it cannot write
 artifact-store. The capability check must report unsupported required output.
 It must not silently write scratch-store and call the migration complete.
+```text
+result = unsupported-capability: write artifact-store
+artifact-store = empty
+scratch-store = empty
+migration = not complete
+```
+
+## Generated-artifact variant
+
+Suppose the source build also emits index-fern, a generated artifact bound to the
+source profile, and the target profile's capability check rejects it.
+```text
+index-fern on target = rejected
+action = rebuild index-fern under the target profile, then re-run the check
+if not rebuilt or not exercised: report index-fern unverified; migration not complete
+```
+Source-side build success is not evidence for the target.
 
 ## Adaptation ledger
 

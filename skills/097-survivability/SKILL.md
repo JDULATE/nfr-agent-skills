@@ -1,7 +1,7 @@
 ---
 name: survivability
 description: >-
-  Keeps missions running when asked "dispatch after site loss", "work without login", or "reconcile offline work". Ask the user what must continue during disruption rather than be restored afterward. Not for normal restoration (see recoverability), routine fault handling (see fault-failure-tolerance), or uptime accounting (see availability).
+  Keeps essential missions running through disruption when asked "dispatch after site loss", "work without login", or "reconcile offline work". Ask the user what must continue rather than be restored. Not for normal restoration (see recoverability), routine fault handling (see fault-failure-tolerance), or uptime accounting (see availability).
 ---
 # Survivability
 
@@ -10,8 +10,9 @@ description: >-
 Survivability means explicitly selected essential mission functions persist
 through a severe, scoped disruption. Define minimum mission results and permitted
 degradation under lost normal resources; distinguish routine fault service
-(`fault-failure-tolerance`), restoration afterward (`recoverability`), and normal
-all-journey usable-time accounting (`availability`).
+(`fault-failure-tolerance`), restoration afterward (`recoverability`), and
+usable-time accounting for named journeys under normal operating conditions
+(`availability`); severe disruption and surviving resources set this skill apart.
 
 ## Use when / Don't use when
 
@@ -23,7 +24,12 @@ all-journey usable-time accounting (`availability`).
 
 ## Workflow
 
-1. Clarify: Read mission-path code, dependency/config maps, continuity docs,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Which essential mission must persist through severe disruption, rather than
+   normal restoration or routine fault continuation?", then Ask the user that
+   question and, if the answer names a sibling in Use when / Don't use when, hand
+   off to that skill.
+   Read mission-path code, dependency/config maps, continuity docs,
    authority/state rules, and severe-disruption scenarios before choosing a mode.
    If essential functions or severe scope are unspecified, then Ask the user;
    do not assume every normal feature is essential or that any fallback is acceptable.
@@ -44,14 +50,13 @@ all-journey usable-time accounting (`availability`).
    Status: proposed scope; no permission to bypass mission, data, or harm constraints.
    ```
 
-   Ask at most three groups about essential mission/results; disruption, surviving
-   resources and duration; and permitted degradation, authority, or handback constraints.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about essential mission/results; disruption, surviving resources and
+   duration; and permitted degradation, authority, or handback constraints), and stop
+   for the user's reply only when a decision goes beyond the smallest version.
    Continue to a mission-path design without claiming an unverified alternate survives.
    If no duration is supplied, then propose the illustrative mission trial and
    confirm with the user/stakeholder before treating its horizon as sufficient.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [essential-mission practices](./references/design-patterns.md)
    when separating optional work, building an alternate, or reconciling handback.

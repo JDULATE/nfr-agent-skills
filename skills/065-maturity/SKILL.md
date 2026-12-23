@@ -1,7 +1,7 @@
 ---
 name: maturity
 description: >-
-  Assesses operating history when asked "check use since the fix", "link returning defects", or "review exercised workflows". Ask the user if past experience vs future failure trials is unclear. Not for future failure trials (see reliability), combined assurance (see dependability), or upkeep effort (see maintainability).
+  Assesses operating history since a release or fix when asked "check use since the fix", "link returning defects", or "review exercised workflows". Ask the user if past experience vs future failure trials is unclear. Not for future failure trials (see reliability), combined assurance (see dependability), or upkeep effort (see maintainability).
 ---
 # Maturity
 
@@ -23,7 +23,11 @@ a combined reliance case (`dependability`), and maintenance effort (`maintainabi
 
 ## Workflow
 
-1. Clarify: Read release/feature code history, deployment docs, actual operation
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Do you need readiness from history, a future failure-free trial, or a combined
+   reliance argument?", then Ask the user that question and, if the answer names a
+   sibling in Use when / Don't use when, hand off to that skill.
+   Read release/feature code history, deployment docs, actual operation
    records, incident/defect history, and repair follow-up before judging readiness.
    If the supplied evidence belongs to a different version, audience, or workload,
    then separate transferable experience from the intended-use gaps instead of merging it.
@@ -40,18 +44,19 @@ a combined reliance case (`dependability`), and maintenance effort (`maintainabi
    Defects: severity/recurrence definitions need the stakeholder; closed labels are not evidence.
    Repairs: source change plus verification and relevant post-change operating follow-up.
    Gaps: unexercised features, missing telemetry/history, and changed-context assumptions.
-   Decision rule: each readiness condition supported, explicitly conditional, or unresolved.
+   Decision rule: each readiness condition supported, explicitly conditional, or unresolved;
+   only supported conditions permit wider use, and the decision owner must accept
+   each conditional or unresolved one explicitly before it does.
    Status: proposed evidence window; age alone and invented maturity scores confer no readiness.
    ```
 
-   Ask at most three groups about intended use/readiness; available history and
-   qualifying contexts; and criticality, required follow-up, or decision authority.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about intended use/readiness; available history and qualifying
+   contexts; and criticality, required follow-up, or decision authority), and stop for
+   the user's reply only when a decision goes beyond the smallest version.
    Continue to a versioned experience ledger without fabricating missing episodes.
    If no review window exists, then offer the illustrative history window and
    confirm with the user/stakeholder before treating it as sufficient coverage.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [operational-history practices](./references/design-patterns.md)
    when mapping exposure, recurring defects, and verified repairs.

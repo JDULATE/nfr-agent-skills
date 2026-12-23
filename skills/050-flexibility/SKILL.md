@@ -19,10 +19,16 @@ and actually moving between arrangements (`reconfigurability`).
 - Route contextual fitting to `tailorability` and user-defined behavior beyond
   built-in choices to `customizability`; alternatives alone do not prove either.
 - Route moving in-progress work between arrangements to `reconfigurability`.
+- Route accommodating a specified change in the external environment to `adaptability`;
+  offering alternatives does not show that change is accommodated.
 
 ## Workflow
 
-1. Clarify: Read task code, dispatch decisions, mode docs, supported arrangements,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Are you choosing supported alternatives, accommodating an external change, or
+   transitioning a running arrangement?", then Ask the user that question and, if
+   the answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Read task code, dispatch decisions, mode docs, supported arrangements,
    and acceptance examples before specifying useful alternatives.
    If only a parameter value differs, then Ask the user whether `adjustability`
    or the valid settings menu in `configurability` is the real concern.
@@ -41,14 +47,13 @@ and actually moving between arrangements (`reconfigurability`).
    Owner/status: task owner; alternative set, prerequisites, and defaults proposed.
    ```
 
-   Ask at most three questions: shared outcome and useful alternatives; who may
-   choose under which conditions; and differences or constraints needing revision.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (covering shared outcome and useful alternatives; who may choose
+   under which conditions; and differences or constraints needing revision), and stop
+   for the user's reply only when a decision goes beyond the smallest version.
    Proceed to an alternatives design without promising live switching.
    If no choice set is given, then propose the illustrative pair only where
    relevant and confirm with the user/stakeholder before accepting that scope.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [alternative patterns](./references/design-patterns.md) when
    choosing common obligations, route-specific prerequisites, and selection behavior.

@@ -15,22 +15,34 @@ Use supplied local rules here; do not invent external obligations.
 Illustrative pseudocode; these local names are not standard identifiers.
 
 ```text
-check_event(event):
-    findings = []
-    if not event.contains("kind") or not is_text(event.kind):
-        findings.append({rule: "required-kind", path: "kind"})
-    if event.contains("kind") and not lower_snake_name(event.kind):
-        findings.append({rule: "kind-spelling", path: "kind"})
-    return findings
+check_event(event, rules, exceptions):
+    results = {}
+    has_kind = event.contains("kind")
+    results["required-kind"] = pass if has_kind and is_text(event.kind) else fail
+    if not has_kind:
+        results["kind-spelling"] = unknown
+    else:
+        results["kind-spelling"] = pass if is_text(event.kind) and lower_snake_name(event.kind) else fail
+    for rule in rules:
+        if rule.id not in results:
+            results[rule.id] = rule.evaluate(event)   // pass, fail, or unknown
+        if rule.applicability(event) == false:
+            results[rule.id] = not-applicable
+        if rule.applicability(event) == unknown:
+            results[rule.id] = unknown
+        if matching_exception(exceptions, event, rule) and results[rule.id] == fail:
+            results[rule.id] = exempted   // keep the violation evidence beside it
+    return {rule_revision: rules.loaded_revision, results: results}
 ```
 
 Use lower_snake_name only when the supplied naming rule actually selects it.
 The fixture defines its accepted characters and separator behavior explicitly.
-The spelling predicate returns false for nontext values.
+A nontext kind fails spelling because the supplied rule requires lowercase ASCII
+text; a missing kind leaves spelling unknown because there is nothing to inspect.
 Do not add a preferred style as an unstated obligation.
 
 ## Scope of results
 
-The sketch checks two predicates only.
-Its empty finding list says nothing about additional selected rules.
+The sketch returns one result per enumerated rule.
+A rule missing from `rules` has no result, which says nothing about whether it holds.
 Combine it with a rule-to-check inventory before producing a whole-scope result.

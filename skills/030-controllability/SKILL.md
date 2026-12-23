@@ -1,7 +1,7 @@
 ---
 name: controllability
 description: >-
-  Makes runtime state changes controllable when tickets say "pause intake without killing active jobs", "resume only this worker", or "the stop command says OK but work keeps starting". Not for status display (see visibility), fleet policy (see manageability), or whole operator tasks (see operability).
+  Makes runtime state changes controllable when tickets say "pause intake without killing active jobs", "resume only this worker", or "the stop command says OK but work keeps starting". Not for read-only state inference (see observability), fleet policy (see manageability), or whole operator tasks (see operability).
 ---
 
 # Controllability
@@ -21,10 +21,16 @@ read-only state inference (`observability`).
 - Route a full operational procedure to `operability`.
 - Route policy assignment and reconciliation across installations to `manageability`.
 - Route adding test-only controls to `testability`.
+- Route inferring current state without changing it to `observability`.
 
 ## Workflow
 
-1. Clarify: Read command handlers, worker loops, authorization, state ownership,
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Is acceptance about one command taking effect, completing an
+   operator task, or coordinating a fleet policy?", then Ask the user that question
+   and, if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read command handlers, worker loops, authorization, state ownership,
    and operational docs before defining a control.
    Identify the authorized actor, target identity, requested state, and in-flight policy.
    If "stop" could mean pause intake, abort active work, or terminate the process,

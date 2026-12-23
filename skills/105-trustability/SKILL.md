@@ -23,7 +23,12 @@ in a particular output (`certainty`).
 
 ## Workflow
 
-1. Clarify: Read claimed behavior in code, product/docs messages, evidence,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Which stakeholder delegation decision needs evidence and limits, rather than
+   operational failure assurance or positive sentiment?", then Ask the user that
+   question and, if the answer names a sibling in Use when / Don't use when, hand
+   off to that skill.
+   Read claimed behavior in code, product/docs messages, evidence,
    limitations and the actual stakeholder decision before changing trust presentation.
    If the intended decision or decision owner is unknown, then Ask the user;
    do not optimize for reassurance or higher trust ratings without an evidence context.
@@ -37,20 +42,20 @@ in a particular output (`certainty`).
    Decision: named stakeholder considering a particular reliance or delegation.
    Claims: supported capability and actual evidence/context/revision, not broad confidence language.
    Limits: known exclusions, counterexamples and unknowns that could change the decision.
-   Trial gate: 0 hidden material limitations in the agreed decision-review fixtures.
+   Trial gate: 0 hidden material limitations in the agreed decision-review fixtures, and
+   each stakeholder probe answer matching the actually supported scope and permission.
    Presentation: evidence and limits available at the decision, with unsupported scope explicit.
    Authority: stakeholder confirms whether delegation is granted; a favorable card grants nothing.
    Output: conditional decision support and fallback, not a universal trust or safety verdict.
    ```
 
-   Ask at most three groups about decision/owner and consequence; claims,
-   evidence/limits; and materiality, authority, fallback or acceptance criteria.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about decision/owner and consequence; claims, evidence/limits; and
+   materiality, authority, fallback or acceptance criteria), and stop for the user's
+   reply only when a decision goes beyond the smallest version.
    Continue to a claim/decision map without inventing supporting evidence.
    If no criterion exists, then offer the illustrative material-limit gate and
    confirm with the user/stakeholder before adopting its decision/model scope.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [decision-support practices](./references/design-patterns.md)
    when placing claims, evidence, limits or a delegation boundary.

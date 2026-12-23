@@ -34,7 +34,15 @@ confirm with the user/stakeholder before adopting the cases or their scope.
 | What if the artifact exists but the worker never wrote ready? | The record remains queued; ready cannot be inferred from the artifact alone |
 
 Carry job identity, record phase, handoff, and artifact existence through each
-case. A diagram saying API -> worker -> ready without intermediate state teaches
-wrong predictions at the missing-handoff and pre-ready-write checkpoints.
+case. Before: a diagram saying API -> worker -> ready, with no intermediate state,
+produces these wrong predictions against the key:
+
+| Reader prediction from the API -> worker -> ready diagram | Key |
+| --- | --- |
+| Ready after `accepted(job-mint)` | No; the record is still queued |
+| Ready once `artifact-mint` exists | No; the record stays queued until the worker writes ready |
+
+After: the source outline above, with its queued state and status-reads-record
+line, lets the same questions be answered correctly from the material alone.
 These source rules are hypothetical. Actual transaction, queue, and recovery
 semantics need project evidence; no production behavior or audience result is asserted.

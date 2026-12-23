@@ -22,7 +22,12 @@ question (`auditability`) and practical test control/observation (`testability`)
 
 ## Workflow
 
-1. Clarify: Read requirement/decision docs, implementation code, test/evidence
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Do you need artifact lineage, independent evidentiary
+   sufficiency, or runtime actor responsibility?", then Ask the user that question
+   and, if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read requirement/decision docs, implementation code, test/evidence
    artifacts and revision history before creating relationship links.
    If identifiers or artifact versions are ambiguous, then Ask the user which
    authoritative revision and relationship semantics the trace must represent.
@@ -36,20 +41,20 @@ question (`auditability`) and practical test control/observation (`testability`)
    Scope: selected requirement/decision through actual change and observed evidence artifacts.
    Edges: implements, motivates, verifies, supersedes; each must have reviewed meaning.
    Revisions: exact source/target versions; old evidence stays historical, not silently current.
-   Trial gate: 0 unexplained orphan links in the agreed forward/reverse trace fixtures.
+   Trial gate: 0 unexplained orphan links in the agreed forward/reverse trace fixtures,
+   and each retained link's relationship type confirmed against the linked content.
    Navigation: requirement -> implementation/evidence and changed artifact -> affected requirements.
    Evidence: relationship basis and actual result status, not merely a test-file pathname.
    Status: proposed trace scope, not proof the requirement itself is satisfied.
    ```
 
-   Ask at most three groups about authoritative artifacts/revisions; relationship
-   meanings and impact questions; and lifecycle, gaps or acceptance scope.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about authoritative artifacts/revisions; relationship meanings and
+   impact questions; and lifecycle, gaps or acceptance scope), and stop for the user's
+   reply only when a decision goes beyond the smallest version.
    Continue to a typed trace map without inventing missing relationship facts.
    If no criterion exists, then offer the illustrative orphan-link gate and
    confirm with the user/stakeholder before adopting its artifact/scope limits.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [relationship practices](./references/design-patterns.md)
    when choosing stable IDs, revisioned edges or evidence-status links.

@@ -19,6 +19,23 @@ The required contract preserves legitimate export to destination-mint.
 | Control dependency unavailable | Confirmed policy applied, not caller-supplied authority | Actual effect and unresolved availability trade-off |
 | Alert after forbidden export | Detection may be observed | Prevention still failed |
 
+## Filled control binding (candidate design)
+
+Trusted policy source: the server-side table `approved_destinations(team, destination)`,
+writable only by team admins. The export job stores only `report_id`; at the moment
+of sending, the sender looks up the report's owning team and checks the table.
+
+| Case | Check at send time | Outcome |
+| --- | --- | --- |
+| report-slate to destination-mint | (team-amber, destination-mint) present | sent |
+| report-slate to destination-coral | pair absent | refused; nothing sent; refusal logged |
+| Retry of the coral request | same check runs in the retry worker | refused again |
+| Policy table unreachable | no answer from the trusted source | fail closed: job held, not sent, owner alerted |
+
+Because the check runs in the sender, not only in the API handler, the retry path
+cannot bypass it. Fail-closed is this example's proposed degraded behavior; it
+delays legitimate exports during a policy outage, so confirm it with the user.
+
 ## Requirement example
 
 Illustrative modeled-path gate; confirm with the user/stakeholder:

@@ -1,7 +1,7 @@
 ---
 name: repeatability
 description: >-
-  Checks reruns with held conditions when asked "repeat the same fixture", "keep setup unchanged", or "compare repeated outputs". Ask the user if same setup vs independent reconstruction is unclear. Not for independent reconstruction elsewhere (see replicability) or bounds on service variation (see predictability).
+  Checks that reruns under held conditions give the same results when asked "repeat the same fixture", "keep setup unchanged", or "compare repeated outputs". Ask the user: same-setup rerun, independent reconstruction, or service variation bounds? Not for reconstruction elsewhere (see replicability) or service variation bounds (see predictability).
 ---
 
 # Repeatability
@@ -24,7 +24,12 @@ repeated execution of this procedure in this setup.
 
 ## Workflow
 
-1. Clarify: Read the procedure, fixture loaders, state stores, runner settings,
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Is this a repeated run in the same setup, independent
+   reconstruction, or bounds on service variation?", then Ask the user that question
+   and, if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read the procedure, fixture loaders, state stores, runner settings,
    clock/random inputs, and prior run artifacts before choosing held conditions.
    Identify the executor and the exact action that starts and ends a run.
    If "it varies" does not identify a procedure or held setup, then Ask the user
@@ -59,7 +64,8 @@ repeated execution of this procedure in this setup.
 
 5. Report: Return the run manifest, comparison outcomes, condition deviations,
    and supported scope of consistency.
-   If the run set is small or the setup differs from production, then report that
+   If the run count is below the confirmed count, or only the illustrative count
+   was used, or the setup differs from production, then report that
    limit rather than claiming deterministic behavior in every environment.
 
 ## Specification patterns
@@ -82,6 +88,8 @@ with the user/stakeholder; a chosen finite run set is evidence, not a universal 
   just to force matching outputs tests a different procedure.
 - Do name the executor and setup held across reruns; a fresh reconstruction by
   another team cannot establish this same-setup claim by substitution.
+- Don't score a rerun that started from a different recorded state as result
+  variation; classify it as a condition mismatch and rerun after repair.
 
 ## Verification
 

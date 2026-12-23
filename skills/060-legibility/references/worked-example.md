@@ -18,8 +18,17 @@ Propose: "Under `{recorded_viewing_conditions}`, `{audience}` shall distinguish
 | Candidate view shows only `asset_O0` | Clipping loses required suffix content even if visible symbols are recognized |
 | Source identifier changed to `asset_asset` | Different content, not improved recognition of the reported identifier |
 
-Record the actual display/medium, font used, scaling, background, and audience
-context for every candidate. Compare rendered outputs under those same conditions;
+Fixture conditions (fictional): Condition A is a kiosk display, identifier style
+S1, 100% scaling, dark background, viewers are warehouse staff reading at arm's
+length. Style S2 is a fictional monospace style whose zero and lowercase l have
+distinct forms; no real font is named.
+
+| Render under Condition A | Viewer transcription | Result |
+| --- | --- | --- |
+| Before: style S1 | `asset_00Il` | Fails: O read as zero |
+| After: style S2 | `asset_O0Il`; full suffix visible | Matches the oracle for this fixture only |
+
+Record these conditions for every candidate. Compare rendered outputs under them;
 do not infer a result from a requested style value that the target never delivered.
 Test a fallback condition if applicable and inspect the whole identifier boundary.
 

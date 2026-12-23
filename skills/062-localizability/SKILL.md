@@ -25,7 +25,11 @@ unclear concepts (`comprehensibility`) from locale adaptation.
 
 ## Workflow
 
-1. Clarify: Read resource lookup, formatting/parsing boundaries, data types,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is this language or locale adaptation, a platform move, or visual recognition of
+   characters?", then Ask the user that question and, if the answer names a sibling
+   in Use when / Don't use when, hand off to that skill.
+   Read resource lookup, formatting/parsing boundaries, data types,
    wire contracts, locale selection, and current translation workflow first.
    Identify the audience, affected surfaces, canonical meaning, and supplied conventions.
    If a real translation or regional rule is not provided, then Ask the user for
@@ -70,6 +74,9 @@ unclear concepts (`comprehensibility`) from locale adaptation.
 - **Formatting:** Display `{canonical_date_or_number}` using
   `{confirmed_locale_convention}`, while `{machine_boundary}` retains
   `{canonical_representation_and_meaning}`.
+- **Parsing:** Input `{locale_formatted_value}` under `{confirmed_locale_convention}`
+  shall parse to `{canonical_value}` or return `{explicit_parse_refusal}`, never
+  `{guessed_alternate_convention}`.
 - **Missing resources:** When `{resource_or_locale}` is unavailable, expose
   `{confirmed_missing_or_fallback_behavior}` and record `{unsupported_surface}`.
 

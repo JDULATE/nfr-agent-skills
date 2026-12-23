@@ -21,10 +21,16 @@ and action permission (`accessibility-access-control`).
   `performance-efficiency-time-or-space-bounds`.
 - Ask the user whether a better tier means service treatment or permission to
   access an operation/data; scheduling class is not an authorization grant.
+- Route service behavior and resource needs as a workload dimension grows to
+  `scalability`; class treatment at one load does not establish the growth curve.
 
 ## Workflow
 
-1. Clarify: Read classification, queues, schedulers, shared pools, admission code
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Are independent service-class obligations competing for resources, or is this
+   one operation bound or workload growth?", then Ask the user that question and, if
+   the answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Read classification, queues, schedulers, shared pools, admission code
    and service-policy docs before assigning priorities or shares.
    If callers can label their own privileged class, then identify the trusted
    entitlement/classification source rather than treating a request field as authority.
@@ -45,14 +51,13 @@ and action permission (`accessibility-access-control`).
    Status: proposed paired obligations, not a universal priority scheme or feasible-capacity proof.
    ```
 
-   Ask at most three groups about classes/entitlements; workload/resource envelope
-   and obligations for each class; and rejection, progress or acceptance constraints.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about classes/entitlements; workload/resource envelope and
+   obligations for each class; and rejection, progress or acceptance constraints), and
+   stop for the user's reply only when a decision goes beyond the smallest version.
    Continue to a bounded scheduler/admission design with unresolved capacity visible.
    If no targets exist, then offer the illustrative paired trial and confirm
    with the user/stakeholder before accepting its class limits or progress window.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [class-treatment practices](./references/design-patterns.md)
    when selecting admission, isolation, priority or minimum-progress handling.

@@ -1,7 +1,7 @@
 ---
 name: reconfigurability
 description: >-
-  Preserves state across configuration transitions when asked "switch modes with queued work", "resume a config change", or "check cutover ownership". Ask the user whether the arrangement changes or a value is tuned. Not for the options menu (see configurability), tuning a value (see adjustability), or supporting alternatives (see flexibility).
+  Preserves state across configuration transitions when asked "switch modes with queued work", "resume a config change", or "check cutover ownership". Not for the options menu (see configurability), tuning a value (see adjustability), or supporting alternatives (see flexibility).
 ---
 # Reconfigurability
 
@@ -18,11 +18,18 @@ scalar tuning (`adjustability`), and independent alternatives (`flexibility`).
   an existing configuration to another without unexplained state loss.
 - Route defining settings to `configurability`; parsing the target document does
   not establish that running work has moved to that arrangement.
+- Route tuning a scalar within the unchanged arrangement to `adjustability`; a
+  value readback does not need a transition contract.
 - Route a sequence of future transitions and inherited obligations to `evolvability`.
 
 ## Workflow
 
-1. Clarify: Read arrangement-selection code, queue/state ownership, application
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Are you applying a stateful arrangement transition, defining supported options,
+   or tuning a scalar within the same setup?", then Ask the user that question and,
+   if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read arrangement-selection code, queue/state ownership, application
    checkpoints, rollback behavior, and operator docs before specifying a transition.
    If the request is only an existing scalar adjustment, then use `adjustability`;
    Ask the user what arrangement or in-progress ownership actually changes here.
@@ -47,9 +54,8 @@ scalar tuning (`adjustability`), and independent alternatives (`flexibility`).
    Proceed to a checkpoint design without assuming lossless or interruption-free change.
    If a bound is missing, then offer the illustrative identity-loss bound and
    confirm with the user/stakeholder before accepting its scope or work semantics.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   State every assumption and proposed default to the user before building; stop for
+   the user's reply only when a decision goes beyond the smallest version.
 
 3. Design/Implement: Read [transition patterns](./references/design-patterns.md) when
    choosing admission boundaries, ownership transfer, or partial-application recovery.

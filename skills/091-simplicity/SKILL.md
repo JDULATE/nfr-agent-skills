@@ -1,7 +1,7 @@
 ---
 name: simplicity
 description: >-
-  Removes unjustified machinery when asked "remove an unused dispatcher", "drop a fixed-path registry", or "justify a plugin framework". Ask the user which mechanism lacks a requirement before routing complexity complaints. Not for mapping interaction burden (see complexity-interacting-complexity) or reading flow alone (see readability).
+  Removes unjustified machinery when asked "remove an unused dispatcher", "drop a fixed-path registry", or "justify a plugin framework". Not for mapping interaction burden (see complexity-interacting-complexity), reading flow alone (see readability), or designing a needed extension contract (see extendability).
 ---
 
 # Simplicity
@@ -27,7 +27,11 @@ flow without changing design mechanisms (`readability`).
 
 ## Workflow
 
-1. Clarify: Read supported-feature docs, call sites, configuration, extension
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is the goal removing unnecessary mechanisms, reducing interaction burden, or
+   making the text easier to follow?", then Ask the user that question and, if the
+   answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Read supported-feature docs, call sites, configuration, extension
    registrations, tests, and architecture decisions before proposing removal.
    Identify actual consumers of each candidate mechanism.
    If a mechanism's purpose is unknown, then Ask the user whether it satisfies
@@ -38,11 +42,10 @@ flow without changing design mechanisms (`readability`).
    If no reduction target exists, then propose a labeled illustrative default:
    remove only mechanisms with no identified required role in the fixed path,
    preserving its contract; confirm with the user/stakeholder.
-   Ask at most three grouped questions about the supported purpose, external
-   consumers, and future obligations already accepted by the stakeholder.
    State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   three questions, about the supported purpose, external consumers, and accepted
+   future obligations, and stop for the user's reply only when a decision goes
+   beyond the smallest version.
 
 3. Design/Implement: Read [removal decisions](./references/design-guide.md)
    when replacing unjustified registries, lifecycle layers, or duplicate paths.
@@ -81,13 +84,16 @@ is supplied; confirm with the user/stakeholder before discarding an obligation.
   selecting among alternatives; a currently unused hook can still have an accepted role.
 - Do not keep a registry solely to anticipate unspecified future variants;
   distinguish an accepted extension obligation from speculation before retaining it.
-- Prefer a direct fixed-path call over a new facade that merely hides the same
-  unused dispatch machinery; concealment does not remove the mechanism.
+- Count a mechanism as removed only when it leaves the executed path; a renamed
+  wrapper or facade that still calls lookup or factory fails the removal objective
+  even with identical output.
+- Treat a documented registration API or extension point as a consumer even with
+  zero in-repository registrations; confirm with its owner before removing it.
 
 ## Verification
 
-Use requirement-to-mechanism review, consumer search, and focused behavior
-regression categories. Inspect registrations and external callers as well as
+Use requirement-to-mechanism review, consumer search, and retained contract
+cases: required output, unsupported-input refusal, and lifecycle/writer effects. Inspect registrations and external callers as well as
 the most common entrypoint.
 Retain original inputs, output artifacts, refused cases, and lifecycle effects.
 Check required initialization and cleanup independently of the removed wrapper.

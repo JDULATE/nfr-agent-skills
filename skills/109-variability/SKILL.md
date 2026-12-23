@@ -1,7 +1,7 @@
 ---
 name: variability
 description: >-
-  Constrains product-family features when asked "reject invalid builds", "make export require audit", or "list allowed feature sets". Before routing editions, Ask the user: feature-combination rules, instance settings, or custom content? Not for settings of one instance (see configurability) or applying a transition (see reconfigurability).
+  Constrains product-family feature combinations when asked "reject invalid builds", "make export require audit", or "list allowed feature sets". For editions, Ask the user: family combination rules, one instance's settings, or a live switch? Not for settings of one instance (see configurability) or applying a transition (see reconfigurability).
 ---
 
 # Variability
@@ -26,7 +26,11 @@ Separate family-level alternatives from settings of an instance
 
 ## Workflow
 
-1. Clarify: Read feature manifests, build selection, generated artifacts,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is this product-family combination control, a supported instance setting, or
+   switching an operating configuration?", then Ask the user that question and, if
+   the answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Read feature manifests, build selection, generated artifacts,
    edition docs, and dependency rules before modeling variants.
    Identify what actually differs between family members.
    If "more variants" names no product family or binding stage, then Ask the
@@ -37,11 +41,10 @@ Separate family-level alternatives from settings of an instance
    If no target exists, then propose a labeled illustrative default:
    declared feature constraints checked before any variant artifacts are emitted;
    confirm with the user/stakeholder.
-   Ask at most three questions about the family, feature relationships,
-   and binding/derivation boundary before changing build logic.
    State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   three questions (the Clarify routing question excluded) about the family, feature
+   relationships, and binding/derivation boundary, and stop for the user's reply only
+   when a decision goes beyond the smallest version.
 
 3. Design/Implement: Read [variant decisions](./references/design-guide.md)
    when encoding implications, exclusions, and artifact derivation.
@@ -82,6 +85,9 @@ numeric objective exists; confirm with the user/stakeholder before accepting it.
   a supported setting or safe transition in an already running instance.
 - Make every enabled feature visible in derivation evidence; silently dropping
   a selected feature changes the variant instead of satisfying its constraints.
+- Keep a choice in the family model only if it binds before derivation for every
+  member; a choice that differs per running instance belongs to configuration,
+  not to the variant's feature set.
 
 ## Verification
 

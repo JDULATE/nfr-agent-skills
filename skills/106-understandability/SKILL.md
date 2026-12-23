@@ -1,7 +1,7 @@
 ---
 name: understandability
 description: >-
-  Explains a system model when asked "map component duties", "explain state ownership", or "follow service interactions". Before routing comprehension requests, Ask the user: whole-system relationships or one explanation? Not for one unclear explanation (see comprehensibility), reading flow (see readability), or topic breadth (see comprehensiveness).
+  Explains a system model when asked "map component duties", "explain state ownership", or "follow service interactions". Ask the user if the gap is the system model, one explanation, or missing topics. Not for one unclear explanation (see comprehensibility), reading flow (see readability), or topic breadth (see comprehensiveness).
 ---
 # Understandability
 
@@ -16,6 +16,9 @@ and causal paths in the project; separate interpreting one explanation
 
 - Apply when maintainers cannot explain how components cooperate, where state
   becomes authoritative, or why a cross-component path produces an observed outcome.
+- Route one unclear explanation to `comprehensibility` and missing documentation
+  topics to `comprehensiveness`; a correct model is about relationships, not breadth.
+- Route reading flow and wording of a passage to `readability`.
 - Route acquisition of task skill to `learnability` and provided instruction to
   `trainability`; a correct model is not proof of practiced task competence.
 - Route diagnosing one failing execution to `debuggability` rather than expanding
@@ -23,7 +26,12 @@ and causal paths in the project; separate interpreting one explanation
 
 ## Workflow
 
-1. Clarify: Read system entrypoint code, state writes/readers, asynchronous paths,
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Is the gap a whole-system causal model, one explanation's
+   meaning, or missing documentation topics?", then Ask the user that question and,
+   if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read system entrypoint code, state writes/readers, asynchronous paths,
    architecture docs, tests, and decision records before describing the model.
    If source behavior conflicts with the diagram or intended design, then Ask
    the user which is being explained and mark the disagreement instead of inventing agreement.
@@ -43,14 +51,14 @@ and causal paths in the project; separate interpreting one explanation
    Open items: intended versus actual behavior, audience context, questions and owner.
    ```
 
-   Ask at most three groups about audience and system questions; authoritative
-   sources and intended/actual gaps; and allowed context or proposed task changes.
+   Ask at most three questions, one per group: audience and system questions;
+   authoritative sources and intended/actual gaps; and allowed context or proposed
+   task changes.
    Proceed to a bounded model sketch without claiming an exhaustive system explanation.
    If no criterion is supplied, then offer the illustrative prediction trial and
    confirm with the user/stakeholder before using it as an audience acceptance gate.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   State every assumption and proposed default to the user before building; stop for
+   the user's reply only when a decision goes beyond the smallest version.
 
 3. Design/Implement: Read [model patterns](./references/design-patterns.md) when
    explaining ownership, asynchronous handoffs, or cause-to-state paths.
@@ -85,8 +93,9 @@ confirm with the user/stakeholder. Ask the user which questions make the model u
 
 ## Rules of thumb
 
-- Do separate accepted requests from completed business results in the model;
-  merging them teaches a false prediction at every asynchronous handoff.
+- Do name, at each asynchronous handoff, the component whose record makes the
+  business result authoritative; a model that lets the caller's acknowledgement
+  stand in for that record teaches a false completion prediction across the system.
 - Do connect each important state change to its actual writer and consumer;
   component names alone cannot explain who makes an outcome authoritative.
 - Do include a failure or interrupted edge for the selected path; a success-only

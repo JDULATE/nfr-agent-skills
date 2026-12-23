@@ -1,7 +1,7 @@
 ---
 name: nfr-selector
 description: >-
-  Selects and sequences NFR skills when asked "which NFRs matter?", "make this production-ready", or "balance security and speed". Proposes the smallest covering set and exposes conflicts. Not for a single identified quality (see performance-efficiency-time-or-space-bounds).
+  Selects, prioritizes, and sequences the NFR skills a project needs when asked "which NFRs matter?", "make this production-ready", or "balance security and speed". Proposes the smallest covering set and exposes conflicts. Not for one already identified quality; use that quality's skill directly.
 ---
 # NFR Selector
 
@@ -21,15 +21,22 @@ from memory. Route one identified quality directly to its individual skill.
 - Route one personal-data lifecycle concern directly to `privacy`.
 - Ask a focused sibling question for an ambiguous single concern; ambiguity alone
   does not justify running a catalogue-wide selection exercise.
+- Route tuning one already exposed parameter within the unchanged arrangement directly
+  to `adjustability`.
+- Route defining which built-in settings are offered and valid directly to
+  `configurability`.
 
 ## Workflow
 
-1. Clarify: Locate the NFR bundle root containing `selector.json`; resolve this
-   skill's real location or use the bundle path supplied by the user. Read its
-   `INDEX.md` and `references/disambiguation-map.md` on every selection, rather
-   than an unrelated target project's index. Inspect the target project's code, docs, stated goals,
-   existing requirements, and available evidence before suggesting interventions.
-   If these repository resources are unavailable, then Ask the user for access;
+1. Clarify: Read the [skill catalogue](./references/catalog.md) on every selection;
+   it lists every slug with its scope and sibling exclusions, so selection works
+   when this skill is installed without the rest of the bundle. If the bundle root
+   containing `selector.json` is also available, then read its
+   `references/disambiguation-map.md` row for any term with competing meanings,
+   rather than an unrelated target project's index. Inspect the target project's
+   code, docs, stated goals, existing requirements, and available evidence before
+   suggesting interventions. If a slug you select is not installed, then name it,
+   give its catalogue scope, and Ask the user for access to that skill;
    do not invent entries or priorities from remembered quality models.
    Ask at most three clarifying questions in total about the outcome/scope,
    consequences of failure, and constraints that actually affect selection.
@@ -104,7 +111,7 @@ confirm with the user/stakeholder before treating them as accepted requirements.
 
 ## Verification
 
-Compare request-to-skill coverage with the index and disambiguation rows.
+Compare request-to-skill coverage with the catalogue and, when available, the disambiguation rows.
 Inspect omitted concerns, redundant selections, proposed priorities, and real
 prerequisites. Check each paired requirement after a conflict-affecting change.
 Verify that assumptions were shown before implementation and that advice-only
@@ -112,7 +119,7 @@ requests produced no build work. Record which downstream Workflows actually ran.
 
 ## Done checklist
 
-- [ ] Read the current index and disambiguation map.
+- [ ] Read the bundled catalogue, and the disambiguation map when available.
 - [ ] Inspect the target project before proposing implementation.
 - [ ] Map every requested concern to a skill or an explicit deferral.
 - [ ] Remove selections without a distinct acceptance question.
@@ -131,6 +138,8 @@ requests produced no build work. Record which downstream Workflows actually ran.
 
 ## References
 
+- Read [skill catalogue](./references/catalog.md) when mapping each concern to an
+  exact slug and checking its sibling exclusions before selection.
 - Read [selection decisions](./references/design-guide.md) when choosing a minimal
   covering set, deciding order, or exposing conflicting requirements.
 - Read [selection examples](./references/worked-example.md) when handling broad

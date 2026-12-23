@@ -23,7 +23,12 @@ envelope (`performance-efficiency-time-or-space-bounds`) and resource per result
 
 ## Workflow
 
-1. Clarify: Read request/data paths, partition/coordination code, resource policy,
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Which workload dimension grows, as opposed to merely adding a
+   resource or meeting one fixed-load bound?", then Ask the user that question and,
+   if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read request/data paths, partition/coordination code, resource policy,
    workload docs and existing load evidence before choosing a growth axis.
    If users means accounts, active sessions or arrivals ambiguously, then Ask
    the user which dimension grows and what behavior/resources must remain acceptable.
@@ -43,13 +48,12 @@ envelope (`performance-efficiency-time-or-space-bounds`) and resource per result
    Limits: report first unacceptable tested point; no linear or unlimited extrapolation.
    ```
 
-   Ask at most three groups about growth axis/data; resource policy and service
-   constraints; and trial points, budget or saturation decisions. Continue to a bounded curve design.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about growth axis/data; resource policy and service constraints; and
+   trial points, budget or saturation decisions), and stop for the user's reply only
+   when a decision goes beyond the smallest version. Continue to a bounded curve design.
    If no growth scope exists, then offer the illustrative load points and confirm
    with the user/stakeholder before using them as the claimed demand range.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [growth-curve practices](./references/design-patterns.md)
    when locating shared work, skew, coordination or a resource-dependent bottleneck.

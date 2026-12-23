@@ -1,7 +1,7 @@
 ---
 name: operability
 description: >-
-  Defines operator task paths when asked "handle a partial rerun", "verify task completion", or "set on-call exit checks". Before routing operator trouble, Ask the user: whole task, single command, or support case? Not for fleet policy (see manageability), a single control action (see controllability), or a user support case (see supportability).
+  Makes operator tasks completable when asked "handle a partial rerun", "verify task completion", or "set on-call exit checks". Not for fleet policy (see manageability), a single control action (see controllability), or a user support case (see supportability).
 ---
 
 # Operability
@@ -22,10 +22,15 @@ user support case (`supportability`).
 - Route the mechanics of an individual pause/resume control to `controllability`.
 - Route restoring system state after disruption to `recoverability` when restoration,
   rather than performing the operator task, is the acceptance question.
+- Route investigating a particular user's reported issue to `supportability`.
 
 ## Workflow
 
-1. Clarify: Read the runbook, task entrypoints, checkpoints, permissions, active-work
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is the goal a complete operator task, a single command's effect, or fleet-wide
+   policy coordination?", then Ask the user that question and, if the answer names a
+   sibling in Use when / Don't use when, hand off to that skill.
+   Read the runbook, task entrypoints, checkpoints, permissions, active-work
    ownership, and result artifacts before prescribing operational actions.
    Identify the authorized operator, target, intended outcome, and stopping boundary.
    If the task could change live state beyond the authorized scope, then Ask the user
@@ -85,6 +90,8 @@ confirm with the user/stakeholder. Do not infer an operator time budget from the
   command; an operator taking over mid-task needs the same decision inputs.
 - Do make an interrupted task yield its resume context as an operator-facing
   artifact; private process memory cannot support the next operator's continuation.
+- Do make current task ownership inspectable before an operator acts; a second
+  operator who cannot see the owner can start a conflicting writer.
 
 ## Verification
 

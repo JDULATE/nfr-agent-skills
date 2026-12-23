@@ -1,7 +1,7 @@
 ---
 name: supportability
 description: >-
-  Equips support investigation when asked "prepare safe diagnostics", "give support evidence", or "resolve an export case". Ask the user: support investigation or implementation upkeep? Not for recurring upkeep (see maintainability), state inference alone (see observability), or delivery handoffs (see changeability).
+  Gives support staff safe diagnostics when asked "prepare safe diagnostics", "give support evidence", or "resolve an export case". Not for recurring upkeep (see maintainability), state inference alone (see observability), or delivery handoffs (see changeability).
 ---
 # Supportability
 
@@ -20,10 +20,16 @@ path; separate ongoing code upkeep (`maintainability`), runtime inference alone
   the case but does not establish that the support provider can resolve it.
 - Route adding generic telemetry to `observability`; require a named case question
   before treating extra logs as an improved support path.
+- Route recurring code upkeep to `maintainability` and a pending change approval
+  or adoption handoff to `changeability`; neither is a support encounter.
 
 ## Workflow
 
-1. Clarify: Read diagnostic code, error handling, support/runbook docs, release
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is this a support encounter, ongoing code upkeep, or a delivery/adoption
+   handoff?", then Ask the user that question and, if the answer names a sibling in
+   Use when / Don't use when, hand off to that skill.
+   Read diagnostic code, error handling, support/runbook docs, release
    identity, case evidence, and the support actor's available access before specifying.
    If the reported issue is actually a pending approval for a feature change, then
    route its handoff to `changeability` rather than inventing a support diagnosis.
@@ -48,9 +54,8 @@ path; separate ongoing code upkeep (`maintainability`), runtime inference alone
    Proceed using synthetic inputs where collection permission or case data is unknown.
    If no scope is supplied, then offer the illustrative case-bundle trial and confirm
    with the user/stakeholder; obtain any time objective separately rather than inventing one.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   State every assumption and proposed default to the user before building; stop for
+   the user's reply only when a decision goes beyond the smallest version.
 
 3. Design/Implement: Read [support patterns](./references/design-patterns.md) when
    designing bundle fields, diagnostic branches, or remedy/escalation evidence.

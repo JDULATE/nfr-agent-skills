@@ -18,6 +18,7 @@ confirm with the user/stakeholder before adopting them.
 | Alternate template | Date {date}; amount {amount} |
 | Plain / alternate operation label | Export / Prepare files |
 | Machine representation | operation export; amount_minor integer 1250; date 2026-04-05 |
+| Alternate input rule | decimal comma; no grouping separator is supplied for this profile |
 | Missing-resource policy | return unsupported-resource, not a successful locale claim |
 | Language approval | none; both strings are synthetic mechanism fixtures |
 | Carry | canonical record unchanged after either rendering |
@@ -63,6 +64,16 @@ Render plain, alternate, then plain with the same canonical record. The final
 plain summary must equal the first; alternate selection must not leak into it.
 Interpret 05/04/2026 only under the explicitly supplied alternate day/month/year rule;
 do not infer its meaning for an arbitrary real audience.
+
+## Locale input parsing
+
+Parse user input under the alternate profile's supplied input rule:
+```text
+input "12,50" -> amount_minor = 1250
+input "1.250" -> parse-refused: ambiguous separator under alternate profile
+```
+The refusal holds unless the stakeholder supplies a grouping rule for the profile.
+Do not assign "1.250" a value by guessing the plain or a grouping convention.
 
 ## Missing-resource and date failure cases
 

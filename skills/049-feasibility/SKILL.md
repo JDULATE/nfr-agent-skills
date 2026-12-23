@@ -1,7 +1,7 @@
 ---
 name: feasibility
 description: >-
-  Checks a delivery candidate when asked "try the offline renderer", "test dependency access", or "probe this design". Before routing build concerns, Ask the user: technical constraints, budget, or continued worth? Not for budget fit alone (see affordability) or ongoing worth (see viability).
+  Checks whether a candidate can be delivered under its constraints when asked "try the offline renderer", "test dependency access", or "probe this design". For can-we-build concerns, Ask the user: technical constraints, budget, or continued worth? Not for budget fit alone (see affordability) or ongoing worth (see viability).
 ---
 
 # Feasibility
@@ -27,7 +27,11 @@ continued value after delivery (`viability`).
 
 ## Workflow
 
-1. Clarify: Read the implementation, build/deployment paths, environment
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is the question initial technical achievability, spending limits, or whether
+   continued operation remains worthwhile?", then Ask the user that question and, if
+   the answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Read the implementation, build/deployment paths, environment
    constraints, dependency contracts, and delivery assumptions before specifying.
    Identify hard constraints and the people or artifacts needed to satisfy them.
    If a constraint or prerequisite is unknown, then Ask the user rather than
@@ -38,11 +42,10 @@ continued value after delivery (`viability`).
    If no threshold exists, then propose a labeled illustrative default:
    prove the candidate's blocking capability in the required environment and
    account for unresolved delivery work; confirm with the user/stakeholder.
-   Ask at most three questions about deliverable scope, hard constraints,
-   and available prerequisites/capacity before designing a probe.
    State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   three questions (the Clarify routing question excluded) about deliverable scope, hard
+   constraints, and available prerequisites/capacity, and stop for the user's reply only
+   when a decision goes beyond the smallest version.
 
 3. Design/Implement: Read [delivery-candidate decisions](./references/design-guide.md)
    when selecting a constrained prototype or alternate delivery path.
@@ -84,6 +87,8 @@ is provided; confirm with the user/stakeholder before accepting a delivery claim
   path even after a spike passes; the probe is evidence, not the finished deliverable.
 - Check that dependent prerequisites and delivery capacity share a usable window;
   separately available components and staff do not establish an executable delivery path.
+- Aim the probe at the hardest uncertain capability; exercising a placeholder or
+  the easy path leaves the deciding delivery risk untested.
 
 ## Verification
 

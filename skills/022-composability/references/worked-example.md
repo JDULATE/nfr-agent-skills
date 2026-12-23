@@ -67,6 +67,12 @@ close_events=[caller:CloseFailed].
 Boundary result remains BodyFailed with cleanup finding CloseFailed.
 The open resource is reported unresolved, not falsely finalized.
 
+## Reordering control
+
+Reset the stream to open/empty and run body before header: content="B|H|F",
+stream closed by caller. That fails whole success "H|B|F", so the stages do not
+commute and the composition boundary fixes the order header, body, footer.
+
 ## Failing mutant
 
 Restore body-owned close while keeping the new composition wrapper.
@@ -77,4 +83,4 @@ The actual join trace detects the violation even if all standalone stage tests p
 
 The fixture demonstrates lifetime composition and failure preservation only.
 It does not validate concurrency, retrying writes, streaming cancellation,
-or arbitrary stage reordering.
+or reorderings beyond the one control above.

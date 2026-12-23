@@ -50,6 +50,15 @@ equivalence result: agree
 The raw labels differ, but the agreed state meaning matches.
 The cached state and revision are replaced together in this model.
 
+## Interrupted-refresh branch
+
+Reset cache to cedar/amber/packed and requested revision birch.
+Inject a failure into the refresh after authority returns cedar/birch/shipped
+but before the cache write completes.
+A split write that sets revision first would leave cedar/birch/packed, a stale
+value claiming birch. The single-entry replace leaves cedar/amber/packed, never
+cedar/birch/packed, and the read returns unresolved(birch).
+
 ## Authority-unavailable failing branch
 
 Reset cache to cedar/amber/packed, keep requested revision birch,

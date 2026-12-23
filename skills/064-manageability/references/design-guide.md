@@ -19,7 +19,8 @@ for target in selected_inventory:
   if active_exception(target.identity, target.incarnation):
     desired = apply_target_exception(desired)
   publish_assignment(target, desired.revision, desired.values)
-  observed = read_agent_state(target)
+  # freshness predicate goes here; the rule is proposed, confirm with the user/stakeholder
+  observed = read_agent_state(target, observed_after=this_pass)
   record(target, desired, observed_or_unknown(observed))
 ```
 

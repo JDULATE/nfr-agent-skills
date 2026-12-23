@@ -1,7 +1,7 @@
 ---
 name: completeness
 description: >-
-  Checks required members when asked "find omitted order IDs", "check every attachment", or "duplicates hide missing rows". Ask the user if missing items vs missing topics is unclear. Not for breadth of explanations (see comprehensiveness) or wrong computed values (see correctness).
+  Checks that every required item is present when asked "find omitted order IDs", "check every attachment", or "duplicates hide missing rows". Ask the user if missing members, wrong values, or missing topics is unclear. Not for breadth of explanations (see comprehensiveness) or wrong computed values (see correctness).
 ---
 
 # Completeness
@@ -26,7 +26,12 @@ Separate missing required members from broad explanatory coverage
 
 ## Workflow
 
-1. Clarify: Read source inventories, query predicates, pagination, case dispatch,
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Is a required member missing from a defined set, is a value
+   wrong, or is an explanation missing a topic?", then Ask the user that question
+   and, if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read source inventories, query predicates, pagination, case dispatch,
    export code, and requirements before specifying coverage.
    Identify how a required member receives a stable identity.
    If "everything" has no bounded universe, then Ask the user which members,
@@ -36,13 +41,12 @@ Separate missing required members from broad explanatory coverage
    identity rule, represented/handled criterion, and treatment of duplicates
    and unexpected members.
    If no target is given, then propose a labeled illustrative default:
-   every member of the declared fixture set represented, missing identities
-   reported separately from duplicates; confirm with the user/stakeholder.
-   For a fix, ask at most three questions about the universe, member identity,
-   and what evidence counts as representation or handling.
+   every member of the declared required set at its revision represented, missing
+   identities reported separately from duplicates; confirm with the user/stakeholder.
    State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   three questions, about the universe, member identity, and what evidence counts
+   as representation or handling, and stop for the user's reply only when a
+   decision goes beyond the smallest version.
 
 3. Design/Implement: Read [coverage decisions](./references/design-guide.md)
    when changing pagination, identity tracking, or conditional case enumeration.
@@ -84,8 +88,8 @@ absent; confirm with the user/stakeholder and keep unknown membership unresolved
   filtering them out before comparison erases the omission being checked.
 - Accept a member as covered only at its required representation boundary;
   a source row does not prove that the corresponding export row exists.
-- Keep missing identities separate from unexpected identities; extra output cannot
-  compensate for a required member that never appeared.
+- Advance a traversal cursor from the last identity actually emitted, not from the
+  next unread one; a skipped boundary member leaves no error and an empty final page.
 
 ## Verification
 

@@ -22,11 +22,17 @@ preservation of summed contributions (`additivity`).
 - Route missing wiring or excessive integration work to `integratability`.
 - Route whether separately measured gains add under an aggregation rule to
   `additivity`; joining stages does not establish additive effects.
-- Route a new plugin contract to `extensibility` when extension admission is the concern.
+- Route creating a new plugin or hook contract to `extendability`, and adequacy
+  of an existing extension contract to `extensibility`.
 
 ## Workflow
 
-1. Clarify: Read stage interfaces, callers, resource creation/cleanup, failure
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Is the problem the joined stages' behavior, the work of wiring
+   them up, or whether their gains add together?", then Ask the user that question
+   and, if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read stage interfaces, callers, resource creation/cleanup, failure
    paths, and pipeline docs before specifying.
    List each participant's assumptions and guarantees at the join.
    If the request only says "combine them," then Ask the user what assembled
@@ -37,11 +43,9 @@ preservation of summed contributions (`additivity`).
    If no target is given, then propose a labeled illustrative default:
    the named chain preserves its result, owner-managed cleanup, and visible
    original failure; confirm with the user/stakeholder.
-   Ask at most three grouped questions about the result, shared ownership,
-   and failure behavior before a practical composition change.
    State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   three questions, about the result, shared ownership, and failure behavior, and
+   stop for the user's reply only when a decision goes beyond the smallest version.
 
 3. Design/Implement: Read [join decisions](./references/design-guide.md)
    when resolving lifetime, ordering, and failure-contract mismatches.

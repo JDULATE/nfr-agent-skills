@@ -20,10 +20,17 @@ curve under workload (`scalability`) and a new function (`extendability`).
 - Route demand growth, throughput curves, and bottleneck scaling to `scalability`.
 - Route relocation to another execution platform to `portability`; more deployed
   units do not by themselves establish that the platform can change.
+- Route introducing a new core capability by changing core source or interfaces to
+  `extendability`; admitting resource units does not add a function.
 
 ## Workflow
 
-1. Clarify: Inspect deployment code, capacity and placement configuration, routing,
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Is success admitting usable resources, proving behavior as
+   workload grows, or adding a core function?", then Ask the user that question and,
+   if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Inspect deployment code, capacity and placement configuration, routing,
    data movement, operator docs, and recorded installation limits first.
    Identify which resource can be added and what usable capacity means for this service.
    If extra capacity is confused with supporting more work efficiently, then
@@ -44,14 +51,13 @@ curve under workload (`scalability`) and a new function (`extendability`).
    Open limits: final capacity target, migration time, shared bottlenecks, and responsible owner.
    ```
 
-   Ask at most three question groups about the unit and usable result, permitted
-   disruption or data movement, and installation limits or operating cost.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about the unit and usable result, permitted disruption or data
+   movement, and installation limits or operating cost), and stop for the user's reply
+   only when a decision goes beyond the smallest version.
    Then design an addition rehearsal using documented capabilities where answers are missing.
    If no numeric addition scope was supplied, then offer the labeled unit count
    above and confirm with the user/stakeholder before treating it as accepted capacity.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [capacity admission patterns](./references/design-patterns.md)
    when planning registration, work placement, headroom, and partial-addition handling.

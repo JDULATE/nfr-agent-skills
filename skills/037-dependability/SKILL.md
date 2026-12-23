@@ -23,7 +23,11 @@ concerns; keep single-property acceptance with `reliability`, `availability`, or
 
 ## Workflow
 
-1. Clarify: Read relevant code, architecture docs, incident records, acceptance
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is the decision combined operational failure assurance, one failure-free trial,
+   or broader stakeholder delegation?", then Ask the user that question and, if the
+   answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Read relevant code, architecture docs, incident records, acceptance
    evidence, and existing failure assumptions before assembling reliance claims.
    If the request names only a single failure property, then bound the work to
    that property instead of inventing a cross-property assurance program.
@@ -37,21 +41,21 @@ concerns; keep single-property acceptance with `reliability`, `availability`, or
    Decision/scope: named system use and the stakeholder's stated failure concerns.
    Claim map: required behavior -> failure concern -> subclaim -> relevant evidence.
    Context: actual versions, workload, dependencies, operators, and known assumptions.
-   Review trial: 0 unresolved critical counterexamples before recommending reliance.
+   Review trial: 0 unresolved critical counterexamples, and every critical subclaim
+   backed by in-scope, current evidence, before recommending reliance.
    Criticality: stakeholder decision; unknown severity is not automatically acceptable.
    Evidence: source, observed result, coverage limits, freshness, and supporting scope.
    Conflicts: retain competing obligations and explicit stakeholder priority decisions.
    Output: supported/unsupported subclaims and a conditional recommendation, not a guarantee.
    ```
 
-   Ask at most three groups about reliance/use and unacceptable effects; existing
-   claims/evidence/assumptions; and criticality, trade-offs, and decision authority.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about reliance/use and unacceptable effects; existing
+   claims/evidence/assumptions; and criticality, trade-offs, and decision authority),
+   and stop for the user's reply only when a decision goes beyond the smallest version.
    Continue to an evidence-gap map without asserting that the system is dependable.
    If no decision threshold exists, then propose the illustrative counterexample
    gate and confirm with the user/stakeholder before treating it as binding.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [assurance practices](./references/design-patterns.md)
    when linking evidence, finding invalid assumptions, or prioritizing concrete gaps.

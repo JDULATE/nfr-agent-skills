@@ -1,7 +1,7 @@
 ---
 name: reusability
 description: >-
-  Shares one artifact when asked "reuse this exact checker", "remove web dependencies", or "share validation logic". Before routing use elsewhere, Ask the user: same code, broader input model, or joined stages? Not for broadening an abstraction family (see generality) or joining stage contracts (see composability).
+  Reuses one existing artifact in another context when asked "reuse this exact checker", "remove web dependencies", or "share validation logic". For use elsewhere, Ask the user: same code, broader input model, or joined stages? Not for broadening an abstraction family (see generality) or joining stage contracts (see composability).
 ---
 
 # Reusability
@@ -26,7 +26,12 @@ and preservation of behavior when stages are joined (`composability`).
 
 ## Workflow
 
-1. Clarify: Read artifact code, original callers, imports, ambient state,
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Are we reusing an artifact in another context, broadening an
+   abstraction's case family, or composing stages?", then Ask the user that question
+   and, if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read artifact code, original callers, imports, ambient state,
    packaging, and consumer docs before specifying reuse.
    Name the existing artifact and the concrete new context.
    If "reuse this" names no consumer or permitted adaptation, then Ask the user
@@ -37,11 +42,10 @@ and preservation of behavior when stages are joined (`composability`).
    If no budget exists, then propose a labeled illustrative default:
    both contexts call the same shared checker through context-owned adapters,
    without copying its logic; confirm with the user/stakeholder.
-   Ask at most three questions about consumer needs, context policy, and allowed
-   shared/adapter edits before extracting dependencies.
    State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   three questions (the Clarify routing question excluded) about consumer needs, context
+   policy, and allowed shared/adapter edits, and stop for the user's reply only when a
+   decision goes beyond the smallest version.
 
 3. Design/Implement: Read [context-reuse decisions](./references/design-guide.md)
    when removing ambient request access or separating adapters.
@@ -80,8 +84,12 @@ is given; confirm with the user/stakeholder before accepting the adaptation scop
   a whole web request into the CLI merely recreates the original dependency.
 - Keep input decoding and output presentation in consumer-owned adapters so the
   shared artifact does not accumulate every entrypoint's conventions.
-- Treat copied checker logic as a fork, not shared reuse; identify the executable
-  artifact each consumer really invokes.
+- Treat a shared-signature change that alters an existing consumer's result as a
+  contract change both consumers must accept; reuse adaptation stops at the
+  declared ledger.
+- Declare the authority the shared artifact needs as an explicit input; inheriting
+  the original context's session or credentials makes every new consumer depend on
+  it invisibly.
 
 ## Verification
 

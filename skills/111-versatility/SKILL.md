@@ -1,7 +1,7 @@
 ---
 name: versatility
 description: >-
-  Supports distinct task roles when asked "import and audit stock", "add read-only checking", or "keep audits nonmutating". Ask the user which roles differ in outcomes, rather than input variants, before routing new uses. Not for one abstraction covering related cases (see generality) or reusing an artifact elsewhere (see reusability).
+  Supports distinct task roles with one product when asked "import and audit stock", "add read-only checking", or "keep audits nonmutating". Ask the user: distinct roles, related cases, or reuse elsewhere? Not for one abstraction covering related cases (see generality) or reusing an artifact elsewhere (see reusability).
 ---
 
 # Versatility
@@ -26,7 +26,12 @@ and using an artifact in another context (`reusability`).
 
 ## Workflow
 
-1. Clarify: Read the product's commands, handlers, state model, role docs, and
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Must one product serve distinct roles, must an abstraction cover related cases,
+   or must an artifact be reused in a new context?", then Ask the user that question
+   and, if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read the product's commands, handlers, state model, role docs, and
    existing task evidence before specifying another role.
    Identify the materially different outcome each role serves.
    If the request is only "do more," then Ask the user which task roles must
@@ -37,11 +42,10 @@ and using an artifact in another context (`reusability`).
    If no target is provided, then propose a labeled illustrative default:
    the same product supports named intake and read-only audit tasks with separate
    outcome/effect checks; confirm with the user/stakeholder.
-   Ask at most three questions about role outcomes, allowed effects,
-   and shared context before adding a task path.
    State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   three questions (the Clarify routing question excluded) about role outcomes, allowed
+   effects, and shared context, and stop for the user's reply only when a decision goes
+   beyond the smallest version.
 
 3. Design/Implement: Read [role-support decisions](./references/design-guide.md)
    when separating role handlers and mutation permissions.

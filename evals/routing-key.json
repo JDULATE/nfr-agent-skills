@@ -162,7 +162,10 @@
   {
     "id": "r-0d6c45b5898145ff",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "additivity",
+      "ask"
+    ]
   },
   {
     "id": "r-0e4d9e045ccbe6de",
@@ -202,12 +205,18 @@
   {
     "id": "r-13028345a362fe87",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "localizability",
+      "ask"
+    ]
   },
   {
     "id": "r-136e0a1f295bde94",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "debuggability",
+      "ask"
+    ]
   },
   {
     "id": "r-14666de76d196d71",
@@ -227,7 +236,10 @@
   {
     "id": "r-157b888a5921cb23",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "simplicity",
+      "ask"
+    ]
   },
   {
     "id": "r-1596a4352c567827",
@@ -325,7 +337,10 @@
   {
     "id": "r-1d3450cfae00e2ec",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "maintainability",
+      "ask"
+    ]
   },
   {
     "id": "r-1d6124c9354c782b",
@@ -350,7 +365,10 @@
   {
     "id": "r-1e6b8acc8d9139d7",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "generality",
+      "ask"
+    ]
   },
   {
     "id": "r-1f048d09fda1755a",
@@ -375,12 +393,18 @@
   {
     "id": "r-212433c508cb6344",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "reusability",
+      "ask"
+    ]
   },
   {
     "id": "r-212779d1e8c015fc",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "integrity",
+      "ask"
+    ]
   },
   {
     "id": "r-21cb305db1c776d3",
@@ -425,7 +449,10 @@
   {
     "id": "r-241bf7e42eedd129",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "structuredness",
+      "ask"
+    ]
   },
   {
     "id": "r-24442f066a014c10",
@@ -445,7 +472,10 @@
   {
     "id": "r-25efb477bee0fd0a",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "variability",
+      "ask"
+    ]
   },
   {
     "id": "r-26588c182888b466",
@@ -463,12 +493,18 @@
   {
     "id": "r-2820e20b462b3c0d",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "reusability",
+      "ask"
+    ]
   },
   {
     "id": "r-2875138ec6d35605",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "recoverability",
+      "ask"
+    ]
   },
   {
     "id": "r-290e28507504f2f8",
@@ -483,7 +519,10 @@
   {
     "id": "r-2a15293fe4223b00",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "generality",
+      "ask"
+    ]
   },
   {
     "id": "r-2a223324cbf197c0",
@@ -523,7 +562,10 @@
   {
     "id": "r-2eec4750902942a8",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "viability",
+      "ask"
+    ]
   },
   {
     "id": "r-2fba7c3a447165da",
@@ -633,7 +675,10 @@
   {
     "id": "r-395aa30520cc1f56",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "compatibility",
+      "ask"
+    ]
   },
   {
     "id": "r-3a156d1ffc74a161",
@@ -643,7 +688,10 @@
   {
     "id": "r-3a93b57e292b6093",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "expandability",
+      "ask"
+    ]
   },
   {
     "id": "r-3ab750adea020a94",
@@ -653,7 +701,10 @@
   {
     "id": "r-3caae219ae15a22e",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "repeatability",
+      "ask"
+    ]
   },
   {
     "id": "r-3cae9f8a14b7e792",
@@ -678,7 +729,10 @@
   {
     "id": "r-3e20a3b68eff4295",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "likeability",
+      "ask"
+    ]
   },
   {
     "id": "r-3e34ad3438069fae",
@@ -738,12 +792,18 @@
   {
     "id": "r-43071ab7a17cb5f6",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "expressiveness",
+      "ask"
+    ]
   },
   {
     "id": "r-433b980de66d650c",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "mobility",
+      "ask"
+    ]
   },
   {
     "id": "r-43ac8d1036d22bde",
@@ -753,7 +813,10 @@
   {
     "id": "r-43cc98bae0a49eaf",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "defensibility",
+      "ask"
+    ]
   },
   {
     "id": "r-448b8921d3874cf4",
@@ -763,7 +826,10 @@
   {
     "id": "r-452685b877e17f09",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "mobility",
+      "ask"
+    ]
   },
   {
     "id": "r-454ecee0a31f2d9b",
@@ -848,7 +914,10 @@
   {
     "id": "r-4cada3939b1a1220",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "consistency",
+      "ask"
+    ]
   },
   {
     "id": "r-4ef7816fff7eaed3",
@@ -883,12 +952,18 @@
   {
     "id": "r-50cd37978f2a9caf",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "distributivity",
+      "ask"
+    ]
   },
   {
     "id": "r-5174f6e026d7200e",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "replaceability",
+      "ask"
+    ]
   },
   {
     "id": "r-522eb4b5697e10b3",
@@ -908,12 +983,18 @@
   {
     "id": "r-52c0dc8b3ab03d92",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "integratability",
+      "ask"
+    ]
   },
   {
     "id": "r-53bb9c6161763cce",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "anonymity",
+      "ask"
+    ]
   },
   {
     "id": "r-53d8912f4279c06a",
@@ -928,7 +1009,10 @@
   {
     "id": "r-544e2a4c3a959b68",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "tailorability",
+      "ask"
+    ]
   },
   {
     "id": "r-558562ef5a4bc0fb",
@@ -943,12 +1027,18 @@
   {
     "id": "r-55de38f948e12b22",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "structuredness",
+      "ask"
+    ]
   },
   {
     "id": "r-56677163d27567d6",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "transferability",
+      "ask"
+    ]
   },
   {
     "id": "r-56a4aeb64d9dd0a2",
@@ -1008,7 +1098,10 @@
   {
     "id": "r-591489b007912170",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "adjustability",
+      "ask"
+    ]
   },
   {
     "id": "r-5929e4dc4b473e3c",
@@ -1028,7 +1121,10 @@
   {
     "id": "r-5bcdd44bf4b7c3e5",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "security-control-and-security",
+      "ask"
+    ]
   },
   {
     "id": "r-5bffefb34bdc97bc",
@@ -1043,12 +1139,18 @@
   {
     "id": "r-5c2b9641f0aa635c",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "certainty",
+      "ask"
+    ]
   },
   {
     "id": "r-5d6985e8f00a2ac7",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "functionality",
+      "ask"
+    ]
   },
   {
     "id": "r-5e72b222cf2bbbf4",
@@ -1103,7 +1205,10 @@
   {
     "id": "r-65962c0fc744f0cf",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "supportability",
+      "ask"
+    ]
   },
   {
     "id": "r-665c3cee81b33a2a",
@@ -1133,7 +1238,10 @@
   {
     "id": "r-68251e946af55326",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "decomposability",
+      "ask"
+    ]
   },
   {
     "id": "r-68570f9be8e3031c",
@@ -1148,7 +1256,10 @@
   {
     "id": "r-68c83d508f9634a9",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "legibility",
+      "ask"
+    ]
   },
   {
     "id": "r-690ea61e30172e4e",
@@ -1218,7 +1329,10 @@
   {
     "id": "r-70a726446274b284",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "immunity",
+      "ask"
+    ]
   },
   {
     "id": "r-72023f5770128ba7",
@@ -1263,7 +1377,10 @@
   {
     "id": "r-779c30432ea37800",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "demonstrability",
+      "ask"
+    ]
   },
   {
     "id": "r-7834df1aca279a21",
@@ -1418,7 +1535,10 @@
   {
     "id": "r-8603efdd7d009787",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "suitability",
+      "ask"
+    ]
   },
   {
     "id": "r-860bde7ea61265ef",
@@ -1478,7 +1598,10 @@
   {
     "id": "r-8bb78924fbb37f35",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "installability",
+      "ask"
+    ]
   },
   {
     "id": "r-8bf21e7e6c594bae",
@@ -1488,7 +1611,10 @@
   {
     "id": "r-8bfd522e94801264",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "formality",
+      "ask"
+    ]
   },
   {
     "id": "r-8e49d332ea1726f2",
@@ -1513,7 +1639,10 @@
   {
     "id": "r-90a885445e668703",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "reconfigurability",
+      "ask"
+    ]
   },
   {
     "id": "r-90e5f24ed5ee30be",
@@ -1568,7 +1697,10 @@
   {
     "id": "r-94e3d0d51dd15ca6",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "readability",
+      "ask"
+    ]
   },
   {
     "id": "r-94f72d16d75f0c8a",
@@ -1608,7 +1740,10 @@
   {
     "id": "r-97d13e456376587b",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "provability",
+      "ask"
+    ]
   },
   {
     "id": "r-97ffad2125c5b921",
@@ -1633,7 +1768,10 @@
   {
     "id": "r-9bc5df77b7002ca8",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "self-descriptiveness",
+      "ask"
+    ]
   },
   {
     "id": "r-9c5f4abe8e1e6546",
@@ -1658,7 +1796,10 @@
   {
     "id": "r-9d5130866c3f7b13",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "affordability",
+      "ask"
+    ]
   },
   {
     "id": "r-9d7e90652a465cfa",
@@ -1788,7 +1929,10 @@
   {
     "id": "r-b4f2c7711d799a00",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "sustainability",
+      "ask"
+    ]
   },
   {
     "id": "r-b66cd17cff46dec8",
@@ -1813,7 +1957,10 @@
   {
     "id": "r-b757ae54a49d084a",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "variability",
+      "ask"
+    ]
   },
   {
     "id": "r-b7dc1785ad471f9d",
@@ -1888,7 +2035,10 @@
   {
     "id": "r-c378de28f4a6b0c7",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "controllability",
+      "ask"
+    ]
   },
   {
     "id": "r-c3a0a0f74cd69817",
@@ -1933,7 +2083,10 @@
   {
     "id": "r-c767a2d18ade0424",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "accountability",
+      "ask"
+    ]
   },
   {
     "id": "r-c7db5126ce849eee",
@@ -1988,7 +2141,10 @@
   {
     "id": "r-cc382c417659b490",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "quality-of-service",
+      "ask"
+    ]
   },
   {
     "id": "r-cc9ff733087bcd4d",
@@ -2013,7 +2169,10 @@
   {
     "id": "r-cdb119bd268c8ba9",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "interoperability",
+      "ask"
+    ]
   },
   {
     "id": "r-cf2a3a3829e43038",
@@ -2028,7 +2187,10 @@
   {
     "id": "r-cfa11658661e7b94",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "operability",
+      "ask"
+    ]
   },
   {
     "id": "r-cff94eb9c9b72d70",
@@ -2043,7 +2205,10 @@
   {
     "id": "r-d13d56649866b943",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "measurability",
+      "ask"
+    ]
   },
   {
     "id": "r-d251713f660cc8fd",
@@ -2058,7 +2223,10 @@
   {
     "id": "r-d3dc202ad6acb822",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "manageability",
+      "ask"
+    ]
   },
   {
     "id": "r-d48af82ba351ffe9",
@@ -2088,7 +2256,10 @@
   {
     "id": "r-d80e4afa0c3a60d8",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "simplicity",
+      "ask"
+    ]
   },
   {
     "id": "r-d860c62c401280ae",
@@ -2098,7 +2269,10 @@
   {
     "id": "r-d8fbd88e3c5c9e47",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "feasibility",
+      "ask"
+    ]
   },
   {
     "id": "r-d9495ae05ecd042e",
@@ -2193,7 +2367,10 @@
   {
     "id": "r-e202f25015e74188",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "controllability",
+      "ask"
+    ]
   },
   {
     "id": "r-e348ad5005ad71d2",
@@ -2233,7 +2410,10 @@
   {
     "id": "r-e5a4d18a59da6042",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "wrappability",
+      "ask"
+    ]
   },
   {
     "id": "r-e6a116cba651e2d9",
@@ -2248,7 +2428,10 @@
   {
     "id": "r-e7f93ec80c7a461b",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "viability",
+      "ask"
+    ]
   },
   {
     "id": "r-e80d0070c41a343f",
@@ -2263,7 +2446,10 @@
   {
     "id": "r-e906f9ac93ac06df",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "understandability",
+      "ask"
+    ]
   },
   {
     "id": "r-e918926523f1cb7d",
@@ -2303,7 +2489,10 @@
   {
     "id": "r-ebe06c04252d4ce8",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "functionality",
+      "ask"
+    ]
   },
   {
     "id": "r-ec20a9c9de374b9e",
@@ -2343,7 +2532,10 @@
   {
     "id": "r-f02044e5b76544fb",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "replaceability",
+      "ask"
+    ]
   },
   {
     "id": "r-f0ea1a4c1fd6cc90",
@@ -2373,7 +2565,10 @@
   {
     "id": "r-f6f5291508e402a3",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "predictability",
+      "ask"
+    ]
   },
   {
     "id": "r-f74233bb37c0f533",
@@ -2418,12 +2613,18 @@
   {
     "id": "r-f9a6306357de5710",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "testability",
+      "ask"
+    ]
   },
   {
     "id": "r-f9b80679850c9047",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "survivability",
+      "ask"
+    ]
   },
   {
     "id": "r-fa4d7c768527ffb7",
@@ -2448,7 +2649,10 @@
   {
     "id": "r-fe27712e62d948ec",
     "group": "vague",
-    "expected": "ask"
+    "expected": [
+      "distributivity",
+      "ask"
+    ]
   },
   {
     "id": "r-fea7a948bd276155",

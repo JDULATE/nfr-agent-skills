@@ -25,7 +25,12 @@ timely notifications (`communicativeness`), and deciding permissions
 
 ## Workflow
 
-1. Clarify: Read status producers, view queries, ownership checks, projection
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Does the audience need visible status, do operators need to infer hidden state,
+   or should a message arrive at a task event?", then Ask the user that question
+   and, if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read status producers, view queries, ownership checks, projection
    updates, and audience docs before choosing a display.
    Identify stakeholder, subject, workflow point, and the decision the view supports.
    If "show progress" leaves those missing, then Ask the user what status belongs
@@ -81,8 +86,11 @@ and confirm with the user/stakeholder. Do not invent an acceptable freshness dur
   is not a substitute for that subject's status.
 - Do show when the state was observed, not merely when the page rendered;
   a fresh page can contain an old observation.
-- Do keep the subject's terminal projection across page reloads unless a newer valid
-  source revision changes it; rendering must not restart displayed export progress.
+- Do select the displayed projection by the source's declared revision order, not
+  by arrival or reload order; a late older revision must not replace a newer terminal state.
+- Do give no-record and query-failure their own visible labels, distinct from every
+  real state and from each other; the audience must tell "nothing observed" from
+  "could not read".
 
 ## Verification
 

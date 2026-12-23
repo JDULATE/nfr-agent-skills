@@ -17,6 +17,25 @@ and a collection-gap marker affecting part of the scope.
 | Favorable export omits exception | Package is insufficient | Contradictory material must remain retrievable |
 | Reviewer lacks required interpretation context | Question not independently answerable | Author explanation alone is not examiner access |
 
+## Filled examination (fictional values)
+
+Rule (policy rev 7): a report over 10,000 rows needs approval by the data-owner
+role; exception EX-3 lets the duty lead approve for 72 hours during an incident.
+
+| Record in the evidence view | Value |
+| --- | --- |
+| report-slate | 18,400 rows; approval event APR-55, 2026-03-04 02:10 |
+| APR-55 approver | role duty-lead (identity evidence: id-assert-912) |
+| EX-3 | opened 2026-03-03 23:40 for incident INC-8, expires 2026-03-06 23:40 |
+| Collection gap | role-assignment log missing 2026-03-04 01:00-01:30 |
+
+Retrieval view (reproducible): approvals joined to the policy revision in force
+and to open exceptions at approval time, for report-slate only.
+
+Examiner's answer: the approval fits EX-3 (duty lead, inside its 72-hour window).
+Limitation: whether the approver held the duty-lead role at 02:10 cannot be
+confirmed from the 01:00-01:30 gap alone; the answer is conditional, not affirmative.
+
 ## Proposed answer gate
 
 Illustrative example; confirm with the user/stakeholder:

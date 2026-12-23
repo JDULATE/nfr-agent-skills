@@ -1,7 +1,7 @@
 ---
 name: testability
 description: >-
-  Adds test controls when asked "force the timeout branch", "inject a clock", or "observe which test path ran". Ask the user if missing test seams vs one failing replay is unclear. Not for selecting acceptance evidence (see verifiability) or diagnosing a particular failing execution (see debuggability).
+  Adds seams so tests can control and observe behavior when asked "force the timeout branch", "inject a clock", or "observe which test path ran". Ask the user: test seams, an acceptance method, or a failure diagnosis? Not for selecting acceptance evidence (see verifiability) or diagnosing a particular failing execution (see debuggability).
 ---
 
 # Testability
@@ -24,7 +24,12 @@ acceptance evidence (`verifiability`), diagnosing one failed execution
 
 ## Workflow
 
-1. Clarify: Read the target branch, callers, test harness, fixtures, dependency
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Are tests missing control and observation seams, an acceptance
+   method, or a diagnosis of a particular failure?", then Ask the user that question
+   and, if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read the target branch, callers, test harness, fixtures, dependency
    construction, and existing outcome signals before adding a seam.
    Identify the condition tests cannot control and the states they cannot distinguish.
    If the expected result is undefined, then Ask the user to resolve that requirement
@@ -85,6 +90,8 @@ with the user/stakeholder; do not invent a coverage percentage as a testability 
   the test is intended to distinguish.
 - Do expose semantic outcomes that separate the targeted branches; asserting only
   "no exception" cannot distinguish a timeout refusal from successful completion.
+- Don't assert incidental private call order; a test that fails on a harmless
+  helper refactor while passing a wrong stored outcome observes the wrong thing.
 
 ## Verification
 

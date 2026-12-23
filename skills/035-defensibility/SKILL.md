@@ -22,7 +22,12 @@ passive state inference (`observability`) and normal restoration (`recoverabilit
 
 ## Workflow
 
-1. Clarify: Read detection/control code, session/job lifecycles, response docs,
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Is this active authorized containment, design-time threat
+   coordination, or normal outage restoration?", then Ask the user that question
+   and, if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read detection/control code, session/job lifecycles, response docs,
    operator permissions and observed activity before specifying containment.
    If actor, affected scope or response authority is uncertain, then Ask the user
    and distinguish a response design/rehearsal from an authorized operational action.
@@ -35,21 +40,21 @@ passive state inference (`observability`) and normal restoration (`recoverabilit
    Illustrative defaults; confirm with the user/stakeholder:
    Scope: stated adversarial capability, affected identities/resources and authorized controls.
    Observation: source signal correlated to the modeled activity; uncertainty retained.
-   Trial: interrupt the scoped capability within 2 minutes of confirmed operator activation.
+   Trial: interrupt the scoped capability within 2 minutes of confirmed operator activation;
+   report signal-to-activation delay separately, and Ask the user for its own bound.
    Effects: inspect active sessions, queued/background work and alternate paths actually covered.
    Preservation: permitted unrelated work and necessary evidence remain within their constraints.
    Reversal: explicit owner and conditions; restored health alone does not clear containment.
    Status: isolated rehearsal proposal, not authorization to disrupt live systems.
    ```
 
-   Ask at most three groups about activity and scope; response authority/actions
-   and collateral limits; and activation, evidence, reversal or acceptance criteria.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about activity and scope; response authority/actions and collateral
+   limits; and activation, evidence, reversal or acceptance criteria), and stop for the
+   user's reply only when a decision goes beyond the smallest version.
    Continue to a scoped control/runbook design using the existing granted authority.
    If no target exists, then offer the illustrative containment trial and confirm
    with the user/stakeholder before adopting its timing or capability scope.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [response-control practices](./references/design-patterns.md)
    when connecting signals, operator controls and effect verification.

@@ -1,6 +1,6 @@
 ---
 name: <slug>
-description: <third person; what it does + WHEN to use it + 3-6 trigger phrases + one Not for X (see sibling-slug) clause; max 1024 chars>
+description: <third person; what it does + WHEN to use it + 3-6 trigger phrases + one Not for X (see sibling-slug) clause; max 350 chars>
 status: todo
 ---
 # <NFR name>
@@ -18,7 +18,8 @@ status: todo
 
 ## Workflow
 
-1. Clarify: <Read the existing codebase and docs; ask about missing context.>
+1. Clarify: <Confirm this is the right skill first: if the request does not settle "<routing_question from the eval file>", then Ask the user that question and, if the answer names a sibling in Use when / Don't use when, hand off to that skill.>
+   <Read the existing codebase and docs; ask about missing context.>
    <If context is missing, then Ask the user before specifying it.>
 
 2. Specify: <Write measurable requirements with acceptance evidence.>

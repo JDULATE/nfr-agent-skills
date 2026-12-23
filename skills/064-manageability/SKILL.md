@@ -1,7 +1,7 @@
 ---
 name: manageability
 description: >-
-  Reconciles fleet policy when asked "reconcile nodes", "find missed rollouts", or "track local exceptions". Ask the user what fleet policy needs reconciliation before routing control requests. Not for one runtime task (see operability), one state-changing command (see controllability), or configuration transitions (see reconfigurability).
+  Keeps a fleet of installations aligned with policy when asked "reconcile nodes", "find missed rollouts", or "track local exceptions". Not for one runtime task (see operability), one state-changing command (see controllability), or configuration transitions (see reconfigurability).
 ---
 
 # Manageability
@@ -24,7 +24,12 @@ configuration transition (`reconfigurability`).
 
 ## Workflow
 
-1. Clarify: Read inventory sources, configuration distribution, agent behavior,
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Are we coordinating many targets, making one command take
+   effect, or completing one operator task?", then Ask the user that question and,
+   if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read inventory sources, configuration distribution, agent behavior,
    policy precedence, permissions, and administration docs before defining a rollout.
    Identify managed identities, desired policy, authorized scope, and exception owners.
    If fleet membership or the policy owner is unclear, then Ask the user before
@@ -82,8 +87,9 @@ confirm with the user/stakeholder; keep convergence timing undecided.
   node is not an unreachable node awaiting ordinary policy convergence.
 - Do calculate exceptions at the target assignment, not by mutating the shared
   base policy; one diagnostic node must not make every node verbose.
-- Do bind administration to stable target identities and incarnations; a replacement
-  node must have its assignment evaluated rather than inherit an old name's exception.
+- Do evaluate a newly admitted or replacement target against current inventory
+  membership and assignment rules before counting it toward fleet convergence;
+  membership, not a reused name, decides which base policy and exceptions apply.
 - Do reconcile from the declared policy hierarchy, not a neighbor's effective state;
   that neighbor may have a legitimate local exception.
 

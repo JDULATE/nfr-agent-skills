@@ -1,7 +1,7 @@
 ---
 name: debuggability
 description: >-
-  Localizes a reproducible execution when asked "replay a crash", "find the first bad branch", or "inspect captured inputs". For a wrong value alone, Ask the user: trace one execution or analyze sources and dependencies? Not for system-wide cause or change-impact analysis (see analyzability) or adding test seams (see testability).
+  Localizes the cause of one reproducible execution when asked "replay a crash", "find the first bad branch", or "inspect captured inputs". Not for system-wide cause or change-impact analysis (see analyzability), adding runtime signals (see observability), or adding test seams (see testability).
 ---
 
 # Debuggability
@@ -24,7 +24,11 @@ localization path.
 
 ## Workflow
 
-1. Clarify: Read the failing path, input contract, source/build mapping, tests,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Do we need to isolate this particular failure, map wider dependencies, or create
+   a way to drive and inspect tests?", then Ask the user that question and, if the
+   answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Read the failing path, input contract, source/build mapping, tests,
    and available execution artifacts before adding diagnostics.
    Identify the actual symptom and expected result from an authoritative contract.
    If the failure cannot be tied to an input and revision, then Ask the user for
@@ -78,10 +82,13 @@ exists and confirm with the user/stakeholder; do not invent a universal time-to-
 
 - Do inspect the value before the operation that finally throws; a late exception
   can identify the symptom while hiding an earlier selection defect.
-- Don't suppress the exception and call the execution understood; preserve a
-  supported explanation of where the expected path first diverges.
+- Don't accept a fix because the failing input now passes; re-capture the candidate
+  at the localized boundary and confirm it changed as predicted, since a downstream
+  fallback can pass the input without touching the divergence.
 - Do map captured stack locations to the source revision that produced them;
   a nearby line in another build is not a localized expression.
+- Do confirm the original symptom after each input reduction; a smaller input that
+  fails differently has localized another defect, not this one.
 
 ## Verification
 

@@ -1,7 +1,7 @@
 ---
 name: accessibility-access-control
 description: >-
-  Separates interaction barriers from permission checks when tickets say "keyboard users get stuck", "screen reader skips errors", "stop cross-team edits", or "revoked access still works". Asks which branch. Not for looks (see attractiveness), personal-data lifecycle (see privacy), or threat review (see security-control-and-security).
+  Removes interaction barriers or fixes permission checks when tickets say "keyboard users get stuck", "screen reader skips errors", "stop cross-team edits", or "revoked access still works". Asks which branch if unclear. Not for looks (see attractiveness), personal-data lifecycle (see privacy), or threat review (see security-control-and-security).
 ---
 # Accessibility/Access Control
 
@@ -23,10 +23,18 @@ not synonyms: distinguish general task outcomes (`usability`), visual recognitio
   both are requested, with independent acceptance evidence.
 - Route visual appeal to `attractiveness` and personal-data handling purpose or
   lifecycle to `privacy`; neither branch substitutes for those properties.
+- Route whether a recipient may learn protected data to `confidentiality`; permitting an
+  action does not decide which fields it may disclose.
+- Route overall task completion by the intended audience in its usage context to
+  `usability`; removing one specified barrier does not establish it.
 
 ## Workflow
 
-1. Clarify: Read interaction and authorization code, component/resource models,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is this an interaction barrier, an actor/resource permission decision, or
+   both?", then Ask the user that question and, if the answer names a sibling in Use
+   when / Don't use when, hand off to that skill.
+   Read interaction and authorization code, component/resource models,
    existing tests, supported-context docs, and policy decisions before specifying.
    If the request does not identify the branch, then Ask the user whether the
    problem is an interaction barrier, a permission decision, or both.
@@ -40,23 +48,24 @@ not synonyms: distinguish general task outcomes (`usability`), visual recognitio
    ```text
    Illustrative defaults; confirm with the user/stakeholder:
    Accessibility row: named task with keyboard/focus and exposed control/error semantics.
-   Trial gate: 0 task-blocking barriers in the agreed audience/context scenarios.
+   Trial gate: 0 task-blocking barriers in the agreed audience/context scenarios, with
+   each scenario's task completed through the changed interface.
    Access Control row: actor/action/resource/scope -> confirmed allow/deny and actual effect.
-   Trial gate: 0 forbidden effects in the agreed direct-call, cross-scope, and revoked cases.
+   Trial gate: 0 forbidden effects in the agreed direct-call, cross-scope, and revoked cases,
+   with every permitted actor/resource case still completing its effect.
    Unknowns: audience/support conditions and policy authority stay open; no guessed entitlement.
    Preservation: accessible authorized actions remain usable; hidden UI is not enforcement.
    Evidence: branch-specific interaction observations or actual permission/effect traces.
    Status: proposed bounded checks, not a standards-conformance or universal-access claim.
    ```
 
-   Ask at most three groups about branch/audience or actors; task/barrier or
-   resource/policy; and context, revocation, criteria, or required preserved behavior.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about branch/audience or actors; task/barrier or resource/policy;
+   and context, revocation, criteria, or required preserved behavior), and stop for the
+   user's reply only when a decision goes beyond the smallest version.
    Continue to reversible branch-specific design; keep unresolved policy decisions visible.
    If no target is given, then offer the illustrative gates and confirm with the
    user/stakeholder before adopting either branch's scenario scope.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [branch practices](./references/design-patterns.md) when
    fixing interaction semantics/focus or locating authorization enforcement.

@@ -19,10 +19,16 @@ workload growth (`scalability`) and stewardship/lifecycle objectives (`sustainab
 - Route elapsed-time or peak-space ceilings alone to `performance-efficiency-time-or-space-bounds`.
 - Ask the user what the shared Efficiency alias means; lower latency, lower
   resource per result and lower environmental impact are different acceptance questions.
+- Route an explicitly chosen environmental or device-life stewardship objective to
+  `sustainability`; less resource per result does not by itself establish it.
 
 ## Workflow
 
-1. Clarify: Read resource-consuming code, result-validation paths, workload docs,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Do you mean a device-resource ratio, an operation time/space limit, or an
+   environmental objective?", then Ask the user that question and, if the answer
+   names a sibling in Use when / Don't use when, hand off to that skill.
+   Read resource-consuming code, result-validation paths, workload docs,
    device/config context and measurement scope before proposing an optimization.
    If useful output or resource ownership is unclear, then Ask the user; do not
    divide by attempted work or exclude transferred costs to improve the ratio.
@@ -43,13 +49,12 @@ workload growth (`scalability`) and stewardship/lifecycle objectives (`sustainab
    Status: proposed resource comparison, not an energy, emissions or financial-savings claim.
    ```
 
-   Ask at most three groups about useful output/quality; resource scope and test
-   conditions; and baseline, target or service constraints. Continue to a scoped change.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about useful output/quality; resource scope and test conditions; and
+   baseline, target or service constraints), and stop for the user's reply only when a
+   decision goes beyond the smallest version. Continue to a scoped change.
    If no target exists, then offer the illustrative resource-reduction trial and
    confirm with the user/stakeholder before accepting its metric or percentage.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [resource-accounting practices](./references/design-patterns.md)
    when eliminating repeated work, choosing reuse or comparing displaced resource costs.

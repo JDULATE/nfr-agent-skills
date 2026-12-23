@@ -15,15 +15,19 @@ Illustrative pseudocode for a local inventory tool.
 
 ```text
 run(task, input, inventory):
+    ctx = RoleContext(task, can_write = (task == "import"))
     if task == "import":
-        return import_records(input, inventory)
+        return import_records(ctx, input, inventory)
     if task == "audit":
-        snapshot = inventory.read_snapshot()
-        return compare_expected(input, snapshot)
+        assert not ctx.can_write
+        snapshot = inventory.read_snapshot(ctx)
+        return compare_expected(ctx, input, snapshot)
     return UnsupportedTask
 ```
 
 The audit path must not pass its expected records into the import handler.
+Build the context per call and never reuse it across tasks, so no import flag
+survives into an audit.
 The snapshot's actual read-only behavior still needs implementation evidence.
 
 ## Role boundary

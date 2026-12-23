@@ -46,6 +46,7 @@ return store.status
 ```
 
 Use a fresh pending attempt-fern and empty outbox for every case.
+
 | Case | Clock | Scripted response | Return / store | Outbox | Transport calls |
 | --- | ---: | --- | --- | --- | ---: |
 | before | 119 | ok | completed / completed | completed(attempt-fern) | 1 |
@@ -67,8 +68,10 @@ The endpoint assertion must fail on status and outbox; a harness checking only
 
 Construct with the original clock response 100 and original transport response ok.
 The normal-path fixture still completes and emits completed(attempt-fern).
-A request containing only attempt id cannot select a clock; reject or ignore
-unsupported test fields according to the existing public-input contract.
+A request containing only attempt id cannot select a clock. A request carrying
+`clock=200` is rejected as an unknown field (fixture contract), and the handler's
+clock remains the constructed source. Ask the user for the real public-input
+contract before choosing between rejecting and ignoring such fields.
 
 ## Requirement example and limits
 

@@ -41,3 +41,5 @@ Let the stakeholder define the essential result and severe disruption boundary.
   can duplicate commands or overwrite the result the mission mode preserved.
 - Verify: rehearse pending and conflicting actions, authority transfer, and actual
   effects before treating handback as complete; do not infer success from normal service health.
+  For a conflict where both modes created work for one incident, hold both records
+  for the mission owner instead of sending either automatically.

@@ -23,6 +23,9 @@ with `{confirmed_interruption_and_duplicate_policy}` kept separate."
 Inject a counterexample where A deletes violet before B records ownership. The
 missing identity violates the proposed loss bound even though the target file is
 valid. Check repeated effects separately under the stakeholder's duplicate policy.
+Remediation: A marks violet `transferring` and deletes it only after B's
+acknowledgement. Rerun reconciliation then shows violet owned by exactly one of
+A/B at every checkpoint: A/transferring until the ack, B/queued/validate after it.
 
 Try restoring selector A while violet is at `validate`: A's declared handler only
 understands `run`. That file restore is not state-compatible reversal. Rehearse

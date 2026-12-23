@@ -16,12 +16,15 @@ Propose: "After reading `{visibility_explanation}`, `{audience}` shall distingui
 Illustrative acceptance only: 0 wrong interpretations on these selected scenarios;
 confirm with the user/stakeholder before adopting that bound or the fixture rules.
 
-| Input role/state question | Source-key answer |
-| --- | --- |
-| Can the assigned reviewer see a submitted, not-yet-approved report? | Yes, submission adds that reviewer |
-| Can an unassigned reviewer see it merely by being a reviewer? | No, that role alone is not included by submission |
-| What does approval add relative to submission? | Visibility for the whole team |
-| Is the original author removed when the reviewer is added? | No, the stated fixture adds visibility rather than replacing the audience |
+| Input role/state question | Source-key answer | Answerable from original "Approval expands visibility."? |
+| --- | --- | --- |
+| Can the assigned reviewer see a submitted, not-yet-approved report? | Yes, submission adds that reviewer | No |
+| Can an unassigned reviewer see it merely by being a reviewer? | No, that role alone is not included by submission | No |
+| What does approval add relative to submission? | Visibility for the whole team | Partly: adds visibility, to whom unstated |
+| Is the original author removed when the reviewer is added? | No, the stated fixture adds visibility rather than replacing the audience | No |
+
+The last column is the before failure; the candidate text answers all four from
+the passage alone, which is the after state to test with readers.
 
 Keep report identity and cumulative audience membership through draft, submission,
 and approval. Compare the explanation with those states; do not change access code

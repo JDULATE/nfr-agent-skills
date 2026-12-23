@@ -18,7 +18,8 @@ user/stakeholder before using them as requirements.
 | Allowed interference | none for either component's theme |
 | Fixture owner | repository maintainer role |
 | Observation | settings dictionary and rendered header values |
-| Exclusions | no dependency-resolution or operating-system compatibility claim |
+| Shared dependency | lib-oak revision 1 used by report-tool; preview-tool ships lib-oak revision 2 |
+| Exclusions | no operating-system compatibility claim |
 
 ## Standalone controls
 
@@ -71,6 +72,23 @@ after removing preview:
 Reset and reverse setup order: the same protected pair remains dark/light.
 The removal check also preserves the report-owned key.
 
+## Dependency conflict case
+
+The fixture host resolves one lib-oak revision for all consumers.
+Before remediation, preview-tool setup replaces lib-oak revision 1 with revision 2:
+```text
+host lib-oak = revision 2
+report output = error: report-header unavailable (needs lib-oak revision 1)
+preview output = preview-header:light
+```
+After per-consumer resolution, each component loads its declared revision:
+```text
+report-tool -> lib-oak revision 1; report output = report-header:dark
+preview-tool -> lib-oak revision 2; preview output = preview-header:light
+after removing preview: report-tool -> lib-oak revision 1; report-header:dark
+```
+If the host cannot isolate resolution, report the pair as an unsupported combination.
+
 ## Negative and reporting boundary
 
 A deliberately broken remover that clears the entire dictionary still fails:
@@ -79,5 +97,5 @@ Keep that failure as a check against broad cleanup.
 
 Report that the scoped-key revision passes the named theme operations and
 lifecycle actions in the fixture.
-Leave dependency conflicts, concurrent file writes, and untested revisions
-unverified; a dictionary example cannot establish their compatibility.
+Report the lib-oak case only for the named revisions.
+Leave concurrent file writes and untested revisions unverified; a dictionary example cannot establish their compatibility.

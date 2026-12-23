@@ -53,16 +53,37 @@ charge_state=absent
 ```
 
 The audience can now compare the refusal and resulting state in the same scene.
-Reset the synthetic records, rerun submit, and inspect a new receipt with that
-scene identity. A missing charge-state field still fails the showing.
+Reset the synthetic records, rerun submit as attempt-blue, and inspect the new
+receipt with that scene identity:
+```text
+scene=scene-decline
+attempt=attempt-blue
+order=order-fern
+provider_mode=simulated
+message=Payment declined
+order_state=awaiting-payment
+attempt_result=declined
+charge_state=absent
+```
+
+The replay names a new attempt, so it cannot be mistaken for the first showing's
+receipt. A missing charge-state field still fails the showing.
 
 ## Contrasting scene
 
 Load scene-paid with order-moss, total 24 credits, state awaiting-payment,
 empty attempts, and empty charges. Submit attempt-green with simulated response
-approved. The expected receipt identifies scene-paid, attempt-green, order-moss,
-provider_mode=simulated, order_state=paid, attempt_result=approved, and one
-charge for 24 credits tied to that attempt.
+approved. The expected receipt:
+```text
+scene=scene-paid
+attempt=attempt-green
+order=order-moss
+provider_mode=simulated
+message=Payment approved
+order_state=paid
+attempt_result=approved
+charge_state=present; 1 charge of 24 credits for attempt-green
+```
 
 A refusal receipt accidentally attached to scene-paid must be rejected.
 This identity check prevents unrelated scenes from supplying each other's result.

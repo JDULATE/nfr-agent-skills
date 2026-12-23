@@ -18,12 +18,18 @@ contextual fitting (`tailorability`), and existing-hook admission (`extensibilit
   whose result is not a fixed built-in preset.
 - Route choosing a supplied preset to `configurability` or contextual fitting to
   `tailorability`; a renamed built-in result is not stakeholder-defined behavior.
-- Route a missing core seam to `extendability`; the authoring capability may need
-  that foundation before its user-defined behavior can be accepted.
+- Route admitting a plugin through an existing extension contract to
+  `extensibility`; keep `extendability` for building a missing core seam that the
+  authoring capability may need before its user-defined behavior can be accepted.
 
 ## Workflow
 
-1. Clarify: Inspect customization loaders, rendering/rule code, input contracts,
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Will stakeholders author new behavior, select supported
+   settings, or fit existing behavior to a team?", then Ask the user that question
+   and, if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Inspect customization loaders, rendering/rule code, input contracts,
    authoring docs, existing hooks, and examples before proposing user-defined behavior.
    If the request only selects predefined results, then Ask the user whether
    `configurability` or `tailorability` is the actual acceptance question.
@@ -48,9 +54,8 @@ contextual fitting (`tailorability`), and existing-hook admission (`extensibilit
    Proceed to an authoring-boundary design without assuming a plugin contract exists.
    If no scope is supplied, then propose the illustrative artifact above and confirm
    with the user/stakeholder before adopting its form or coverage.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   State every assumption and proposed default to the user before building; stop for
+   the user's reply only when a decision goes beyond the smallest version.
 
 3. Design/Implement: Read [authoring patterns](./references/design-patterns.md) when
    separating authored artifacts from built-ins and defining revision/validation behavior.

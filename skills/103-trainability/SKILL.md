@@ -19,10 +19,16 @@ distinguish learning through product use (`learnability`), topic breadth
 - Route ordinary product discovery without a lesson intervention to `learnability`.
 - Route adding neglected documentation subjects to `comprehensiveness`; exposing
   material does not establish that instruction taught the intended skill.
+- Route current task completion and recovery effort without an instruction
+  claim to `usability`.
 
 ## Workflow
 
-1. Clarify: Read actual task code, operating docs, current lessons, exercise
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is there a structured teaching intervention, learning through product use, or a
+   documentation coverage question?", then Ask the user that question and, if the
+   answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Read actual task code, operating docs, current lessons, exercise
    fixtures, and prerequisite records before prescribing a curriculum.
    If a lesson teaches behavior the product no longer supports, then identify
    the version mismatch and resolve it before designing skill assessment.
@@ -43,14 +49,13 @@ distinguish learning through product use (`learnability`), topic breadth
    Limits: no credential, retention, or operational authorization inferred from completion.
    ```
 
-   Ask at most three groups about skills/prerequisites; permitted environment and
+   Ask at most three questions, one each on skills/prerequisites; permitted environment and
    instruction modes; and assessment support, criteria, or later-use expectations.
    Begin a lesson/fixture proposal with unresolved training decisions visible.
    If no assessment target exists, then propose the illustrative case trial and
    confirm with the user/stakeholder before setting the pass rule.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   State every assumption and proposed default to the user before building; stop for
+   the user's reply only when a decision goes beyond the smallest version.
 
 3. Design/Implement: Read [instruction patterns](./references/design-patterns.md)
    when producing skill-aligned exercises, feedback, and assessment fixtures.
@@ -87,23 +92,23 @@ confirm with the user/stakeholder. Ask the user which skills need later retentio
 
 - Do map each lesson objective to a separately assessed task decision; covering
   slides about a concept cannot substitute for demonstrating the taught skill.
-- Don't reuse a guided exercise's exact answer as the independent assessment;
-  the learner can reproduce the lesson without acquiring its decision skill.
+- Don't let the lesson's worked example share the assessment's decisive value;
+  vary the decision input the lesson teaches, not only identifiers.
 - Do reset exercise state and verify the next learner's starting conditions;
   inherited completed work can produce a false training pass without any learner action.
 - Do tag instruction and answer keys with the product behavior they teach;
   a polished obsolete lesson trains a decision the current system rejects.
 - Don't count attendance, page views, or quiz recall alone as task-skill evidence
   when the objective is performing a repository or operational workflow.
-- Do separate instructor hints from assessed unaided work; a facilitator's
-  successful diagnosis must not be credited as the trainee's acquired skill.
 
 ## Verification
 
 Use lesson rehearsal, sandbox reset checks, objective-to-assessment mapping,
 and learner task observation categories. Compare practice instructions and keys
 with the actual product revision. Inspect initial, changed, and reset fixture
-states. Record assessment outputs, reasoning, hints, and unassessed objectives;
+states. Separate instructor hints from assessed unaided work so a facilitator's
+diagnosis is not credited as the trainee's skill. Record assessment outputs,
+reasoning, hints, and unassessed objectives;
 successful asset generation alone does not establish effective instruction.
 
 ## Done checklist

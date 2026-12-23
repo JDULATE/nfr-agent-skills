@@ -19,12 +19,16 @@ page_limit(args):
     alias = args.get("pageSize")
     if canonical exists and alias exists and canonical != alias:
         return ConflictingLimit
+    if canonical absent and alias absent:
+        return MissingLimit
     return canonical if canonical exists else alias
 ```
 
 Validate presence and value domain under the actual paging contract.
 The fixture supplies a positive limit in every successful case.
-Do not invent a default or general precedence rule for other APIs.
+MissingLimit is the fixture's declared result; Ask the user for the real
+contract's missing-limit behavior. Do not invent a default or general
+precedence rule for other APIs.
 
 ## Peer boundary
 

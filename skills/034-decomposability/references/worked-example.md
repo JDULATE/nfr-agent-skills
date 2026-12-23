@@ -19,9 +19,6 @@ Amounts are fixture minor-unit integers, not a financial policy.
 | Necessary coordination | caller passes completed view to renderer |
 | Owner | invoice feature maintainer role |
 
-All numbers are illustrative fixture values; confirm with the user/stakeholder
-before using them as acceptance examples.
-
 ## Before: file-only extraction fails independence
 
 A new renderer module receives InvoiceSession and reads
@@ -71,8 +68,17 @@ when total_minor is read. Without billing initialization, render-only execution
 again returns BillingNotInitialized.
 The independent exercise detects this hidden dependency.
 
+## Invariant control
+
+Suppose a proposed split moves line editing to a separate part with no
+coordination. After calculate_invoice returns total_minor=1000, an edit adds a
+line of 200. The lines now sum to 1200 while the view says 1000, violating
+"view total equals the sum of its lines".
+Keep line editing and calculation under billing ownership (recalculate inside
+calculate_invoice) and reject that split until a coordinating boundary exists.
+
 ## Limits
 
-The example has no cross-part mutable invariant, transaction, or remote boundary.
+The example has no transaction or remote boundary.
 It does not establish that production billing can become a separate service,
 or that all domain responsibilities should be split this way.

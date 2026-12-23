@@ -1,7 +1,7 @@
 ---
 name: legibility
 description: >-
-  Checks character recognition when asked "distinguish I from l", "fix lookalike symbols", or "test this font on the display". Ask the user if characters vs reading flow is unclear. Not for code/text reading flow (see readability), visual appeal (see attractiveness), or broader access barriers (see accessibility-access-control).
+  Makes characters and symbols easy to recognize when asked "distinguish I from l", "fix lookalike symbols", or "test this font on the display". Not for code/text reading flow (see readability), visual appeal (see attractiveness), or broader access barriers (see accessibility-access-control).
 ---
 # Legibility
 
@@ -18,12 +18,18 @@ the content; separate reading meaning (`readability`), aesthetic response
   print, or viewing condition despite known intended content.
 - Route unclear concepts or sentence organization to `comprehensibility` or
   `readability`; recognizing letters is not evidence of interpreting their meaning.
+- Route visual appeal of a font or layout to `attractiveness`; preference does not
+  show symbol recognition.
 - Route broad interaction barriers to `accessibility-access-control`; do not claim
   that a symbol-recognition fix establishes an accessibility standard or compliance.
 
 ## Workflow
 
-1. Clarify: Read rendering code, style/font assets, display docs, target content,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is the obstacle visual character recognition, reading meaning/flow, or aesthetic
+   appeal?", then Ask the user that question and, if the answer names a sibling in
+   Use when / Don't use when, hand off to that skill.
+   Read rendering code, style/font assets, display docs, target content,
    and audience/viewing requirements before prescribing a visual change.
    If the complaint is semantic rather than visual recognition, then Ask the user
    which characters are confused or route the interpretation problem to `readability`.
@@ -48,9 +54,8 @@ the content; separate reading meaning (`readability`), aesthetic response
    Proceed to rendering alternatives rather than guessing a universal style threshold.
    If no criterion is supplied, then offer the illustrative fixture bound and
    confirm with the user/stakeholder before adopting it as a recognition requirement.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   State every assumption and proposed default to the user before building; stop for
+   the user's reply only when a decision goes beyond the smallest version.
 
 3. Design/Implement: Read [recognition patterns](./references/design-patterns.md) when
    choosing glyph distinctions, rendering conditions, or a transcription comparison.

@@ -15,6 +15,7 @@ confirm with the user/stakeholder before adopting them.
 | Expected common findings | [MissingName(cedar)] |
 | Original web envelope | {findings:[{kind:missing-name, id:cedar}]} |
 | CLI output | missing-name:cedar |
+| CLI output with no findings | ok |
 | Initial persistent state | none; checking is read-only |
 | Old ambient dependency | current_web_request.rows |
 | Allowed edits | shared signature plus web and CLI adapters; no copied checker |
@@ -51,7 +52,7 @@ For the filled row input:
 shared findings=[MissingName(cedar)];
 web output={findings:[{kind:missing-name, id:cedar}]};
 CLI output=missing-name:cedar.
-Both traces identify import/check_rows revision birch.
+Both adapters' imports and call traces resolve to import/check_rows revision birch.
 No web context is constructed for the CLI and no persistent state changes.
 
 For rows=[{id:maple, name:"Maple"}]:
@@ -65,6 +66,11 @@ Its output still matches, but artifact identity inspection fails shared reuse.
 
 Make revision birch read current_web_request again.
 CLI preflight fails MissingWebContext, detecting the reintroduced dependency.
+
+Make revision birch read current_web_request.session.can_preview before checking.
+CLI preflight fails MissingWebContext; a fix that synthesizes a web session for
+the CLI also fails the explicit-authority rule. Remediation keeps the preview
+permission check in web/preview, and check_rows takes no session.
 
 ## Limits
 

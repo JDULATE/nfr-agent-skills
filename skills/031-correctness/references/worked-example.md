@@ -33,7 +33,8 @@ The equality expectation follows "at least," independently of the implementation
 ## Before remediation
 
 The old implementation applies the discount only when total is greater than
-10000, despite the inclusive rule.
+10000 (`if total_minor <= threshold_minor: return ineligible`), despite the
+inclusive rule.
 At total=10000 and coupon=unused it returns:
 `{result: ineligible, payable: 10000, coupon_state: unused}`.
 The caller stores unused. Both eligibility and resulting state violate the table.

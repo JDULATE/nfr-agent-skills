@@ -28,7 +28,11 @@ contract evidence; a plausible story alone does not establish a cause.
 
 ## Selecting a repair
 
-Repair the violated contract or introduce a reviewed adapter.
+| Evidence | Repair | How to verify |
+| --- | --- | --- |
+| One consumer's contract is wrong and the other consumers rely on the producer's field. | Repair that consumer's contract. | Re-run that consumer's contract fixture and confirm the other consumers' inputs are unchanged. |
+| Several consumers need different shapes of the same value. | Add a reviewed adapter between producer and consumers. | Verify each consumer's input through the adapter with the same fixture value. |
+
 Do not remove a consumer from the map just because its ownership is inconvenient.
 If the proposed repair changes another consumer's input, report that new impact.
 

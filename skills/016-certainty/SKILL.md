@@ -1,7 +1,7 @@
 ---
 name: certainty
 description: >-
-  Bounds evidence-backed confidence when asked "label unsupported claims", "show conflicting sources", or "mark unverified output". Before routing confidence concerns, Ask the user: evidence support, value error, or proof? Not for value error (see accuracy) or formal guarantees (see provability).
+  Labels how well evidence supports a claim or output when asked "label unsupported claims", "show conflicting sources", or "mark unverified output". For confidence concerns, Ask the user: evidence support, value error, or proof? Not for value error (see accuracy) or formal guarantees (see provability).
 ---
 
 # Certainty
@@ -26,7 +26,11 @@ a formal argument under explicit assumptions (`provability`).
 
 ## Workflow
 
-1. Clarify: Read output generation, evidence retrieval, label assignment,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is this about what the evidence warrants, error against a reference, or proving
+   a claim under assumptions?", then Ask the user that question and, if the answer
+   names a sibling in Use when / Don't use when, hand off to that skill.
+   Read output generation, evidence retrieval, label assignment,
    cached responses, and interface wording before specifying a confidence policy.
    Identify the exact claim and which evidence supports it.
    If the request is "be certain" without a claim or evidence model, then
@@ -35,14 +39,14 @@ a formal argument under explicit assumptions (`provability`).
 2. Specify: Record claim scope, evidence authority, matching and freshness rules,
    conflicts, labels, and the allowed action for each evidence state.
    If no policy exists, then propose this labeled illustrative default:
-   supported only for a matching authoritative record; otherwise unverified,
-   with conflicts exposed separately; confirm with the user/stakeholder.
+   supported for a matching authoritative assertion of the claim, contradicted
+   for a matching authoritative contrary assertion, conflicting when both exist,
+   otherwise unverified; confirm with the user/stakeholder.
    Do not invent confidence percentages.
-   Ask at most three questions about the claim, supporting sources and validity,
-   and how qualified or unknown results should be presented or used.
    State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   three questions, about the claim, supporting sources and validity, and how
+   qualified or unknown results should be presented or used, and stop for the
+   user's reply only when a decision goes beyond the smallest version.
 
 3. Design/Implement: Read [confidence decisions](./references/design-guide.md)
    when replacing unconditional labels with evidence-dependent states.
@@ -80,12 +84,12 @@ claim requiring a supplied basis and evaluation method.
 
 - Attach support to the exact claim it establishes; evidence of dispatch must not
   become certainty about delivery merely because the identifiers match.
-- Propagate unknown as a meaningful result rather than replacing it with the
-  most likely answer and a confirmed label.
+- Re-qualify a cached label whenever its recorded evidence or policy revision
+  differs from the current one; a label is valid only for the revision stored with it.
 - Expose evidence conflicts as conflicts; counting agreeing sources without
   resolving their authority does not establish a warranted certainty level.
-- Keep confidence labels weaker than their evidence basis; repetition of the
-  same assertion through caches must not make it more established.
+- Never present a label stronger than its evidence basis; repeating the same
+  assertion through caches or copies must not raise its support level.
 
 ## Verification
 

@@ -1,7 +1,7 @@
 ---
 name: readability
 description: >-
-  Improves reading representation when asked "reduce nesting", "rename confusing locals", or "reorder sentences". Before routing readability complaints, Ask the user: reading flow, missing concepts, or character recognition? Not for character recognition (see legibility) or explaining missing concepts (see comprehensibility).
+  Improves how easily code or text reads when asked "reduce nesting", "rename confusing locals", or "reorder sentences". For readability complaints, Ask the user: reading flow, missing concepts, or character recognition? Not for character recognition (see legibility) or explaining missing concepts (see comprehensibility).
 ---
 # Readability
 
@@ -26,7 +26,11 @@ unnecessary words for their own sake (`conciseness`).
 
 ## Workflow
 
-1. Clarify: Read the surrounding source, public contracts, glossary, style rules,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is the problem reading representation, visual glyph recognition, or missing
+   conceptual explanation?", then Ask the user that question and, if the answer
+   names a sibling in Use when / Don't use when, hand off to that skill.
+   Read the surrounding source, public contracts, glossary, style rules,
    tests, or adjacent documentation before specifying a rewrite.
    Identify intended readers, reading tasks, and the statements whose meaning must stay.
    If the request is for an improvement, then use the fast path below; otherwise
@@ -61,9 +65,8 @@ unnecessary words for their own sake (`conciseness`).
    using available answers while others are pending.
    If the authoritative meaning conflicts across sources, then show the conflict
    and alternative wording or code rather than silently choosing new behavior.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   State every assumption and proposed default to the user before building; stop for
+   the user's reply only when a decision goes beyond the smallest version.
 
 3. Design/Implement: Replace ambiguous local names with domain terms, expose
    intermediate meanings, and arrange conditions or sentences in reading order.
@@ -107,8 +110,9 @@ artifact's context before using timing as an acceptance condition.
 
 ## Rules of thumb
 
-- Do name a local value for its domain meaning or unit; don't shorten it merely
-  to match an abbreviation that the intended reader does not already use.
+- Do name a local value for its domain meaning or unit in the vocabulary its
+  readers already use; don't shorten it to an abbreviation they do not use, or swap
+  a domain term for a supposedly simpler synonym they have not confirmed means the same.
 - Do expose a meaningful intermediate result when it removes mental unpacking;
   don't introduce a chain of aliases that makes readers chase the same value.
 - Do use guard clauses when they let intended readers trace branch outcomes with
@@ -121,8 +125,6 @@ artifact's context before using timing as an acceptance condition.
   a serialized key or public parameter merely to improve its spelling.
 - Do retain an obligation's actor, condition, exception, and strength when splitting
   a sentence; don't turn a conditional requirement into an unconditional instruction.
-- Don't replace a domain-specific expression with a supposedly simpler synonym
-  until the intended readers confirm that it carries the same meaning.
 
 ## Verification
 

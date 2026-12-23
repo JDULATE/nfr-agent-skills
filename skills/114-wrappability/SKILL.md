@@ -1,7 +1,7 @@
 ---
 name: wrappability
 description: >-
-  Wraps retained behavior when asked "keep an engine behind an API", "translate native errors", or "expose an old function". Ask the user whether the implementation and required behavior stay unchanged before routing adapter work. Not for substituting the engine (see replaceability) or just wiring components (see integratability).
+  Wraps retained behavior behind a new interface when asked "keep an engine behind an API", "translate native errors", or "expose an old function". Ask the user: kept behind a new boundary, substituted, or assembled with others? Not for substituting the engine (see replaceability) or just wiring components (see integratability).
 ---
 
 # Wrappability
@@ -27,7 +27,11 @@ Separate wrapping the retained implementation from substituting it
 
 ## Workflow
 
-1. Clarify: Read the native public entrypoint, result/error handling, state
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Will the implementation remain behind a new boundary, be substituted, or need
+   assembly with other components?", then Ask the user that question and, if the
+   answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Read the native public entrypoint, result/error handling, state
    effects, callers, and proposed boundary docs before specifying a wrapper.
    Identify required native behavior and any unsupported new-boundary promises.
    If the user only asks for an adapter, then Ask the user whether the original
@@ -38,18 +42,19 @@ Separate wrapping the retained implementation from substituting it
    If no target exists, then propose a labeled illustrative default:
    mapped requests preserve native results and effects with no implicit replay;
    confirm with the user/stakeholder.
-   Ask at most three questions about retained behavior, new-boundary semantics,
-   and forbidden changes before designing translation.
    State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   three questions (the Clarify routing question excluded) about retained behavior,
+   new-boundary semantics, and forbidden changes, and stop for the user's reply only
+   when a decision goes beyond the smallest version.
 
 3. Design/Implement: Read [wrapper decisions](./references/design-guide.md)
    when choosing public-operation mapping and result envelopes.
    If the native component cannot supply a requested capability, then expose
    that limitation instead of fabricating success.
    If a call can mutate state and repetition is not established as safe, then
-   avoid automatic replay and preserve an indeterminate result when appropriate.
+   avoid automatic replay; if the native call's completion cannot be observed
+   (for example a lost response), then return an unresolved result carrying the
+   native request reference and Ask the user for the reconciliation path.
    Build the smallest version that meets the request; list larger extensions as offers
    and add them only with the user's yes.
 
@@ -80,10 +85,12 @@ are absent; confirm with the user/stakeholder before accepting the mapping.
 
 - Translate native outcomes by their actual meaning; a missing item and a failed
   engine call must not collapse into a successful structured response.
-- Invoke the retained public operation rather than duplicating its business
-  logic in the wrapper; duplicated behavior can diverge while the engine remains idle.
-- Keep wrapper retries from repeating an unproven-safe native mutation;
-  an attractive new interface must not silently reserve the same stock again.
+- Leave business preconditions to the native operation; validate only boundary
+  syntax in the wrapper, so availability and stock rules are not reimplemented
+  differently at the new interface.
+- Map one boundary request to the declared native invocation pattern; splitting
+  or batching calls inside the wrapper changes native effects even when every
+  call succeeds.
 - Refuse unsupported boundary requests before invoking the engine; inventing an
   asynchronous or bulk success does not expose a capability the native operation lacks.
 

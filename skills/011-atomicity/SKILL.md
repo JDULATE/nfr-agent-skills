@@ -19,10 +19,17 @@ preservation after acknowledgement (`durability`), agreement across representati
 - Route acknowledged data disappearing after later events to `durability`.
 - Route eventual reconciliation across independent representations to `consistency`;
   later agreement does not itself satisfy a simultaneous all-or-none visibility contract.
+- Route restoring service and state to an agreed usable condition after disruption to
+  `recoverability`; restoration does not make partial effects invisible.
 
 ## Workflow
 
-1. Clarify: Read mutation code, transaction boundaries, observer queries, external
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Do you need all-or-none visible changes, survival after
+   acknowledgement, or service restoration?", then Ask the user that question and,
+   if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read mutation code, transaction boundaries, observer queries, external
    effects, and operation docs before choosing an all-or-none mechanism.
    If effects span independently committing systems, then Ask the user which
    effects must be jointly visible and which must instead use a separate contract.
@@ -36,7 +43,8 @@ preservation after acknowledgement (`durability`), agreement across representati
    Unit: requested logical operation and explicitly listed state changes.
    Observer: normal authorized read path, with its actual snapshot/visibility semantics.
    Allowed views: complete pre-operation or complete post-operation state.
-   Trial gate: 0 partial participating-effect views in the agreed interruption scenarios.
+   Trial gate: 0 partial participating-effect views in the agreed interruption scenarios,
+   and each uninterrupted operation showing all of its participating effects.
    Abort: no committed subset; private intermediate work is not published as success.
    External effects: separate boundary unless actual coordinated visibility is established.
    Unknown completion: inspect operation identity/result before retrying or reporting failure.
@@ -44,14 +52,13 @@ preservation after acknowledgement (`durability`), agreement across representati
    Status: proposed boundary, not proof supplied by a transaction or rollback label.
    ```
 
-   Ask at most three groups about effects/observers; commit, abort and external
-   boundaries; and concurrency, interruption or retry semantics. Continue to a
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about effects/observers; commit, abort and external boundaries; and
+   concurrency, interruption or retry semantics), and stop for the user's reply only
+   when a decision goes beyond the smallest version. Continue to a
    bounded design while unresolved participation choices remain explicit.
    If no acceptance target exists, then offer the illustrative partial-view gate
    and confirm with the user/stakeholder before adopting its scenario scope.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [visibility-boundary practices](./references/design-patterns.md)
    when locating commit scope, publication, or irreversible side effects.

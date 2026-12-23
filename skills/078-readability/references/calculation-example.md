@@ -32,6 +32,17 @@ the input keys. Do not rename the keys to make them match a new local vocabulary
 Preserve subtraction before fee addition and the original input and exception
 behavior. Explain the additional line by the meaning it exposes, not its length.
 
+## Rejected candidate
+
+```python
+    return subtotal + delivery_fee - discount_amount
+```
+
+Reject this as a readability edit. It reads equally well, but it changes the
+evaluation order: for floating-point values, or for operands with overloaded
+operators, adding the fee before subtracting the discount may give a different
+result. Separate such a change for explicit review rather than accepting it here.
+
 ## Requirement proposal
 
 Propose: "For the order-total helper, a reader familiar with the line-item schema

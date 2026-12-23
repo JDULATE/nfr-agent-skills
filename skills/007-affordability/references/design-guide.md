@@ -15,7 +15,8 @@ Illustrative pseudocode; every input requires a supplied model.
 
 ```text
 modeled_total(workload, rates):
-    return rates.setup + rates.fixed_period_cost         + workload.priced_request_count * rates.per_request
+    return (rates.setup + rates.fixed_period_cost + rates.change_cost
+            + workload.priced_request_count * rates.per_request)
 
 compare(total, confirmed_cap):
     return "fits-model" if total <= confirmed_cap else "over-cap"

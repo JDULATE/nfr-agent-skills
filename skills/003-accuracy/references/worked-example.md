@@ -61,10 +61,18 @@ Formatting the reading to one decimal gives 100.5 g and would incorrectly pass
 if the comparison used that display value.
 Keep the raw comparison and display output separate.
 
+## Text-field negative
+
+For an extracted date field, the reviewed source says 2024-03-05 and the
+illustrative normalization is "parse day, month, year; ignore format".
+Extracted "05 Mar 2024" matches after normalization and is reported normalized-only.
+Extracted "2024-03-06" is a different day and fails as mismatched.
+
 ## Uncertainty-limited branch
 
-Supply reference interval [99.9, 100.1] g and corrected reading=100.6 g.
-Possible absolute errors range from 0.5 to 0.7 g.
+Supply reference interval [99.8, 100.2] g and corrected reading=100.6 g.
+Possible absolute errors range from 0.4 to 0.8 g, which spans the 0.5 g
+tolerance whether or not the bound is inclusive.
 Under the proposed rule that a comparison is indeterminate when the supplied
 reference interval changes pass/fail, this case is indeterminate.
 That rule is illustrative; confirm with the user/stakeholder.

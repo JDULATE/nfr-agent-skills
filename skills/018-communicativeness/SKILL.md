@@ -1,7 +1,7 @@
 ---
 name: communicativeness
 description: >-
-  Times user feedback when asked "notify on export completion", "report errors sooner", or "send job updates". Ask the user if notifications vs visible status is unclear. Not for explaining current state and actions (see self-descriptiveness) or clarifying a standalone explanation (see comprehensibility).
+  Decides when users are told about progress, completion, or errors when asked "notify on export completion", "report errors sooner", or "send job updates". Ask the user: message timing, current-state context, or an explanation? Not for status display (see visibility), state context (see self-descriptiveness), or explanations (see comprehensibility).
 ---
 # Communicativeness
 
@@ -17,12 +17,21 @@ and interpretation of a separate explanation (`comprehensibility`).
 - Apply when acknowledgement, progress, completion, or failure messages are late,
   absent, duplicated confusingly, or delivered where the user cannot retrieve them.
 - Route a static action's unexplained availability to `self-descriptiveness`.
+- Route keeping current status viewable at a workflow point to `visibility`;
+  keep message delivery and timing here.
+- Route the clarity of a separate explanation, such as an error paragraph read
+  on its own, to `comprehensibility`.
 - Route diagnosing hidden runtime state to `observability`; a diagnostic log is
   not necessarily information delivered to the person waiting on the task.
 
 ## Workflow
 
-1. Clarify: Read event-producing code, notification handlers, interaction docs,
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Is the gap message timing in an interaction, current-state
+   context, or interpretation of an explanation?", then Ask the user that question
+   and, if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read event-producing code, notification handlers, interaction docs,
    state transitions, and current message copy before promising feedback.
    If backend acceptance differs from completion, then map those events separately
    and identify the user decision that each message is meant to support.
@@ -44,13 +53,12 @@ and interpretation of a separate explanation (`comprehensibility`).
    Status: proposed timing and delivery design; no new channel permission assumed.
    ```
 
-   Ask at most three groups about recipient/task decisions; permitted channels
+   Ask at most three questions, one each on recipient/task decisions; permitted channels
    and return behavior; and timing, failure, or ordering constraints. Continue to design.
    If no timing target exists, then propose the illustrative trial and confirm
    with the user/stakeholder before asserting delivery attainment.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   State every assumption and proposed default to the user before building; stop for
+   the user's reply only when a decision goes beyond the smallest version.
 
 3. Design/Implement: Read [event-to-message patterns](./references/design-patterns.md)
    when handling deferred, replayed, or out-of-order feedback.
@@ -85,12 +93,12 @@ user/stakeholder. Ask the user whether acceptance means queued, delivered, rende
 
 ## Rules of thumb
 
-- Do distinguish request acceptance from task completion in user messages;
-  an immediate receipt must not consume the later completion feedback obligation.
-- Do correlate visible feedback with the exact task, not just the active screen;
-  a delayed result for an earlier task can otherwise instruct the wrong next action.
-- Don't let late progress replace a terminal message; the user would lose the
-  decision-relevant outcome even though every event was technically delivered.
+- Do send the completion message to the initiating recipient separately from the
+  receipt; an acknowledgement delivered on request must not stand in for the later
+  outcome delivery.
+- Don't deliver a queued progress message after the terminal message to the same
+  recipient for the same task; address each message by task key so a late send
+  can neither supersede the outcome nor prompt an action for another task.
 - Do give missed transient feedback an agreed retrieval point; a toast's lifetime
   is not a guarantee that a returning user can learn the outcome.
 - Don't turn duplicate delivery into duplicate next-action prompts; keep a stable
@@ -104,7 +112,9 @@ Use interaction integration, event replay, and message-render inspection categor
 Retain accepted and committed event anchors, task keys, revisions, delivery points,
 message copy, and return-path observations. Exercise delay, duplicate, reordered,
 failed, and absent outcomes. Distinguish transport acceptance, visible presentation,
-and user acknowledgement. Verify no stale success remains after a failure trace.
+and user acknowledgement. Verify no stale success remains after a failure trace,
+and that any displayed task state keeps the newest terminal outcome when older
+progress arrives out of order.
 
 ## Done checklist
 

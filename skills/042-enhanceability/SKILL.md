@@ -1,7 +1,7 @@
 ---
 name: enhanceability
 description: >-
-  Refines an existing result when asked "improve this parser in place", "replace an inferior algorithm", or "upgrade the current feature". Ask the user what existing result must improve before routing an algorithm change. Not for judging output error alone (see accuracy), adding helpers (see augmentability), or staged changes (see evolvability).
+  Refines an existing result within its acceptance criteria when asked "improve this parser in place", "replace an inferior algorithm", or "upgrade the current feature". Ask the user which existing result must improve. Not for judging output error alone (see accuracy), adding helpers (see augmentability), or staged changes (see evolvability).
 ---
 # Enhanceability
 
@@ -21,10 +21,16 @@ function (`augmentability`) and a sequence of future changes (`evolvability`).
   objective alone to `performance-efficiency-time-or-space-bounds`.
 - Route a new independently useful result to `extendability` or `augmentability`
   according to whether it changes core capability or attaches a supplement.
+- Route sustaining a sequence of future changes as needs develop to `evolvability`; one
+  refinement of the current result does not establish that change path.
 
 ## Workflow
 
-1. Clarify: Read the current implementation code, acceptance docs, reference corpus,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is success a refinement of the original capability, a supplementary result, or a
+   sequence of future changes?", then Ask the user that question and, if the answer
+   names a sibling in Use when / Don't use when, hand off to that skill.
+   Read the current implementation code, acceptance docs, reference corpus,
    caller expectations, and past refinement diffs before choosing an improvement.
    Name the unchanged capability and the acceptance dimension that should improve.
    If no existing criterion distinguishes better from merely different, then
@@ -45,14 +51,13 @@ function (`augmentability`) and a sequence of future changes (`evolvability`).
    Open decisions: error definition, corpus mix, accepted trade-offs, and owner.
    ```
 
-   Ask up to three grouped questions about what better means, which existing
-   cases must not worsen, and which consumers or implementation boundaries may
-   change. Start a refinement design without pretending an unapproved metric is accepted.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about what better means, which existing cases must not worsen, and
+   which consumers or implementation boundaries may change), and stop for the user's
+   reply only when a decision goes beyond the smallest version. Start a refinement
+   design without pretending an unapproved metric is accepted.
    If a formal target is absent, then offer the illustrative error reduction above
    and confirm with the user/stakeholder; choose another metric when errors do not apply.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Consult [refinement patterns](./references/design-patterns.md)
    when isolating a strategy, comparing candidate results, or staging adoption.

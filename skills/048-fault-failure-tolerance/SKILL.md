@@ -1,7 +1,7 @@
 ---
 name: fault-failure-tolerance
 description: >-
-  Preserves service through faults when asked "serve with a dead worker", "write during a partition", or "test live failover". Ask the user what must continue during which fault before routing failure protection. Not for restoration (see recoverability), uptime accounting (see availability), or adverse input (see robustness).
+  Keeps service running through component faults when asked "serve with a dead worker", "write during a partition", or "test live failover". Ask the user what must continue during which fault. Not for restoration (see recoverability), uptime accounting (see availability), or adverse input (see robustness).
 ---
 # Fault/Failure Tolerance
 
@@ -20,10 +20,16 @@ input behavior (`robustness`).
 - Route restoration after admitted service loss to `recoverability`.
 - Route severe mission disruption to `survivability` when ordinary service
   continuity is not the acceptance question; do not silently substitute mission scope.
+- Route controlled behavior under unexpected inputs, stress, or environmental deviations
+  without a modeled component fault to `robustness`.
 
 ## Workflow
 
-1. Clarify: Inspect serving code, state ownership, failover config, dependency docs,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Must service continue during a modeled fault, be restored afterward, or respond
+   controllably to adverse input?", then Ask the user that question and, if the
+   answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Inspect serving code, state ownership, failover config, dependency docs,
    and fault history before choosing redundancy or fallback mechanisms.
    If a requested failure has no defined model, then Ask the user which components,
    symptoms, concurrency, duration, and shared dependencies are in scope.
@@ -35,7 +41,7 @@ input behavior (`robustness`).
    ```text
    Illustrative defaults; confirm with the user/stakeholder:
    Journey/result: requested service with existing business and state obligations preserved.
-   Fault trial: 1 fail-stop worker fault while an independently serving path remains.
+   Fault trial: 1 fail-stop worker fault, assuming (unverified) an independent serving path.
    Model limits: actual routing/store/control dependencies; independence is unverified.
    Exposure: inject and hold the fault through the agreed workload and handoff observations.
    Acceptance: no lost required result in the scoped exercise; deadlines need confirmation.
@@ -45,14 +51,13 @@ input behavior (`robustness`).
    Status: bounded design trial, not proof for other fault classes or concurrent failures.
    ```
 
-   Ask at most three groups about fault scope and required result; timing,
-   degradation and state constraints; and controlled exercise boundaries.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about fault scope and required result; timing, degradation and state
+   constraints; and controlled exercise boundaries), and stop for the user's reply only
+   when a decision goes beyond the smallest version.
    Proceed to a fault-path design, keeping unknown independence assumptions visible.
    If no target exists, then offer the illustrative fault trial and confirm with
    the user/stakeholder before adopting its model or continuation criterion.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [continuation patterns](./references/design-patterns.md)
    when designing alternate paths, ownership handoff, or degraded service.
@@ -98,7 +103,8 @@ with the user/stakeholder. Ask the user for deadlines rather than inferring them
 - Don't infer concurrent-fault tolerance from isolated fault exercises; overlap
   changes the available continuation paths and must match the claimed model.
 - Do hold the injected fault long enough for the agreed workload to exercise the
-  alternate path; clearing it before work arrives tests recovery, not continuation under exposure.
+  alternate path; clearing it before work arrives demonstrates no continuation under
+  exposure, and without a restored-result check it does not test recovery either.
 
 ## Verification
 

@@ -1,7 +1,7 @@
 ---
 name: installability
 description: >-
-  Checks installation lifecycle when asked "fix a partial upgrade", "start a clean installation", or "retain data on uninstall". Before routing startup failures, Ask the user: setup state, application behavior, or platform change? Not for moving between execution platforms (see portability) or deployment uptime (see availability).
+  Fixes installation, upgrade, and uninstall on a target when asked "fix a partial upgrade", "start a clean installation", or "retain data on uninstall". Not for moving between execution platforms (see portability), deployment uptime (see availability), or runtime operator procedures (see operability).
 ---
 
 # Installability
@@ -24,7 +24,11 @@ deployment (`availability`) from the installation lifecycle itself.
 
 ## Workflow
 
-1. Clarify: Read packaging, setup/removal code, service registration, version
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is the task setting up or upgrading on one target, moving between platforms, or
+   operating an installed service?", then Ask the user that question and, if the
+   answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Read packaging, setup/removal code, service registration, version
    discovery, storage ownership, migration notes, and target prerequisites first.
    Identify clean, existing, partial, and removed installation states.
    If ownership, data retention, or supported upgrade paths are unknown, then
@@ -79,8 +83,8 @@ and confirm with the user/stakeholder. Do not invent an installation-time promis
 
 - Do discover an existing installation before choosing the upgrade path;
   treating it as an empty target cannot define which older resources are replaced.
-- Do remove from an explicit ownership record, not by deleting a convenient
-  parent directory that also contains user projects.
+- Do keep the previous installed version runnable until the new set passes the
+  installed-entrypoint startup check; a successful extraction is not an activation predicate.
 - Do activate a coherent staged artifact set; changing the active entrypoint
   after only part of the new installation is present creates a mixed lifecycle state.
 - Do tie startup registrations to the installed resource set and its cleanup;
@@ -93,7 +97,8 @@ startup smoke-check categories.
 Inspect prerequisites and resource permissions before writing app-owned paths.
 Check startup using the installed entrypoint, not a developer working tree.
 Interrupt staging before activation and inspect the old active version and partial set.
-Remove the app and inspect both startup registration absence and user-data retention.
+Remove the app from the explicit ownership record, not by deleting a shared parent
+directory, and inspect both startup registration absence and user-data retention.
 Retain original failures and cleanup gaps rather than reporting a successful retry
 as if the initial attempt left no installation state.
 Separate app-artifact rollback from unverified data-schema reversibility.

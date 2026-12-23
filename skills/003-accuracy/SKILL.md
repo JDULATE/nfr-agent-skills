@@ -1,7 +1,7 @@
 ---
 name: accuracy
 description: >-
-  Reduces error against a reference when tickets say "our sensor readings are off", "the weight is wrong against the scale", or "rounding hides the error". Not for following a specified algorithm (see correctness) or confidence labels (see certainty).
+  Reduces error against a reference when tickets say "our sensor readings are off", "the weight is wrong against the scale", "extracted dates disagree with the source", or "rounding hides the error". Not for following a specified algorithm (see correctness) or confidence labels (see certainty).
 ---
 
 # Accuracy
@@ -18,6 +18,9 @@ algorithm (`correctness`) and the confidence attached to an output (`certainty`)
 - Apply when measured or reported quantities differ from reference observations,
   including systematic offsets or precision choices that conceal error.
 - Require the quantity, units, reference authority, and acceptable error model.
+- For categorical or text values, require a per-field match rule (exact, or
+  normalized under a stated normalization) and report mismatched, unevaluated,
+  and normalized-only cases per field.
 - Route a calculation that violates its approved formula to `correctness`.
 - Route an unsupported confidence label to `certainty`; a confident value can
   still have substantial reference error.
@@ -25,7 +28,12 @@ algorithm (`correctness`) and the confidence attached to an output (`certainty`)
 
 ## Workflow
 
-1. Clarify: Read measurement code, conversions, calibration configuration,
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Are the values wrong against a reference, is the implemented
+   rule wrong, or is the evidence uncertain?", then Ask the user that question and,
+   if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read measurement code, conversions, calibration configuration,
    reference fixtures, and domain documentation before specifying.
    Identify which reference observations are authoritative for the stated use.
    If reference authority or comparability is unknown, then Ask the user rather
@@ -34,12 +42,13 @@ algorithm (`correctness`) and the confidence attached to an output (`certainty`)
 2. Specify: Record quantity, unit, reference revision, pairing rule, signed and
    absolute error definitions, tolerance, and reference-uncertainty treatment.
    If tolerance is missing, then propose a labeled illustrative default:
-   compare unrounded paired values against the stakeholder's reference, with
-   pass/fail left open until tolerance is confirmed; confirm with the user/stakeholder.
-   For a practical fix, ask at most three questions about reference authority,
-   error/tolerance, and operating conditions before proposing a correction.
+   compare unrounded paired values against the stakeholder's reference and
+   propose an illustrative absolute tolerance in the quantity's unit (the worked
+   example uses 0.5 g) as an example only; confirm with the user/stakeholder, and
+   report per-case errors without pass/fail until it is confirmed.
    State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
+   three questions, about reference authority, error/tolerance, and operating
+   conditions, and stop for the user's reply only when a decision goes beyond the
    smallest version.
 
 3. Design/Implement: Read [error-reduction decisions](./references/design-guide.md)

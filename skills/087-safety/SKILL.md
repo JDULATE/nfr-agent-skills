@@ -21,10 +21,17 @@ harm claim (`robustness`).
   and which domain policies or responsible reviewers govern the decision.
 - Route adversary-centered control design to `security-control-and-security`;
   include that concern when misuse can also trigger the identified harm.
+- Route controlled response to unexpected inputs or stress without a specified harmful
+  consequence to `robustness`; generic error handling is not a safety argument.
 
 ## Workflow
 
-1. Clarify: Read action-producing code, control/config paths, system-context docs,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Which harmful outcome and causal action or omission is in scope, rather than
+   generic error handling or adversarial misuse?", then Ask the user that question
+   and, if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read action-producing code, control/config paths, system-context docs,
    incident scenarios, and existing hazard/constraint records before specifying.
    If the harmful outcome or operational boundary is missing, then Ask the user;
    do not invent a safe state, acceptable severity, or universal shutdown policy.
@@ -38,21 +45,21 @@ harm claim (`robustness`).
    Harm/context: stakeholder-supplied loss and affected people/assets in the named use.
    Causal path: hazardous conditions -> unsafe command/omission/timing -> harmful outcome.
    Constraint: confirmed permitted action and required state evidence at its commitment point.
-   Trial gate: 0 prohibited actions in the agreed hazardous-condition scenarios.
+   Trial gate: 0 prohibited actions in the agreed hazardous-condition scenarios, and
+   each required protective action completed within its confirmed window there.
    Unknown state: explicit unresolved-action policy; neither stop nor continue is assumed safe.
    Controls: enforcement owner, alternate entrypoints, bypass conditions, and residual paths.
    Evidence: synthetic scenario trace, actual effect, control decision, and constraint mapping.
    Status: engineering proposal, not a certification or an accepted residual-risk decision.
    ```
 
-   Ask at most three groups about harm/context and causal conditions; required
-   safe behavior including uncertainty and omission; and controls, review authority,
-   and permitted verification boundaries. Proceed to analysis and a reversible design.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about harm/context and causal conditions; required safe behavior
+   including uncertainty and omission; and controls, review authority, and permitted
+   verification boundaries), and stop for the user's reply only when a decision goes
+   beyond the smallest version. Proceed to analysis and a reversible design.
    If no criterion exists, then offer the illustrative prohibited-action gate and
    confirm with the user/stakeholder before using its scenario scope for acceptance.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [harm-control practices](./references/design-patterns.md)
    when locating a decision gate, defining unknown-state behavior, or checking bypasses.

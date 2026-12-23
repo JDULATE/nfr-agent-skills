@@ -85,9 +85,9 @@ flowchart TD
 Use the [disambiguation map](references/disambiguation-map.md) when terms overlap.
 For an ambiguous single concern, ask a focused question before choosing a sibling.
 
-The selector needs this bundle's `INDEX.md`, `selector.json`, and
-`references/disambiguation-map.md`. If you copy its folder separately, also give
-the agent the bundle path; its folder alone lacks those shared resources.
+The selector carries a generated catalogue of every skill's scope and sibling
+exclusions in `references/catalog.md`, so it also works when installed on its own.
+When the full checkout is available, it also reads the disambiguation map.
 
 ## What you can work on
 
@@ -118,25 +118,46 @@ Codex discovers skill names, descriptions, and paths, then reads the full
 working directory up to the repository root. The documented user-wide location
 is `$HOME/.agents/skills`; symlinked skill folders are also supported.
 
-For example, copy `skills/075-privacy/` into your project so it looks like this:
+The Agent Skills format requires each skill folder to be named exactly like its
+frontmatter `name`. This checkout numbers its folders (`skills/075-privacy/`), so
+do not copy them as they are. Use the installer, which needs only Python:
+
+```sh
+# Install everything into a project, or pass --only with catalogue ids (0 = selector).
+python scripts/install_skills.py --dest your-project/.agents/skills
+python scripts/install_skills.py --dest your-project/.agents/skills --only 0,75
+```
+
+The result looks like this:
 
 ```text
 your-project/
   AGENTS.md
   .agents/
     skills/
-      075-privacy/
+      privacy/
         SKILL.md
         references/
 ```
 
+The installer refuses to overwrite existing folders. Pass `--force` to update
+skills it installed before; it never replaces a folder holding a different skill.
+For Claude Code, use `--dest .claude/skills` in a project or `--dest ~/.claude/skills`.
+
+**Do not skip this step.** In a measured run with Claude Haiku, installed skills
+alone were loaded for 6 of 30 vague requests; with this section in the project's
+`CLAUDE.md` they were loaded for 27 of 30, and the agent asked for the intended goal
+7 times as often (`evals/claude-ab/`).
+
 If you install only skill folders, copy the **Apply the skill** section of this
 repository's [AGENTS.md](AGENTS.md#apply-the-skill) into your own project's
 `AGENTS.md`. This repository's `AGENTS.md` is not read from your project merely
-because the skill folders are installed.
+because the skill folders are installed. Claude Code reads `CLAUDE.md` instead;
+put `@AGENTS.md` in your project's `CLAUDE.md`, as this repository's
+[CLAUDE.md](CLAUDE.md) does.
 
 In Codex CLI or the IDE extension, use `/skills` or a `$` mention with the skill's
-frontmatter name, which omits the numeric folder prefix:
+name, which is also its installed folder name:
 
 ```text
 $privacy Stop sending email addresses to analytics; we only use account IDs.
@@ -148,9 +169,10 @@ the initial discovery list. This checkout's top-level `skills/` directory is not
 itself a documented discovery location. The documented format and locations were
 checked, but installation on another machine remains unverified.
 
-For other agents, use the explicit-file approach in the quick start. Automatic
-discovery, installation locations, and invocation syntax for other hosts have not
-been verified here.
+Claude Code documents `.claude/skills/<name>/SKILL.md` (project) and
+`~/.claude/skills/<name>/SKILL.md` (personal) as skill locations; that install
+path has not been exercised on another machine here either. For other agents,
+use the explicit-file approach in the quick start.
 
 ## Example requests
 
@@ -272,7 +294,7 @@ from Git archive exports, including release source archives.
 ## Documentation
 
 - [Catalogue](INDEX.md): skill links and draft status.
-- [Consumer guide](AGENTS.md): choosing, reading, and applying a skill.
+- [Consumer guide](AGENTS.md): choosing, reading, and applying a skill ([CLAUDE.md](CLAUDE.md) imports it for Claude Code).
 - [Sibling boundaries](references/disambiguation-map.md): proposed distinctions between overlapping NFRs.
 - [Authoring guide](references/authoring-guide.md): content and review requirements.
 - [Quality rubric](references/quality-rubric.md): the repository's authoring quality bar.

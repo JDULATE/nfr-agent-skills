@@ -1,7 +1,7 @@
 ---
 name: conciseness
 description: >-
-  Shortens content while preserving meaning when users say "cut the repeated wording", "make this shorter but keep the exceptions", or "remove duplicated explanations". Not for missing topics (see comprehensiveness), recognizing characters (see legibility), or reading structure (see readability).
+  Shortens content while preserving meaning when users say "cut the repeated wording", "make this shorter but keep the exceptions", or "remove duplicated explanations". Not for missing topics (see comprehensiveness), missing concepts (see comprehensibility), or reading structure (see readability).
 ---
 # Conciseness
 
@@ -17,12 +17,18 @@ set; distinguish following structure (`readability`), conceptual explanation
 - Apply when a passage repeats the same obligation, buries a short result in
   unnecessary framing, or contains material the intended task does not need.
 - Route a missing concept to `comprehensibility` instead of cutting it further.
+- Route easier reading flow without removing material to `readability`, and
+  absent subject matter to `comprehensiveness`.
 - Route reducing architectural machinery to `simplicity`; fewer source characters
   alone cannot establish a simpler design or better runtime behavior.
 
 ## Workflow
 
-1. Clarify: Read the surrounding code/text, caller contracts, glossary, docs,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is the goal less unnecessary representation, easier reading flow, or broader
+   topic coverage?", then Ask the user that question and, if the answer names a
+   sibling in Use when / Don't use when, hand off to that skill.
+   Read the surrounding code/text, caller contracts, glossary, docs,
    required topics, and use context before deciding which material is unnecessary.
    If audience-required meaning is unknown, then Ask the user what must remain
    rather than treating unfamiliar detail as disposable verbosity.
@@ -47,9 +53,8 @@ set; distinguish following structure (`readability`), conceptual explanation
    Proceed to a deletion/merge proposal before treating a reduction as accepted.
    If no number is supplied, then propose the labeled prose target only where
    applicable and confirm with the user/stakeholder; reject cuts that lose meaning.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   State every assumption and proposed default to the user before building; stop for
+   the user's reply only when a decision goes beyond the smallest version.
 
 3. Design/Implement: Read [reduction patterns](./references/design-patterns.md) when
    merging repeated claims, trimming framing, or preserving essential qualifiers.

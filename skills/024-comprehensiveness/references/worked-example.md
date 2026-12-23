@@ -7,6 +7,7 @@ explain how readers decide what to do after a partial result.
 
 Synthetic job `import-slate` uses input `records-amber`. Example behavior accepts
 valid rows and retains rejected-row reasons. Restart semantics remain unknown.
+Restart-policy owner: import-service maintainer role (fictional).
 The audience includes the operator and the person receiving rejected data.
 
 | Reader question | Needed subject | Current output | Proposed output |
@@ -18,6 +19,37 @@ The audience includes the operator and the person receiving rejected data.
 
 Carry the result and unresolved questions into the topic map; do not turn a
 partial-result scenario into an unconditional restart recommendation.
+
+## Before and after: result interpretation
+
+Before (current guide, fictional excerpt; start instructions only):
+
+```text
+Starting an import
+Choose input records-amber and select Start. The job import-slate runs until
+it finishes.
+```
+
+After (added discussion, using only the fixture behavior stated above):
+
+```text
+Reading the result
+When import-slate finishes, valid rows are accepted. Rows that
+fail validation are rejected and not imported; each rejected row keeps its
+rejection reason with the job result. Who corrects rejected rows is covered in
+the handoff section once the stakeholder confirms it. Whether a restart is safe is not
+yet documented; this is an open item owned by the import-service maintainer role.
+```
+
+Map row change for "Which data was accepted?":
+
+| State | Current output | Location |
+| --- | --- | --- |
+| Before | Missing subject | None |
+| After | Accepted/rejected meanings explained | Guide section "Reading the result" |
+
+The after text supports the operator's decision about which rows need correction; the
+restart sentence keeps the unknown as an owned gap rather than advice.
 
 ## Requirement proposal
 

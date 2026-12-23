@@ -1,7 +1,7 @@
 ---
 name: generality
 description: >-
-  Covers related cases with one abstraction when asked "unify these range checkers", "cover quantities and durations", or "stop field-specific branches". Ask the user which case family and common rule are intended if unstated. Not for different task roles (see versatility) or moving an artifact to another context (see reusability).
+  Covers related cases with one abstraction when asked "unify these range checkers", "cover quantities and durations", or "stop field-specific branches". Ask the user: one abstraction for related cases, reuse elsewhere, or distinct roles? Not for different task roles (see versatility) or moving an artifact to another context (see reusability).
 ---
 
 # Generality
@@ -26,7 +26,12 @@ and performing distinct task roles (`versatility`).
 
 ## Workflow
 
-1. Clarify: Read the abstraction, caller branches, domain models, tests, and
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Should one abstraction cover related cases, should an artifact be reused
+   elsewhere, or should one product serve different roles?", then Ask the user that
+   question and, if the answer names a sibling in Use when / Don't use when, hand
+   off to that skill.
+   Read the abstraction, caller branches, domain models, tests, and
    proposed family examples before specifying a generalization.
    Identify common operations and the dimensions that vary.
    If the user only says "make it generic," then Ask the user which related
@@ -37,11 +42,10 @@ and performing distinct task roles (`versatility`).
    If no target is supplied, then propose a labeled illustrative default:
    named family members use the same operation through declared variation data,
    without adding a branch per member; confirm with the user/stakeholder.
-   Ask at most three questions about the family, invariants, and allowed
-   variation before changing the abstraction.
    State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   three questions (the Clarify routing question excluded) about the family, invariants,
+   and allowed variation, and stop for the user's reply only when a decision goes beyond
+   the smallest version.
 
 3. Design/Implement: Read [family-model decisions](./references/design-guide.md)
    when replacing named-case dispatch with a common representation.
@@ -101,7 +105,8 @@ sole evidence of family generality.
 
 - [ ] Define the family and explicit exclusions.
 - [ ] Identify common operations and invariant meanings.
-- [ ] Make legitimate variation visible in the model.
+- [ ] List each variation dimension as a field of the shared model, with no
+  member-name branch in the evaluator or its callers.
 - [ ] Exercise contrasting family members through the same operation.
 - [ ] Inspect callers for displaced named-case branches.
 - [ ] Check boundary behavior and an outside-family case.

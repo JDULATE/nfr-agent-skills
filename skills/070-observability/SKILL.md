@@ -1,7 +1,7 @@
 ---
 name: observability
 description: >-
-  Distinguishes runtime states when asked "join retries to attempts", "separate queued from stuck", or "explain missing results from signals". Ask the user if inference vs status display is unclear. Not for displaying status alone (see visibility), defining units (see measurability), or one defect replay (see debuggability).
+  Infers hidden runtime states from signals when asked "join retries to attempts", "separate queued from stuck", or "explain missing results from signals". Not for displaying status alone (see visibility), defining units (see measurability), or one defect replay (see debuggability).
 ---
 
 # Observability
@@ -24,7 +24,11 @@ about the running system.
 
 ## Workflow
 
-1. Clarify: Read job and request lifecycles, asynchronous boundaries, current
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Do we need evidence to infer internal state, a status display, or a replay of
+   one specific defect?", then Ask the user that question and, if the answer names a
+   sibling in Use when / Don't use when, hand off to that skill.
+   Read job and request lifecycles, asynchronous boundaries, current
    signals, collection paths, and incident questions before adding instrumentation.
    Identify the hidden states and the decision an operator needs to make.
    If the request is only "more logs", then Ask the user which states or explanations
@@ -84,6 +88,9 @@ in Specify and confirm with the user/stakeholder; do not invent a telemetry-volu
   overwriting the attempt id can make a retry look like unrelated new work.
 - Do place ownership evidence on both sides of an asynchronous handoff; a producer's
   enqueue success does not identify the worker currently responsible.
+- Do keep a wait-phase signal separate from its cause; a waiting-on-dependency
+  event states the worker's phase, and a reason needs a signal emitted at the
+  dependency boundary.
 
 ## Verification
 
@@ -92,6 +99,8 @@ responses, and collection-failure checks.
 Compare inferred states with the fixture's known state after recording the inference.
 Check that completion signals occur at the required result boundary rather than
 at request acceptance; inspect the actual committed output before inferring completion.
+Do not read the absence of an error event as success; require a positive
+completion signal so missing telemetry stays distinguishable from finished work.
 Test a failed attempt followed by a retry so identity survives without merging attempts.
 Remove a handoff event and inspect whether the result becomes ambiguous.
 Check collection coverage before calling a last-observed state current; an event
@@ -109,7 +118,7 @@ A diagnostic view must expose what the evidence supports, including uncertainty.
 - [ ] Expose ownership across the asynchronous handoff.
 - [ ] Distinguish known fixture states from the collected evidence.
 - [ ] Produce uncertainty when required signals are removed.
-- [ ] Review collection loss, field exposure, and retention.
+- [ ] Record loss, exposed fields, and retention; flag any outside existing policy.
 - [ ] Separate inferred state from untested causal explanations.
 
 ## Failure modes

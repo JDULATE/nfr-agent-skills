@@ -34,7 +34,14 @@ not a production exporter defect.
 ## Remediation and after walkthrough
 
 Inspect export-elm: no active owner, chunk-ash committed, Birch staging uncommitted.
-Emit resume context identifying that state and the remaining Birch/Cedar work.
+Emit resume context identifying that state and the remaining Birch/Cedar work:
+```text
+target = export-elm
+observed_owner = none active
+committed = [chunk-ash]
+staging = chunk-birch uncommitted
+next_action = discard verified staging, generate chunk-birch then chunk-cedar
+```
 Remove only the verified uncommitted Birch staging.
 Generate and commit chunk-birch, then chunk-cedar, preserving chunk-ash.
 Assemble the committed chunks in the required order and publish the artifact.

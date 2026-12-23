@@ -1,7 +1,7 @@
 ---
 name: conformance
 description: >-
-  Checks chosen rules when asked "validate our schema", "reject invalid field names", or "show violated rules". Ask the user whether rules are already selected if unstated. Not for choosing a convention (see standardizability-standardization-standard).
+  Checks artifacts against already chosen rules when asked "validate our schema", "reject invalid field names", or "show violated rules". Ask the user whether rules are already chosen, still to be chosen, or about functional behavior. Not for choosing a convention (see standardizability-standardization-standard).
 ---
 
 # Conformance
@@ -28,7 +28,11 @@ functional specification (`correctness`).
 
 ## Workflow
 
-1. Clarify: Read the artifact, selected schema or policy text, validator
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Have the rules already been chosen, or do we need to choose them or check
+   functional behavior?", then Ask the user that question and, if the answer names a
+   sibling in Use when / Don't use when, hand off to that skill.
+   Read the artifact, selected schema or policy text, validator
    configuration, exception records, and repository guidance before specifying.
    Map each requested check to an actual rule.
    If only an external label or unsupplied rule set is named, then Ask the user
@@ -39,11 +43,10 @@ functional specification (`correctness`).
    If no target is supplied, then propose a labeled illustrative default:
    every applicable supplied local rule checked, with unchecked rules reported
    as unknown rather than passed; confirm with the user/stakeholder.
-   Ask at most three questions about the rule source, artifact scope, and
-   applicability or exception authority before making a practical checker change.
    State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   three questions, about the rule source, artifact scope, and applicability or
+   exception authority, and stop for the user's reply only when a decision goes
+   beyond the smallest version.
 
 3. Design/Implement: Read [rule-check decisions](./references/design-guide.md)
    when adding schema gates, naming checks, or rule-result attribution.
@@ -80,8 +83,8 @@ confirm with the user/stakeholder and do not select a new rule set silently.
 
 - Check the original artifact before applying schema defaults; inserting a
   required field produces a changed artifact, not proof that the original conformed.
-- Keep not-applicable and unchecked distinct from passed; an empty check set
-  cannot establish that an artifact satisfies the selected rules.
+- Bind each result to the rule revision the checker actually loaded; a pass
+  against an older revision says nothing about rules added or changed since.
 - Attribute a finding to the rule's actual predicate and artifact location;
   a generic "invalid" message cannot establish which obligation was violated.
 - Keep an accepted exception visible beside the unmet rule; a waiver is not
@@ -92,8 +95,9 @@ confirm with the user/stakeholder and do not select a new rule set silently.
 Use schema validation, predicate fixtures, and rule-to-check coverage review.
 Include accepted and rejected boundary forms from the supplied rule text.
 Inspect the loaded rule revision rather than only the configured filename.
-Pin that revision in the result; an older-schema pass does not cover changed rules.
-Record unchecked predicates and reasons, including required human judgment.
+Record unchecked predicates and reasons, including required human judgment, and
+report not-applicable and unchecked rules separately from passes; an empty check
+set cannot establish that an artifact satisfies the selected rules.
 Retain original artifact and finding locations so results can be reproduced.
 Verify that exception scope matches the artifact and rule it names.
 Do not treat a tool's successful exit as evidence for rules it cannot inspect.

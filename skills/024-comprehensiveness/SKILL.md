@@ -17,12 +17,18 @@ a causal model of the system (`understandability`).
 - Apply when a guide discusses setup but ignores operation, failures, handoff,
   or other subject areas supported by the intended audience's actual questions.
 - Route a missing entry in an agreed closed list to `completeness`.
+- Route an unclear passage whose subject is already present to `comprehensibility`.
+- Route explaining how system components and behavior relate to `understandability`.
 - Route unnecessary repetition to `conciseness`; do not delete a needed subject
   solely because it makes the explanation longer.
 
 ## Workflow
 
-1. Clarify: Read code paths, existing docs, support questions, and audience/task
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Are subject areas missing, is a passage unclear, or is the system model
+   unexplained?", then Ask the user that question and, if the answer names a sibling
+   in Use when / Don't use when, hand off to that skill.
+   Read code paths, existing docs, support questions, and audience/task
    records before proposing which subjects the explanation should cover.
    If a stakeholder already supplies a fixed exhaustive inventory, then identify
    the completeness check separately from discovery of missing subject areas.
@@ -43,13 +49,12 @@ a causal model of the system (`understandability`).
    Status: discovery proposal; not an exhaustive inventory or topic quota.
    ```
 
-   Ask at most three groups about readers and decisions; neglected questions and
+   Ask at most three questions, one each on readers and decisions; neglected questions and
    source evidence; and depth, exclusions, or scope limits. Continue with a topic map.
    If no breadth measure is supplied, then offer the illustrative journey trial
    and confirm with the user/stakeholder before treating its scope as sufficient.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   State every assumption and proposed default to the user before building; stop for
+   the user's reply only when a decision goes beyond the smallest version.
 
 3. Design/Implement: Read [coverage-mapping practices](./references/design-patterns.md)
    when distinguishing genuine subjects from decorative headings.
@@ -80,18 +85,21 @@ a causal model of the system (`understandability`).
   with `{unexplored_contexts}` retained as limitations.
 
 Use the illustrative journey trial to initiate a missing scope definition;
-confirm with the user/stakeholder. Ask the user which readers and decisions are excluded.
+confirm with the user/stakeholder. Illustrative depth test; confirm with the
+user/stakeholder: a reviewer acting as the audience can answer the mapped
+question from the cited discussion alone. Ask the user which readers and decisions are excluded.
 
 ## Rules of thumb
 
 - Do derive subject breadth from reader decisions rather than the existing table
   of contents; auditing only current headings cannot reveal an omitted domain.
-- Don't credit a topic heading as coverage when it contains no explanation for
-  the mapped reader decision; breadth counts subjects addressed, not labels displayed.
+- Don't count a subject as covered because a sibling artifact exists; credit it
+  only where the audience's guide leads to it.
 - Do inspect an audience's handoff and recovery questions when the guide only
   describes setup; repeating setup details does not fill those missing subject areas.
-- Do preserve justified subject exclusions beside the coverage map; unexplored
-  domains must not silently become claims that no audience needs them.
+- Do draw reader questions from a second audience that the guide was not written
+  for, such as the recipient of rejected data; one audience's questions bound
+  which subject areas the review can discover.
 - Don't use page count as breadth evidence; a long treatment of the happy path
   can leave every recovery and responsibility question unanswered.
 
@@ -102,6 +110,9 @@ categories. Inspect whether the cited explanation exists, is findable, and suppo
 the claimed decision. Reconcile new topics with actual behavior or mark intended
 behavior explicitly. Review unexplored journeys and disagreement about audience
 needs; a covered subject is not proof that every required item is present.
+Keep justified exclusions beside the coverage map so an unexplored domain is not
+reported as one that no audience needs, and reject a heading that holds no
+explanation for its mapped decision.
 
 ## Done checklist
 

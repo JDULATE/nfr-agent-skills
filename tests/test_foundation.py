@@ -144,10 +144,11 @@ class FoundationTests(unittest.TestCase):
         cases = [
             (original.split("---\n", 2)[-1], "Missing frontmatter"),
             (original.replace("name: availability", "name: privacy"), "name must equal"),
-            (original.replace(original.splitlines()[2], 'description: "Short when"'), "60..1024"),
-            (original.replace(original.splitlines()[2], "description: " + "x" * 1025), "60..1024"),
+            (original.replace(original.splitlines()[2], 'description: "Short when"'), "60..350"),
+            (original.replace(original.splitlines()[2], "description: Use " + "x" * 347), "60..350"),
             (original.replace(original.splitlines()[2], "description: " + "x" * 80), "word Use or when"),
             (original.replace("name: availability", "name: availability\nname: availability"), "Duplicate"),
+            (original.replace("name: availability", "name: Availability"), "lowercase letters"),
         ]
         for content, expected in cases:
             with self.subTest(expected=expected):
@@ -155,7 +156,7 @@ class FoundationTests(unittest.TestCase):
                 self.assertIn(expected, "\n".join(self.errors()))
 
     def test_description_boundaries(self):
-        for length in (60, 1024):
+        for length in (60, 350):
             with self.subTest(length=length):
                 lines = self.fixture().splitlines()
                 lines[2] = "description: Use " + "x" * (length - 4)

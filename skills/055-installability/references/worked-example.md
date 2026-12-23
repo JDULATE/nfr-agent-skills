@@ -57,15 +57,24 @@ projects/draft-ash = user-note
 result = upgrade incomplete, not activated
 ```
 
-A retry inspects the owned partial set, completes app-moss staging, and activates it.
+A retry inspects the owned partial set, verifies the staged app-moss binary against
+the package record (restaging it on mismatch), completes app-moss staging, and activates it.
 The installed entrypoint now returns ready with the complete app-moss set.
 This example has no data-schema migration to reverse.
 
 ## Removal case
 
+Before removal, create projects/note-birch (content keep-me) outside the ownership record.
 Remove the recorded app files, active entry, staged remnants, and launcher-elm.
-Inspect the result: app resources and launcher absent; projects/draft-ash unchanged.
-A new unowned projects/note-birch with content keep-me must also remain.
+After-removal state:
+```text
+app/* = absent
+active-entry = absent
+launcher-elm = absent
+projects/draft-ash = user-note
+projects/note-birch = keep-me
+result = uninstalled; unowned resources retained
+```
 
 If launcher removal fails, report partial removal rather than "uninstalled".
 The fixture does not authorize deleting arbitrary unknown resources.

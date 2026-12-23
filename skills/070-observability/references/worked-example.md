@@ -38,6 +38,7 @@ They cannot settle whether the missing artifact reflects queued or blocked work.
 Emit state-bearing events from the actual fixture boundaries:
 | Sequence | Attempt / parent | Phase | Owner or consequence |
 | --- | --- | --- | --- |
+| 9 | ash / absent | queued | queue-fern; artifact absent |
 | 10 | ash / absent | claimed | worker-ash |
 | 11 | ash / absent | waiting | worker-ash, archive blocked |
 | 12 | ash / absent | failed | archive unavailable; artifact absent |
@@ -47,6 +48,7 @@ Emit state-bearing events from the actual fixture boundaries:
 | 16 | birch / ash | committed | artifact-elm exists |
 
 Every row also contains logical job-elm.
+At sequence 9, infer queued and unclaimed.
 At sequence 11, infer a claimed attempt waiting on archive, not queued work.
 At sequence 13, infer the retry is queued and link it to the failed attempt.
 At sequence 15, infer the retry has an owner and is waiting.

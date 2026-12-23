@@ -19,10 +19,16 @@ operating arrangement (`reconfigurability`) under this repository's conventions.
 - Route choosing already supported task routes to `flexibility`.
 - Route the impact of one proposed adapter edit to `modifiability`; that impact
   does not establish that the environmental delta is actually accommodated.
+- Route safely transitioning an established configuration to another arrangement to
+  `reconfigurability`; that transition is not an external environment change.
 
 ## Workflow
 
-1. Clarify: Read integration code, environment assumptions, deployment docs,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is the driver an external environment change, a choice among supported routes,
+   or a configuration transition?", then Ask the user that question and, if the
+   answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Read integration code, environment assumptions, deployment docs,
    partner examples, and consumer contracts before defining accommodation.
    If the external delta is unknown, then Ask the user for observable before/after
    conditions rather than guessing a vendor behavior or internal remedy.
@@ -42,14 +48,13 @@ operating arrangement (`reconfigurability`) under this repository's conventions.
    Status/owner: proposed bound and mappings; existing integration owner.
    ```
 
-   Ask at most three questions: what changed outside; which outcomes must stay or
-   may differ; and which variants, rollout constraints, or defaults need revision.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (covering what changed outside; which outcomes must stay or may
+   differ; and which variants, rollout constraints, or defaults need revision), and stop
+   for the user's reply only when a decision goes beyond the smallest version.
    Proceed to adapter design while unknown meanings remain open.
    If no formal target is given, then use the labeled proposal above and confirm
    with the user/stakeholder before accepting its fixture bound.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [adaptation patterns](./references/design-patterns.md) when
    choosing a normalization boundary or an unsupported-condition response.

@@ -1,7 +1,7 @@
 ---
 name: availability
 description: >-
-  Measures usable journey time when asked "count checkout downtime", "keep sessions on deploy", or "measure service readiness". Before routing uptime concerns, Ask the user: usable journeys, process health, or failures? Not for failure-free operation (see reliability) or restoring usable state (see recoverability).
+  Measures and protects the time users can complete key journeys when asked "count checkout downtime", "keep sessions on deploy", or "measure service readiness". For bare uptime concerns, Ask the user: usable journeys, process health, or failures? Not for failure-free operation (see reliability) or restoring usable state (see recoverability).
 ---
 # Availability
 
@@ -25,7 +25,11 @@ the required service is usable now.
 
 ## Workflow
 
-1. Clarify: Read existing routes and deployment code alongside dependency maps,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is acceptance usable time, failure occurrence, continuation during a modeled
+   fault, or restoration afterward?", then Ask the user that question and, if the
+   answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Read existing routes and deployment code alongside dependency maps,
    incident reports, service docs, and monitoring definitions before specifying.
    Identify the user journey, audience, service calendar, and usable result.
    If the user wants a practical improvement rather than a formal specification,
@@ -54,15 +58,14 @@ the required service is usable now.
    Status: design assumptions pending answers; no claim that an objective is met.
    ```
 
-   Ask at most three questions total on this path: which journey/result/deadline
-   matters; which audiences, service hours, or accounting defaults need changes;
-   and which deployment, data-loss, cost, or rollback constraints must be preserved.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions total on this path (covering which journey/result/deadline matters;
+   which audiences, service hours, or accounting defaults need changes; and which
+   deployment, data-loss, cost, or rollback constraints must be preserved), and stop for
+   the user's reply only when a decision goes beyond the smallest version.
    Use available answers and proceed to reversible design while answers are pending.
    If a missing decision blocks a concrete change, then design the options and
    identify that decision without inventing a service promise.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Trace the journey's outage-producing path. Read
    [design patterns](./references/design-patterns.md) when choosing a continuity

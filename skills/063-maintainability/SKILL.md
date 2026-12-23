@@ -1,7 +1,7 @@
 ---
 name: maintainability
 description: >-
-  Improves recurring upkeep when asked "reduce repeat repair work", "help future maintainers", or "review repeated fix effort". Before routing upkeep requests, Ask the user: ongoing repairs, one edit, or user support? Not for one edit (see modifiability), a support encounter (see supportability), or successive migrations (see evolvability).
+  Reduces recurring upkeep and repair effort when asked "reduce repeat repair work", "help future maintainers", or "review repeated fix effort". For upkeep requests, Ask the user: ongoing repairs, one edit, or user support? Not for one edit (see modifiability), a support encounter (see supportability), or successive migrations (see evolvability).
 ---
 # Maintainability
 
@@ -20,10 +20,16 @@ left behind; separate one edit's impact (`modifiability`), a support encounter
   localization to `debuggability`; those can supply maintenance evidence here.
 - Route a user's case investigation to `supportability` rather than treating every
   support request as authorization for general maintenance refactoring.
+- Route an ordered sequence of future migrations to `evolvability`; this skill
+  accepts recurring upkeep of the current system, not a planned change path.
 
 ## Workflow
 
-1. Clarify: Read upkeep code, build/test paths, maintainer docs, defect history,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is the concern recurring upkeep, impact of one edit, or resolving a specific
+   user support case?", then Ask the user that question and, if the answer names a
+   sibling in Use when / Don't use when, hand off to that skill.
+   Read upkeep code, build/test paths, maintainer docs, defect history,
    regeneration procedures, and actual repair examples before specifying sustainability.
    If only a single proposed edit is known, then Ask the user for recurring tasks
    or keep its impact claim under `modifiability` instead of generalizing lifecycle cost.
@@ -43,14 +49,14 @@ left behind; separate one edit's impact (`modifiability`), a support encounter
    Open choices: task set, effort unit/bound, maintainer context, owners and upkeep horizon.
    ```
 
-   Ask at most three groups about recurring tasks and current pain; maintainer
-   context and retained behaviors; and effort accounting, horizon, or defaults.
+   Ask at most three questions, one per group: recurring tasks and current pain;
+   maintainer context and retained behaviors; and effort accounting, horizon, or
+   defaults.
    Proceed to a scoped maintenance-path design with trial values still proposed.
    If no bound is given, then offer the labeled task/effort trial and confirm with
    the user/stakeholder; do not extrapolate its results to all future maintenance.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   State every assumption and proposed default to the user before building; stop for
+   the user's reply only when a decision goes beyond the smallest version.
 
 3. Design/Implement: Read [upkeep patterns](./references/design-patterns.md) when
    preserving diagnosis context, regeneration paths, or recurring repair obligations.
@@ -116,6 +122,7 @@ turning a favorable task sample into a universal lifecycle-effort forecast.
 - [ ] Reconcile active effort, waiting, and recurring operator work with the cost rule.
 - [ ] Inspect temporary repair paths for owners and continuing/removal obligations.
 - [ ] Separate actual task evidence from forecast or synthetic timing.
+- [ ] Record who performed each rehearsed task (author or declared maintainer).
 
 ## Failure modes
 

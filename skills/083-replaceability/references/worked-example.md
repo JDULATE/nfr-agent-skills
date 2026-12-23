@@ -63,7 +63,11 @@ Restore the declared mapping and repeat the retirement run.
 
 Because this fixture disables writes, its old dictionary snapshot can supply
 the old read path after stopping replacement reads.
-That observation is confined to the unchanged snapshot.
+That observation is confined to the unchanged snapshot:
+```text
+old get(theme) = Present(dark)
+old get(language) = Missing
+```
 No post-cutover write format or reverse conversion has been exercised.
 
 Report the named read obligations as preserved under old-dependency removal.

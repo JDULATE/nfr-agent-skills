@@ -20,10 +20,16 @@ of a particular edit (`modifiability`) and an isolated addition (`extendability`
 - Route a plug-in point's immediate contract to `extensibility`.
 - Route a standalone improvement to an existing result to `enhanceability`; revisit
   this skill when that improvement's persistent consequences affect later changes.
+- Route the bounded impact and effort of one specified implementation edit to
+  `modifiability`; that edit alone does not establish the staged future path.
 
 ## Workflow
 
-1. Clarify: Read architecture code, decision records, migration history, consumer
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Are you accepting a staged future change path, one implementation edit, or a
+   single capability refinement?", then Ask the user that question and, if the
+   answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Read architecture code, decision records, migration history, consumer
    lifecycles, and roadmap docs before describing an evolution path.
    Separate committed changes from speculative possibilities and list irreversible steps.
    If the horizon or likely change drivers are missing, then Ask the user for
@@ -44,14 +50,13 @@ of a particular edit (`modifiability`) and an isolated addition (`extendability`
    Unresolved: scenario likelihood, cumulative effort bound, owners, irreversible decisions.
    ```
 
-   Group the opening questions into at most three: which change drivers are credible;
-   which state and consumers must survive; and what horizon, cost, or retirement
-   decisions constrain the path. Move into scenario design without fabricating a roadmap.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (covering which change drivers are credible; which state and
+   consumers must survive; and what horizon, cost, or retirement decisions constrain the
+   path), and stop for the user's reply only when a decision goes beyond the smallest
+   version. Move into scenario design without fabricating a roadmap.
    If no numeric scenario target is available, then propose the labeled rehearsal
    count above and confirm with the user/stakeholder; do not make it a universal minimum.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Use [evolution patterns](./references/design-patterns.md) when
    separating change boundaries, staging data transition, and retiring temporary paths.

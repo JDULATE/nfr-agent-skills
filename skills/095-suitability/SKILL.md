@@ -1,7 +1,7 @@
 ---
 name: suitability
 description: >-
-  Checks available capability fit when asked "feed an offline importer", "match a handoff format", or "compare task options". Before routing workflow complaints, Ask the user: missing capability, task fit, or actual outcomes? Not for capability presence alone (see functionality) or achieved outcomes (see effectiveness).
+  Checks whether existing capabilities fit a user's task when asked "feed an offline importer", "match a handoff format", or "compare task options". For workflow complaints, Ask the user: missing capability, task fit, or actual outcomes? Not for capability presence alone (see functionality) or achieved outcomes (see effectiveness).
 ---
 
 # Suitability
@@ -27,7 +27,12 @@ stakeholder outcome attainment (`effectiveness`).
 
 ## Workflow
 
-1. Clarify: Read capability docs, export code, receiver contracts, workflow
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Is the capability missing, present but unsuitable for the task,
+   or failing to achieve the desired outcome?", then Ask the user that question and,
+   if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read capability docs, export code, receiver contracts, workflow
    instructions, and context constraints before proposing a fit requirement.
    Identify the specific task and an actual input/output example.
    If "make this useful" names no task or context, then Ask the user what
@@ -38,11 +43,10 @@ stakeholder outcome attainment (`effectiveness`).
    If no target exists, then propose a labeled illustrative default:
    the named handoff completes with preserved data using the existing receiver,
    without manual re-entry; confirm with the user/stakeholder.
-   Ask at most three questions about task/context, receiver constraints,
-   and allowed adaptation before changing the export path.
    State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   three questions (the Clarify routing question excluded) about task/context, receiver
+   constraints, and allowed adaptation, and stop for the user's reply only when a
+   decision goes beyond the smallest version.
 
 3. Design/Implement: Read [task-fit decisions](./references/design-guide.md)
    when choosing format, local delivery, or constrained adaptation.
@@ -82,14 +86,18 @@ confirm with the user/stakeholder before accepting the task-fit boundary.
   a download control; a remote token does not fit a required offline file handoff.
 - Keep unaccepted manual re-entry visible as a fit gap; a feature that works only
   after someone reconstructs its output may not satisfy the stated task.
-- Preserve task-essential fields and values during adaptation; a parseable file
-  that drops zero quantities has not fitted the declared inventory handoff.
+- Compare candidate capabilities against the same task record when choosing
+  among options; a richer export that needs network retrieval loses to a
+  narrower one the offline receiver accepts.
+- Name the receiver and context in every fit claim; the same export can fit one
+  receiving tool and fail another.
 
 ## Verification
 
 Use representative handoff fixtures, receiver execution, and task-step review.
 Capture source records, emitted artifact, receiver output, and any manual steps.
 Check offline constraints and the actual delivery mode.
+Run the existing receiver's actual intake rather than trusting its documented format.
 Compare task-essential meaning independently of parse success.
 Exercise unsupported delimiters or other format boundaries only under the
 receiver's supplied contract.
@@ -104,7 +112,7 @@ Separate this bounded fit evidence from general user outcome or usability claims
 - [ ] Map available capabilities to each required handoff step.
 - [ ] Produce the artifact through the actual export path.
 - [ ] Run the existing receiver on that artifact.
-- [ ] Compare task-essential fields, including valid zero values.
+- [ ] Compare task-essential fields and values between source and receiver output.
 - [ ] Exercise and report an unsupported source case.
 - [ ] Bound the conclusion to the tested task/context.
 

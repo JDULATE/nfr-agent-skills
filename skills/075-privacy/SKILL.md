@@ -26,7 +26,12 @@ masking a name establishes neither an approved purpose nor an unlinkability resu
 
 ## Workflow
 
-1. Clarify: Read collection code, schemas, docs, payloads, logging and capture paths,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is the goal personal-data purpose/lifecycle, recipient disclosure permission, or
+   an observer-specific unlinkability claim?", then Ask the user that question and,
+   if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read collection code, schemas, docs, payloads, logging and capture paths,
    SDK/tag configuration, retention jobs, and existing policy decisions first.
    Trace synthetic subject data through copies and derived outputs.
    If sensitive categories or minors are in scope, then ask what stricter handling
@@ -60,15 +65,14 @@ masking a name establishes neither an approved purpose nor an unlinkability resu
      Status: design assumptions, not permission to erase or an accepted policy or legal duty.
    ```
 
-   Ask at most three grouped questions total: which data/purpose is in scope,
-   whether sensitive categories or minors are involved and, if so, what stricter
-   handling applies; what policy or counsel requires for named constraints,
-   recipients, retention, backups, and exceptions; and what choice behavior or
-   defaults need changing. Proceed to reversible design with available answers.
-   If policy is unresolved, then present alternatives and keep affected decisions open.
    State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   three questions total (covering which data/purpose is in scope, whether sensitive
+   categories or minors are involved and, if so, what stricter handling applies; what
+   policy or counsel requires for named constraints, recipients, retention, backups, and
+   exceptions; and what choice behavior or defaults need changing), and stop for the
+   user's reply only when a decision goes beyond the smallest version. Proceed to
+   reversible design with available answers.
+   If policy is unresolved, then present alternatives and keep affected decisions open.
 
 3. Design/Implement: Read [design patterns](./references/design-patterns.md) when
    choosing field controls, choice propagation, expiry, deletion, or capture redaction.

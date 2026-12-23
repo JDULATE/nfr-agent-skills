@@ -1,7 +1,7 @@
 ---
 name: standardizability-standardization-standard
 description: >-
-  Selects conventions when asked "adopt an event format", "publish naming rules", or "agree on field names". Before routing standardization, Ask the user: choose a rule, enforce an existing rule, or align peers? Not for checking already selected rules (see conformance).
+  Chooses a shared local convention to adopt when asked "adopt an event format", "publish naming rules", or "agree on field names". Not for checking already selected rules (see conformance) or making peer interfaces consistent (see uniformity).
 ---
 
 # Standardizability/Standardization/Standard
@@ -26,7 +26,12 @@ Separate adopting a convention from checking an already chosen rule
 
 ## Workflow
 
-1. Clarify: Read competing schemas, event producers, consumers, naming guidance,
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Do we need to select a convention, enforce an already selected
+   rule, or make peer interfaces consistent?", then Ask the user that question and,
+   if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read competing schemas, event producers, consumers, naming guidance,
    mappings, and ownership docs before specifying a common convention.
    Identify why the differences matter and which consumers rely on them.
    If a convention has already been selected and only checking remains, then
@@ -37,11 +42,10 @@ Separate adopting a convention from checking an already chosen rule
    If no adoption target exists, then propose a labeled illustrative default:
    a reviewed local event vocabulary for the named producers with explicit
    legacy mappings and exceptions; confirm with the user/stakeholder.
-   Ask at most three questions on shared meaning, decision authority, and adoption
-   scope; keep an unapproved proposal distinct from a binding convention.
    State every assumption and proposed default to the user before building; ask at most
    three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   smallest version. Cover shared meaning, decision authority, and adoption
+   scope in those questions; keep an unapproved proposal distinct from a binding convention.
 
 3. Design/Implement: Read [adoption decisions](./references/design-guide.md)
    when choosing a canonical vocabulary, mapping boundary, or exception register.

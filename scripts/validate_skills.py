@@ -23,6 +23,12 @@ STANDARD = re.compile(
 UNFINISHED = re.compile(r"\b(?:TODO|TBD|lorem)\b|\[citation needed\]|<(?!https?://)[^<>\n]+>", re.I)
 
 
+# Agent Skills name rule: lowercase alphanumerics and single interior hyphens.
+NAME_RULE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+# Authoring contract limit (CONTRIBUTING.md); the Agent Skills format allows 1024.
+DESCRIPTION_LIMIT = 350
+
+
 def links(text):
     """Extract inline and reference-definition destinations, not prose paths."""
     inline = re.findall(r"\]\(\s*(<[^>]+>|[^\s)]+)(?:\s+[^)]*)?\)", text)
@@ -148,11 +154,14 @@ def check_skill(root, row, path, text, allowed, known_slugs):
         fields, body = frontmatter(text)
     except ValueError as exc:
         return [str(exc)]
-    if fields.get("name") != row["slug"]:
+    name = fields.get("name", "")
+    if name != row["slug"]:
         errors.append("Frontmatter name must equal catalogue slug")
+    if not NAME_RULE.fullmatch(name) or len(name) > 64:
+        errors.append("Frontmatter name must be 1..64 lowercase letters, digits, and single hyphens")
     description = fields.get("description", "")
-    if not 60 <= len(description) <= 1024:
-        errors.append(f"Description must be 60..1024 characters (found {len(description)})")
+    if not 60 <= len(description) <= DESCRIPTION_LIMIT:
+        errors.append(f"Description must be 60..{DESCRIPTION_LIMIT} characters (found {len(description)})")
     if not re.search(r"\b(?:Use|when)\b", description, re.I):
         errors.append("Description must contain the word Use or when")
     if "status" in fields and fields["status"] != row["status"]:

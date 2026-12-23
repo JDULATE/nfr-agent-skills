@@ -1,7 +1,7 @@
 ---
 name: interoperability
 description: >-
-  Aligns exchange semantics when asked "agree on units", "fix payload meanings", or "separate queued from completed". Before routing receiver complaints, Ask the user: wiring, interpretation, or coexistence? Not for assembly effort (see integratability).
+  Aligns the meaning of data exchanged between systems when asked "agree on units", "fix payload meanings", or "separate queued from completed". Not for assembly effort (see integratability) or coexistence without exchange (see compatibility).
 ---
 
 # Interoperability
@@ -25,7 +25,12 @@ noninterfering coexistence (`compatibility`).
 
 ## Workflow
 
-1. Clarify: Read sender construction, receiver parsing, response handling,
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Is the failure exchanged meaning, the work of connecting
+   systems, or interference while they coexist?", then Ask the user that question
+   and, if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read sender construction, receiver parsing, response handling,
    interface docs, contract fixtures, and revision negotiation before specifying.
    Follow a payload through the receiver's resulting action and the sender's
    interpretation of the response.
@@ -37,11 +42,10 @@ noninterfering coexistence (`compatibility`).
    If targets are absent, then propose a labeled illustrative default:
    agreed values retain meaning end to end, unsupported units are refused, and
    acceptance is distinct from completed application; confirm with the user/stakeholder.
-   For a change request, ask at most three questions on participant contracts,
-   permitted conversions, and response/effect obligations before designing.
    State every assumption and proposed default to the user before building; ask at most
    three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   smallest version. For a change request, cover participant contracts,
+   permitted conversions, and response/effect obligations in those questions.
 
 3. Design/Implement: Read [exchange decisions](./references/design-guide.md)
    when adding unit adapters, response states, or representation gates.
