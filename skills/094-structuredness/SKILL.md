@@ -25,7 +25,12 @@ and consistent presentation among peers (`uniformity`).
 
 ## Workflow
 
-1. Clarify: Read architecture docs, package responsibilities, imports,
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Are we enforcing dependency organization, separating
+   responsibilities, or aligning peer conventions?", then Ask the user that question
+   and, if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read architecture docs, package responsibilities, imports,
    composition roots, and runtime dependencies before selecting checks.
    Identify the intended direction of relationships and evidence of violations.
    If no organization has been chosen, then Ask the user which responsibilities
@@ -36,11 +41,10 @@ and consistent presentation among peers (`uniformity`).
    If no target exists, then propose a labeled illustrative default:
    the named graph obeys its confirmed dependency rules with exceptions exposed;
    confirm with the user/stakeholder.
-   Ask at most three questions about intended roles, permitted relationships,
-   and exceptional dependencies before reorganizing source.
    State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   three questions, about intended roles, permitted relationships, and exceptional
+   dependencies, and stop for the user's reply only when a decision goes beyond
+   the smallest version.
 
 3. Design/Implement: Read [organization decisions](./references/design-guide.md)
    when relocating translation, changing dependency direction, or checking cycles.
@@ -78,10 +82,12 @@ is supplied; confirm with the user/stakeholder before accepting an organization.
 - Place boundary translation in the role that owns the external representation;
   domain code must not import delivery code merely to format its own result
   when the chosen direction rule forbids that dependency.
-- Judge cycles against the declared edge types; removing an import cycle does not
-  remove a runtime callback cycle hidden by registration.
-- Keep exceptions on the actual forbidden relationship; a broadly exempt package
-  can conceal new violations outside the approved organizational exception.
+- Count a registered runtime call from a forbidden role as the same forbidden edge;
+  an import-clean graph is not a role-compliant graph.
+- Assign every checked element to exactly one role before evaluating edges; an
+  unassigned module leaves its edges unchecked, not compliant.
+- Place an introduced interface in the role that the direction rule allows to own
+  it; an abstraction living in the forbidden role keeps the violation.
 
 ## Verification
 
@@ -94,6 +100,8 @@ Compare allowed/forbidden edges before and after the reorganization.
 Inspect actual imports and calls after file moves; directory labels alone do not
 establish the changed dependency graph.
 Exercise the result through its actual entrypoint to detect misplaced translation.
+Keep each exception on its exact source, target, and edge type; a broadly exempt
+package can conceal new violations outside the approved exception.
 Do not infer independent deployability from compliant layer direction.
 
 ## Done checklist

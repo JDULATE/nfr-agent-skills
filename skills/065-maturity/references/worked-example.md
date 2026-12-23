@@ -16,6 +16,22 @@ age and single-record success do not establish experience of the new bulk path.
 | defect-mint | Same suspected symptom after patch under new ticket | Possible recurrence retained | Cause linkage needs inspection |
 | plan-bulk | Proposed future bulk qualification | Planned evidence only | No actual bulk experience |
 
+## Separating shared cause from coincident symptom
+
+Fictional details for defect-mint: defect-amber failed with "row lock timeout" in
+`import/batch_writer` on release-slate; its patch (revision rev-41) added a retry.
+defect-mint shows the same message on release-amber, but in `bulk/corrector`,
+which rev-41 did not touch, and only during bulk runs over 500 rows.
+
+| Evidence | Points to shared cause? | Result |
+| --- | --- | --- |
+| Same error text | Weak: the lock timeout has many producers | Not sufficient alone |
+| Different code path, untouched by rev-41 | Against recurrence of the same defect | Treat as a new defect candidate |
+| Only on the new bulk path | Ties it to unexercised bulk use | Bulk readiness stays unresolved |
+
+So defect-amber's fix is not disproved, and the bulk path gains an open defect.
+Confirming either reading needs a reproduction on each path, not ticket wording.
+
 ## Proposed review scope
 
 Illustrative window; confirm with the user/stakeholder:

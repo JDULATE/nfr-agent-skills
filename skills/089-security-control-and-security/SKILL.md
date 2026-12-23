@@ -22,7 +22,11 @@ personal-data lifecycle (`privacy`), and active defensive response (`defensibili
 
 ## Workflow
 
-1. Clarify: Read relevant code, entrypoints, identity/config paths, data-flow docs,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Do you need broad adversary-to-asset control design, a disclosure-only property,
+   or alteration protection?", then Ask the user that question and, if the answer
+   names a sibling in Use when / Don't use when, hand off to that skill.
+   Read relevant code, entrypoints, identity/config paths, data-flow docs,
    dependency manifests, and prior security decisions before naming threats.
    If asset ownership, attacker capability, or review scope is unclear, then Ask
    the user; do not assume that every endpoint or external system is an authorized target.
@@ -36,21 +40,21 @@ personal-data lifecycle (`privacy`), and active defensive response (`defensibili
    Scope: requested repository feature and authorized synthetic/local validation paths.
    Adversary: stakeholder-confirmed capabilities, controlled inputs, and existing access.
    Path: entrypoint -> trust boundary -> asset-affecting operation -> misuse consequence.
-   Trial gate: 0 successful modeled misuse paths in the agreed negative scenarios.
+   Trial gate: 0 successful modeled misuse paths in the agreed negative scenarios, with
+   the accepted legitimate uses still succeeding in their positive scenarios.
    Controls: exact enforcement/observation point, assumptions, bypasses, and normal-use constraints.
    Evidence: source trace, positive/negative effects, control failures, and coverage limits.
    Residual: unmodeled capabilities and unverified components remain explicit owner decisions.
    Status: proposed bounded threat review, not a guarantee that the system is secure.
    ```
 
-   Ask at most three groups about assets/adversary and scope; misuse consequences
-   and existing controls; and permitted validation, residual decisions, or criteria.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about assets/adversary and scope; misuse consequences and existing
+   controls; and permitted validation, residual decisions, or criteria), and stop for
+   the user's reply only when a decision goes beyond the smallest version.
    Continue to repository analysis and isolated test design using confirmed scope.
    If no target exists, then offer the illustrative modeled-path gate and confirm
    with the user/stakeholder before treating it as acceptance or broadening validation.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [threat-path practices](./references/design-patterns.md)
    when selecting control placement, trust decisions, or evidence for a misuse path.

@@ -22,10 +22,14 @@ assess(candidate):
         return "conditional"
     if not candidate.remaining_work_fits_supplied_capacity:
         return "blocked"
+    if not candidate.prerequisites_and_capacity_share_window:
+        return "blocked"
     return "supported-under-recorded-assumptions"
 ```
 
 This is not a scheduling algorithm or authority to commit a delivery date.
+A candidate whose prerequisites and capacity exist only in different windows
+is blocked for the requested window.
 The ledger's capacity and availability inputs require stakeholder confirmation.
 
 ## Probe boundary

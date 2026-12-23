@@ -1,7 +1,7 @@
 ---
 name: demonstrability
 description: >-
-  Makes scenarios inspectable when asked "show payment failure", "replay an approval demo", or "let reviewers inspect results". Before routing a showing, Ask the user: inspect behavior or decide requirement acceptance? Not for proving every possible case (see provability) or designing acceptance evidence (see verifiability).
+  Builds inspectable demonstrations of behavior when asked "show payment failure", "replay an approval demo", or "let reviewers inspect results". Ask the user: inspect behavior, acceptance evidence, or a same-setup rerun? Not for proving every case (see provability), acceptance evidence (see verifiability), or same-setup reruns (see repeatability).
 ---
 
 # Demonstrability
@@ -23,7 +23,12 @@ arguments covering all modeled cases (`provability`) from what one showing estab
 
 ## Workflow
 
-1. Clarify: Inspect the feature code, existing tests, run instructions, and audience
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Does the audience need an inspectable demonstration, acceptance
+   evidence, or a repeated run in the same setup?", then Ask the user that question
+   and, if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Inspect the feature code, existing tests, run instructions, and audience
    docs before choosing a scenario. Identify the capability, audience, and evidence
    they can inspect without author narration. If "show it works" lacks a claimed
    result, then Ask the user whether they want a scenario, acceptance check, or proof.
@@ -73,12 +78,15 @@ Specify and confirm with the user/stakeholder; do not invent an audience time bu
 
 ## Rules of thumb
 
-- Do place the claimed consequence in the audience's view; a button animation
-  cannot demonstrate that a declined payment created no charge.
+- Do place the claimed consequence in the audience's view; a success or refusal
+  animation cannot demonstrate the state change or its absence that the claim
+  depends on.
 - Do mark a simulated provider on the scene and its receipt; don't let a polished
   screen imply that the real provider participated.
 - Do present the triggering action before inspecting its consequence; a preloaded
   final screen cannot demonstrate the claimed action-to-result transition.
+- Do bind every receipt to its scene and attempt identity; a receipt that names
+  no scene cannot show which showing produced the consequence.
 
 ## Verification
 

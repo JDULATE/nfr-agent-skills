@@ -1,7 +1,7 @@
 ---
 name: accountability
 description: >-
-  Attributes actions when asked "retain the approving user", "tag delegated work", or "link actions to logins". Before routing an investigation, Ask the user: actor identity, audit evidence, or artifact history? Not for evidence sufficiency (see auditability), artifact links (see traceability), or hiding identity (see anonymity).
+  Attributes actions to the human or service initiator, even on shared logins, when asked "retain the approving user", "tag delegated work", or "link actions to logins". Ask the user: actor, audit evidence, or artifact history? Not for evidence sufficiency (see auditability), artifact links (see traceability), or hiding identity (see anonymity).
 ---
 # Accountability
 
@@ -22,7 +22,11 @@ artifact relationships (`traceability`), and identity hiding (`anonymity`).
 
 ## Workflow
 
-1. Clarify: Read identity and action code, delegation/job paths, identity-provider
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Do you need trusted runtime actor attribution, an examiner's evidence answer, or
+   artifact history?", then Ask the user that question and, if the answer names a
+   sibling in Use when / Don't use when, hand off to that skill.
+   Read identity and action code, delegation/job paths, identity-provider
    docs, and event records before specifying attribution.
    If credentials are shared or the identity source cannot identify a person,
    then Ask the user what principal can honestly be attributed instead of inventing a human actor.
@@ -35,20 +39,21 @@ artifact relationships (`traceability`), and identity hiding (`anonymity`).
    Illustrative defaults; confirm with the user/stakeholder:
    Unit: named consequential action with operation identity and observed outcome.
    Actors: trusted initiating principal and executor; preserve delegation separately.
-   Trial gate: 0 falsely attributed actions in the agreed direct/delegated/unknown cases.
+   Trial gate: 0 falsely attributed actions in the agreed direct/delegated/unknown cases,
+   and every case whose trusted context identifies the initiator attributed to it;
+   "unknown" is a pass only where that origin is truly absent.
    Evidence: trusted identity assertion, action/resource, attempt/result, and correlation.
    Unknowns: distinguish shared principal, missing origin, and failed identity propagation.
    Data: retain only approved identity/evidence fields; never copy bearer secrets into records.
    Status: proposed attribution scope, not proof of the human behind a credential.
    ```
 
-   Ask at most three groups about actions/identity model; delegation and ambiguity;
-   and evidence access, lifetime or acceptance cases. Continue to a scoped event design.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about actions/identity model; delegation and ambiguity; and evidence
+   access, lifetime or acceptance cases), and stop for the user's reply only when a
+   decision goes beyond the smallest version. Continue to a scoped event design.
    If no criterion exists, then offer the illustrative false-attribution gate and
    confirm with the user/stakeholder before adopting its identity/scenario limits.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [attribution practices](./references/design-patterns.md)
    when binding identity at entry, propagating delegation, or recording outcomes.

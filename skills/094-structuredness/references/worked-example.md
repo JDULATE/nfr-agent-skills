@@ -1,7 +1,7 @@
 # Repairing a domain-to-web dependency
 
-This synthetic role organization and its acceptance criteria are illustrative;
-confirm with the user/stakeholder before adopting them.
+This synthetic role organization, its acceptance criteria, and its numeric
+amount are illustrative; confirm with the user/stakeholder before adopting them.
 
 ## Filled graph and behavior
 
@@ -18,9 +18,6 @@ confirm with the user/stakeholder before adopting them.
 | Initial mutable state | none |
 | Exceptions | none |
 | Owner | application architecture maintainer role |
-
-The numeric amount is an illustrative fixture value;
-confirm with the user/stakeholder before using it as an acceptance example.
 
 ## Before edges and failure
 
@@ -67,6 +64,26 @@ web/format_response.
 When calculation invokes it, the runtime graph again contains domain->delivery.
 An import-only result cannot establish runtime organization for this mutant.
 The broader check reports the forbidden callback edge.
+
+## Role-owned interface branch
+
+Extend the fixture with infra/store in an infrastructure role, a composition
+root, and the added local rules infra->domain and composition->any allowed,
+domain->infra forbidden.
+domain/calculate needs persistence and imports infra/store: a forbidden
+domain->infra edge.
+Define a domain-owned `AmountStore` port in domain, have infra/store implement
+it, and wire infra/store into calculate in the composition root.
+
+```text
+infra/store -> domain/AmountStore   (allowed: infra->domain)
+composition -> infra/store          (allowed)
+composition -> domain/calculate     (allowed)
+domain/calculate -> domain/AmountStore
+no domain->infra edge
+```
+
+Placing `AmountStore` in infra instead would keep calculate depending on infra.
 
 ## Limits
 

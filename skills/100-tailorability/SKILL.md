@@ -1,7 +1,7 @@
 ---
 name: tailorability
 description: >-
-  Fits supported workflows when asked "choose night-shift presets", "map team needs to presets", or "fit team schedules". Ask the user if supported choices vs custom behavior is unclear. Not for authored behavior (see customizability), defining settings (see configurability), alternatives (see flexibility), or external changes (see adaptability).
+  Fits supported workflows when asked "choose night-shift presets", "map team needs to presets", or "fit our team's workflow with existing options". Not for authored behavior (see customizability), defining settings (see configurability), alternatives (see flexibility), or external changes (see adaptability).
 ---
 # Tailorability
 
@@ -16,6 +16,8 @@ menu (`configurability`), and general alternative coverage (`flexibility`).
 
 - Apply when a team, department, or operating context has specific tasks and
   constraints that existing supported choices may satisfy in a particular arrangement.
+- Route defining the available settings and their validity to `configurability`;
+  fitting assumes those choices already exist.
 - Route new customer-defined behavior to `customizability` rather than promising
   contextual fit by inventing an unsupported option.
 - Route an external operating-condition change to `adaptability`; choosing a team
@@ -23,7 +25,11 @@ menu (`configurability`), and general alternative coverage (`flexibility`).
 
 ## Workflow
 
-1. Clarify: Read workflow code, supported settings, preset docs, actor/task context,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Are you fitting supported behavior to a context, adding stakeholder-authored
+   behavior, or defining the options menu?", then Ask the user that question and, if
+   the answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Read workflow code, supported settings, preset docs, actor/task context,
    and existing deployment recipes before proposing a contextual fit.
    If a requested need has no supported behavior, then Ask the user whether to
    relax that need or separately scope new behavior under `customizability`.
@@ -43,14 +49,14 @@ menu (`configurability`), and general alternative coverage (`flexibility`).
    Owner/status: context owner; priorities, scope and fit criterion remain proposed.
    ```
 
-   Ask at most three groups about context/tasks; must-haves and allowed trade-offs;
-   and available choices, shared obligations, or proposed defaults needing revision.
+   Ask at most three questions, one per group: context/tasks; must-haves and allowed
+   trade-offs; and available choices, shared obligations, or proposed defaults needing
+   revision.
    Proceed to a recipe alternative while unsupported needs remain explicit gaps.
    If a target is absent, then propose the illustrative fit bound and confirm with
    the user/stakeholder before treating the selected needs or fixtures as complete.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   State every assumption and proposed default to the user before building; stop for
+   the user's reply only when a decision goes beyond the smallest version.
 
 3. Design/Implement: Read [fit patterns](./references/design-patterns.md) when
    deriving a supported recipe from contextual needs and checking shared obligations.
@@ -92,7 +98,7 @@ confirm with the user/stakeholder. Ask the user before inventing needs or priori
 - Do keep a reproducible recipe of supported choices; an undocumented source patch
   turns contextual fitting into new behavior without exposing that scope change.
 - Do test shared outcomes as well as local preferences; a team-friendly route that
-  omits a required common commit is not an acceptable fit under that shared obligation.
+  omits a required shared release step is not an acceptable fit under that shared obligation.
 - Don't change a global default merely to fit one team unless its wider effects
   are accepted; local fit is unproved if other declared contexts silently lose theirs.
 

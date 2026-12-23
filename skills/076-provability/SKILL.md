@@ -1,7 +1,7 @@
 ---
 name: provability
 description: >-
-  Proves modeled claims when asked "prove the balance invariant", "check all transitions", or "list proof assumptions". Before routing proof requests, Ask the user: all modeled cases or selected test evidence? Not for testing selected cases (see verifiability) or defining notation alone (see formality).
+  Proves properties of a model when asked "prove the balance invariant", "check all transitions", or "list proof assumptions". Ask the user: proof under assumptions, selected evidence, or precise notation first? Not for testing selected cases (see verifiability) or defining notation alone (see formality).
 ---
 
 # Provability
@@ -23,7 +23,11 @@ selected acceptance evidence (`verifiability`) from proving the proposition.
 
 ## Workflow
 
-1. Clarify: Inspect implementation branches, data types, state transitions, existing
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is a claim to be proved under assumptions, checked through selected evidence, or
+   first expressed precisely?", then Ask the user that question and, if the answer
+   names a sibling in Use when / Don't use when, hand off to that skill.
+   Inspect implementation branches, data types, state transitions, existing
    assertions, and requirement docs before stating a theorem.
    Identify the requested proposition and the actual code boundary it concerns.
    If "guarantee" lacks a state space or assumptions, then Ask the user whether
@@ -31,9 +35,11 @@ selected acceptance evidence (`verifiability`) from proving the proposition.
 
 2. Specify: Write the proposition, quantified inputs, initial states, transition
    relation, assumptions, and representation-to-code mapping.
-   If scope is absent, then propose labeled illustrative defaults: a sequential
-   mathematical-integer reservation model and a nonnegative-balance invariant;
-   confirm with the user/stakeholder before treating that model as sufficient.
+   If scope is absent, then propose labeled illustrative defaults: the smallest
+   sequential model of the named state and transitions, mathematical (unbounded)
+   values, and the user's proposition as an invariant; for a balance or reservation
+   claim, see the reservation example. Confirm with the user/stakeholder before
+   treating that model as sufficient.
    List implementation arithmetic and concurrency as separate open obligations.
    State every assumption and proposed default to the user before building; ask at most
    three questions, and stop for the user's reply only when a decision goes beyond the
@@ -97,6 +103,9 @@ Record incomplete exploration, resource limits, and undischarged obligations.
 Review the code/model mapping separately from the mathematical argument.
 A successful bounded search excludes counterexamples only in its explored model;
 passing example tests does not discharge a universal obligation.
+If none is supported, write the argument per obligation as in the reservation
+example and have it reviewed against the stated model; report it as a reviewed
+hand argument, not a machine-checked proof.
 
 ## Done checklist
 

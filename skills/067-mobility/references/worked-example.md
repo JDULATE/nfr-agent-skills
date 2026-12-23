@@ -45,17 +45,29 @@ No suspend/reopen action or replacement task occurred.
 
 ## Delayed old-path probe
 
-After generation moss owns the task, deliver an acknowledgment from generation fern.
-Its acknowledged chunk is ash, already in the committed prefix.
-It must not move the current prefix or create another completion.
-The actual current-owner acknowledgments remain the progress authority.
+After generation moss owns the task with committed prefix ash, and before moss
+sends birch, deliver a generation-fern acknowledgment for birch.
+```text
+unfenced: committed = ash, birch   (moss never sent birch)
+fenced:   ack ignored; committed = ash; pending = birch, cedar for moss
+```
+Only the fenced outcome passes. The retired generation must not move the current
+prefix or create another completion; current-owner acknowledgments remain the authority.
 
 ## Unavailable-path probe
 
 Prevent path-new from reaching readiness.
 The fixture cannot complete the declared handoff.
-Retain task context and report handoff pending/continuity unverified;
-do not manufacture new-path success or claim that physical old-path availability
+Resulting state:
+```text
+task = upload-fern
+owner generation = fern
+path-old = retained where usable
+committed = ash
+pending = birch, cedar
+result = handoff pending; continuity unverified
+```
+Do not manufacture new-path success or claim that physical old-path availability
 can be guaranteed indefinitely.
 
 ## Requirement example and limits

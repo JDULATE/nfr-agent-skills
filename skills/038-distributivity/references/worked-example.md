@@ -18,6 +18,7 @@ with the user/stakeholder before adopting them.
 | Handoff boundary | source quiesced with completed set {Juno} |
 | Authority-loss policy | refuse effects |
 | Allowed paused behavior | return paused without changing the completed set |
+| Refused-job policy | stale-owner refusals return to the router for re-dispatch to the current owner |
 | Owner of policy | processing-service maintainer role |
 
 ## Failing implementation
@@ -46,6 +47,7 @@ Begin again from completed set {Juno}.
 | Copy | target checkpoint {Juno}, matches source | west/birch applies Lark before activation | paused; completed remains {Juno} |
 | Activate | west/birch active | east/amber retries Kestrel | stale-owner; completed remains {Juno} |
 | Process | west/birch active | west/birch applies Lark | applied; completed becomes {Juno, Lark} |
+| Re-dispatch | west/birch active | router sends refused Kestrel to west/birch | applied; completed becomes {Juno, Lark, Kestrel} |
 
 The replica already possessed the checkpoint before activation.
 That possession did not authorize the premature Lark attempt.
@@ -61,7 +63,8 @@ No automatic recovery or timeout is claimed by this fixture.
 ## Eligibility control
 
 A proposed destination north is not in the eligible-node set.
-Placement rejects north before copying; owner remains absent in paused state.
+Starting from the quiesced stage (cedar paused, east retired, no active owner),
+placement rejects north before copying; cedar stays paused with completed {Juno}.
 Adding north to a resource inventory would not alone authorize cedar placement.
 
 ## Requirement example and limits

@@ -1,7 +1,7 @@
 ---
 name: effectiveness
 description: >-
-  Checks attained outcomes when asked "count resolved issues", "verify stock was reconciled", or "stop counting clicks as success". Ask the user if outcomes vs task fit is unclear. Not for capability presence (see functionality) or task fit alone (see suitability).
+  Checks whether intended outcomes were actually achieved when asked "count resolved issues", "verify stock was reconciled", or "stop counting clicks as success". Ask the user: achieved outcome, capability presence, or task fit? Not for capability presence (see functionality) or task fit alone (see suitability).
 ---
 
 # Effectiveness
@@ -27,7 +27,11 @@ fit of available capabilities to a particular task (`suitability`).
 
 ## Workflow
 
-1. Clarify: Read the relevant workflow, downstream state changes, outcome docs,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Are we evaluating achieved outcomes, a capability's presence, or its fit for a
+   particular task?", then Ask the user that question and, if the answer names a
+   sibling in Use when / Don't use when, hand off to that skill.
+   Read the relevant workflow, downstream state changes, outcome docs,
    operational evidence, and stakeholder decisions before specifying success.
    Trace what happens after the interface reports done.
    If the intended result is missing or disputed, then Ask the user what final
@@ -38,11 +42,10 @@ fit of available capabilities to a particular task (`suitability`).
    If no target exists, then propose a labeled illustrative default:
    report achieved and unachieved outcomes for the declared fixture tasks without
    inferring a wider success rate; confirm with the user/stakeholder.
-   Ask at most three questions about the goal, evaluation context, and constraints
-   before proposing a workflow change.
    State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   three questions (the Clarify routing question excluded) about the goal, evaluation
+   context, and constraints, and stop for the user's reply only when a decision goes
+   beyond the smallest version.
 
 3. Design/Implement: Read [outcome decisions](./references/design-guide.md)
    when connecting a completion signal to the required downstream result.
@@ -82,8 +85,11 @@ is given; confirm with the user/stakeholder before accepting any wider criterion
   is not reconciled stock merely because the review screen closes.
 - Allow an agreed alternative path to count when it achieves the same outcome;
   requiring use of a particular button measures adoption instead of the goal.
-- Reject an outcome shortcut that merely hides unresolved work; deleting a
-  discrepancy from the queue does not establish that its stock was corrected.
+- Keep preserved constraints inside the success test; a matching stock count
+  reached by bypassing the approval rule is not an achieved outcome.
+- Count each eligible task's outcome once, however many attempts or paths it
+  took; record retries and assistance beside that single result instead of
+  counting them as more successes.
 
 ## Verification
 

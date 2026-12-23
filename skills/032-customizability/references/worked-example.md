@@ -23,6 +23,7 @@ with `{invalid_expression_response}` verified separately."
 | Selection explicitly moved to `draft` | Normal invocation: `Parcel parcel-green -> east` |
 | Selected content references `[[account_note]]` | Rejected unsupported input; no plausible partial output |
 | Selected content ends with `[[parcel` | Rejected invalid artifact under the example grammar |
+| Save invalid draft `[[parcel` while `approved` selected | Draft marked invalid; normal invocation still `Delivery parcel-green`; author sees the invalid-result evidence |
 
 Carry artifact identity, saved content, selection, and invoked revision through
 the fixture. The draft result must derive from authored literals and substitutions,

@@ -67,7 +67,14 @@ The user must choose the project's conflict resolution.
 ## Missing binding and revoked authority
 
 If draft-fern cannot be resolved, retain the snapshot and report unresolved resource.
-If the supplied current policy denies access, preserve local context and apply no write.
+If the supplied current policy denies access, preserve local context and apply no write:
+```text
+policy = deny user-elm on draft-fern
+result = resume-denied
+write_applied = no
+local_pending = Note: inspect retained
+remote = revision ash, Title: North
+```
 Neither successful login nor a valid old endpoint can override those outcomes.
 
 ## Requirement example and limits

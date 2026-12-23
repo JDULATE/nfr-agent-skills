@@ -15,7 +15,7 @@ confirm with the user/stakeholder before adopting the parser contract.
 | Initial state | no cache, no prior parsed record, no side effects |
 | Dependencies | string selection and integer conversion only |
 | Observed symptom | integer conversion of red;value=7 fails |
-| Captured location | conversion call after first-equals selection |
+| Captured location | selector-fern build, conversion call after first-equals selection; the checked-out source is selector-moss, so resolve the selector-fern build before attributing the line |
 | Carried state after failure | none |
 | Localization question | conversion semantics or wrong selected candidate? |
 
@@ -26,6 +26,9 @@ The original selector takes everything after the first equals sign:
 candidate = split_once(input, "=").right
 result = integer(candidate)
 ```
+
+These lines come from the resolved selector-fern build, which produced the captured
+location; the selector-moss checkout is not used to attribute the failing line.
 
 For the recorded input, candidate is red;value=7.
 The conversion exception is consistent with that non-integer candidate.

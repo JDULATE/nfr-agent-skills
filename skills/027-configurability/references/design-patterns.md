@@ -17,32 +17,25 @@ requiring the user's yes unless already requested. Use applied-value readback
 for an unambiguous synchronous consumer; require an applied revision only when
 asynchronous or partial application needs change identity across consumers/work.
 
-## Combination contract
+## Choice contract decisions
 
-- **Use when:** Individually valid keys can express an unsupported combination.
-  Validate the resolved document as a whole and identify the conflicting choices.
-- **Trade-off:** Rejecting old combinations can break existing documents; retaining
-  ignored legacy keys needs an explicit compatibility policy, not silent effectiveness.
-- **How to verify:** Pair valid documents with conflicting keys, unknown keys, and
-  compatibility inputs; compare accepted meaning with the consumer's observed choice.
+| Observed evidence | Intervention | Trade-off | How to verify |
+| --- | --- | --- | --- |
+| Individually valid keys can express an unsupported combination | Validate the resolved document as a whole and name the conflicting keys | Rejecting old combinations can break existing documents; retaining ignored legacy keys needs an explicit compatibility policy | Pair valid documents with conflicting, unknown, and compatibility inputs; compare accepted meaning with the consumer's observed choice |
+| Defaults and overrides treat explicit empty or false like absence | Carry a supplied/absent tag per key through the declared precedence (sketch below) | Explicit semantics may expose previously ambiguous inputs; changing their meaning needs an owner decision | Resolve omitted, empty, false, and competing-source fixtures; retain the winning source and reject merges that become invalid |
+| A valid key is ignored or overridden by its consumer | Expose the selected value and winning source at the declared scope | The resolution view has its own access boundary; it must not dump all configuration contents | Change a supported choice, follow it to the actual consumer, and compare behavior with the resolved meaning |
 
-## Absence-aware resolver
+Supplied-aware resolver sketch (pseudocode; adapt names to the project):
 
-- **Use when:** Defaults and overrides differ from explicit empty or false values.
-  Preserve whether a value was supplied before applying the declared precedence.
-- **Trade-off:** More explicit semantics may expose previously ambiguous inputs;
-  changing their interpretation needs an owner decision and compatibility evidence.
-- **How to verify:** Resolve omitted, empty, false, and competing-source fixtures;
-  retain the winning source and reject combinations made invalid by the merge.
-
-## Effective-choice inspection
-
-- **Use when:** Users can supply a valid key that its consumer ignores or overrides.
-  Expose the selected value/source at the declared scope without exposing disallowed data.
-- **Trade-off:** Resolution evidence has its own access boundary; a diagnostic view
-  must not become an unrestricted dump of configuration contents.
-- **How to verify:** Change a supported choice, follow it to the actual consumer,
-  and compare behavior with the resolved meaning; parsing success alone is insufficient.
+```text
+resolve(layers in precedence order low->high, keys):
+  for key in keys:
+    winner = last layer where key is present   # presence, not truthiness
+    result[key] = (winner.value, winner.name)  # false/empty stay supplied
+  if combination(result values) not in supported_pairs:
+    reject(conflicting keys, their winning sources)   # no silent repair
+  return result
+```
 
 An illustrative schema-fixture target is 0 silently accepted unknown keys;
 confirm with the user/stakeholder. Some real systems intentionally retain unknown

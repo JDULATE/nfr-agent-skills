@@ -42,6 +42,7 @@ Validate the family assumptions, then call the same evaluator.
 | field=duration, lower=10, upper=20, include_lower=false, include_upper=true | {duration:15} | true |
 | same duration rule | {duration:10} | false |
 | same duration rule | {duration:20} | true |
+| field=duration, lower=5, upper=2, include_lower=true, include_upper=true | {duration:3} | UnsupportedFamily |
 
 The duration case adds rule data, not a duration branch.
 No persistent state changes in any run.
@@ -51,7 +52,9 @@ No persistent state changes in any run.
 A mutant generic core handles both fields, but its caller chooses an entirely
 separate duration evaluator by field name.
 Its values can pass the table while its construction still requires per-member
-redesign. Source inspection fails that part of the acceptance record.
+redesign. Source inspection searches callers and adapters for comparisons
+against member names (for example field == duration) that select an evaluator;
+one such branch fails that part of the acceptance record.
 
 ## Outside-family control
 

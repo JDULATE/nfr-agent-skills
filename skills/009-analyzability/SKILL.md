@@ -1,7 +1,7 @@
 ---
 name: analyzability
 description: >-
-  Maps system causes and change impact when tickets say "which layer could explain these failures", "what depends on this schema", or "what breaks if we remove this field". Not for localizing one failing execution (see debuggability) or adding runtime signals (see observability).
+  Maps system causes and change impact when tickets say "which layer could explain these failures", "what depends on this schema", or "what breaks if we remove this field". Not for localizing one failing execution (see debuggability), adding runtime signals (see observability), or following versioned artifact links (see traceability).
 ---
 
 # Analyzability
@@ -21,10 +21,15 @@ the analysis those artifacts support.
 - Route one captured execution needing expression-level localization to `debuggability`.
 - Route absent runtime evidence needed to distinguish states to `observability`.
 - Route navigating artifact relationships without interpreting impact to `traceability`.
+- Route estimating the edit surface of one code change to `modifiability`.
 
 ## Workflow
 
-1. Clarify: Read producer and consumer code, schemas, build configuration, tests,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Do we need a dependency or cause map, a replay of one bug, or evidence from the
+   running system?", then Ask the user that question and, if the answer names a
+   sibling in Use when / Don't use when, hand off to that skill.
+   Read producer and consumer code, schemas, build configuration, tests,
    architecture notes, and available failure evidence before specifying an analysis.
    Identify the decision: explain a class of failures or assess a concrete change.
    If that decision or boundary is unclear, then Ask the user which outcome the
@@ -76,18 +81,22 @@ and confirm with the user/stakeholder. Do not invent a universal analysis-durati
 
 ## Rules of thumb
 
-- Do model actual consumption, not component co-location; sharing a deployment
-  does not establish that a component reads the changed field.
-- Do propagate meaning through adapters before declaring transitive impact;
-  a field rename can be absorbed by a mapping without changing its consumers.
-- Do include configured asynchronous and generated readers when their consumption
-  is grounded in repository evidence; request routes alone do not bound impact.
+- Do keep at least two candidate explanations for a failure class until a check
+  whose predicted outcomes differ has been run; a single matching story is not a diagnosis.
+- Do report an impact list as bounded by the inspected repository and configuration;
+  a consumer outside that boundary is an open edge, not an unaffected one.
+- Do trace what a changed value means to each consumer after any adapter, not how
+  many files the edit touches; a mapping can change meaning while leaving code untouched.
+- Don't assert a cause from a dependency edge or a timestamp ordering alone; show
+  that the upstream value reached the failing component and changed its result.
 
 ## Verification
 
 Use reference search, dependency review, contract fixtures, and controlled
 hypothesis checks. Inspect runtime configuration for consumers omitted from static
 imports, and check whether adapters preserve or transform the relevant meaning.
+Count a component as affected only when it reads the changed value; sharing a
+deployment with the producer is not consumption.
 Contrast a candidate cause with an observation it cannot explain.
 Do not use producer acceptance alone to eliminate a downstream contract explanation.
 Keep raw observations, failed checks, exclusions, and revision mismatches in the

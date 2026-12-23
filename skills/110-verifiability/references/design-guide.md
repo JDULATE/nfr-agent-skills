@@ -26,7 +26,7 @@ judge_cancel(evidence):
     return fail
   if evidence.final_state != cancelled:
     return fail
-  if evidence.dispatched_job_ids contains evidence.job_id:
+  if evidence.dispatch_log contains evidence.job_id:
     return fail
   return pass
 ```

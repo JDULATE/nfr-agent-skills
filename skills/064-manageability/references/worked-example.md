@@ -54,12 +54,17 @@ The exception names leaf, so bud receives policy-moss, compact unless an explici
 new assignment says otherwise. Copying verbose solely from the display name fails
 the fixture's exception-scope rule.
 
-## Requirement example
+## Retirement probe
 
-For a retirement probe, remove cedar/root under a new inventory-sprout containing
-only ash/moss and birch/leaf. Mark Cedar's assignment retired in that inventory;
-keep its earlier unresolved result in inventory-fern's history. Do not report
-the retired target as either currently compliant or awaiting ordinary convergence.
+Remove cedar/root under a new inventory-sprout containing only ash/moss and
+birch/leaf. Mark Cedar's assignment retired in that inventory; keep its earlier
+unresolved result in inventory-fern's history. Do not report the retired target
+as either currently compliant or awaiting ordinary convergence.
+| Target | Inventory status | Effective assignment | Outcome |
+| --- | --- | --- | --- |
+| cedar/root | retired in inventory-sprout | none | retired (history: unresolved in inventory-fern) |
+
+## Requirement example
 
 For inventory-fern, administration shall report each target's assigned and observed
 policy, preserve the local Birch exception until its declared end, and retain

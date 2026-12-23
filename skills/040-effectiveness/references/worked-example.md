@@ -29,6 +29,7 @@ Review state becomes cedar=closed, maple=closed.
 Inventory remains {cedar:5, maple:3}.
 Cedar meets its outcome; maple does not.
 A report of both reviews completed would conceal the unresolved stock mismatch.
+Outcome report before: eligible=2; achieved=[cedar]; unachieved=[maple]; unobserved=[].
 
 ## Remediation and after state
 
@@ -45,6 +46,7 @@ maple:
 final inventory={cedar:5,maple:4}
 ```
 
+Outcome report after: eligible=2; achieved=[cedar,maple]; unachieved=[]; unobserved=[].
 The modeled correction changes the state that defines the goal.
 This does not demonstrate that a real team will use the workflow effectively.
 
@@ -60,6 +62,12 @@ Review completion and acknowledgement remain separate observations.
 With maple=3 and no approved count record for maple,
 return OutcomeUnresolved(approval-required), leaving maple=3.
 Do not invent a stock value to make the outcome appear successful.
+
+## Unobserved-outcome case
+
+In a variant round that also lists task oak as eligible, oak's readback is
+unavailable at the outcome boundary. Report eligible=3; achieved=[cedar,maple];
+unachieved=[]; unobserved=[oak]. Oak stays in the denominator.
 
 ## Alternative-path boundary
 

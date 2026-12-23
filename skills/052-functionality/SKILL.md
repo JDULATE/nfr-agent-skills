@@ -1,7 +1,7 @@
 ---
 name: functionality
 description: >-
-  Specifies absent operations when asked "add downloads", "cancel queued jobs", or "define supported actions". For a missing feature, Ask the user: absent action, wrong behavior, or task mismatch? Not for wrong existing behavior (see correctness), task fit (see suitability), or achieved outcomes (see effectiveness).
+  Specifies operations a system is missing when asked "add downloads", "cancel queued jobs", or "define supported actions". For a missing feature, Ask the user: absent action, wrong behavior, or task mismatch? Not for wrong existing behavior (see correctness), task fit (see suitability), or achieved outcomes (see effectiveness).
 ---
 
 # Functionality
@@ -26,7 +26,11 @@ attainment (`effectiveness`), and incorrect existing behavior (`correctness`).
 
 ## Workflow
 
-1. Clarify: Read entrypoints, handlers, state transitions, contracts, docs, and
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is the needed capability absent, incorrectly implemented, or present but
+   unsuitable for this task?", then Ask the user that question and, if the answer
+   names a sibling in Use when / Don't use when, hand off to that skill.
+   Read entrypoints, handlers, state transitions, contracts, docs, and
    existing capability tests before specifying additions.
    Identify what actors can actually invoke and observe.
    If the requested capability has no result or supported state boundary, then
@@ -37,11 +41,10 @@ attainment (`effectiveness`), and incorrect existing behavior (`correctness`).
    If no target is given, then propose a labeled illustrative default:
    every named operation has an invocable path and its declared observable effect
    for the supplied cases; confirm with the user/stakeholder.
-   Ask at most three questions on capability scope, actors, and state behavior
-   before adding an operation.
    State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   three questions (the Clarify routing question excluded) about capability scope,
+   actors, and state behavior, and stop for the user's reply only when a decision goes
+   beyond the smallest version.
 
 3. Design/Implement: Read [capability decisions](./references/design-guide.md)
    when adding an entrypoint and its actual state effect.
@@ -82,8 +85,9 @@ are supplied; confirm with the user/stakeholder before accepting the catalogue.
   establish cancellation of work already executing.
 - Distinguish a catalogue entry from an invocable service path; a disabled button
   or unwired route does not supply the operation it names.
-- Keep capability presence separate from quality guarantees; an export operation
-  can exist without evidence that it meets a response-time or task-fit objective.
+- Invoke each operation through the declared actor's own path; an operation
+  reachable only from an operator console is absent for the API caller who
+  needs it.
 
 ## Verification
 

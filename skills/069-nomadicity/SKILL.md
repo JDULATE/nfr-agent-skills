@@ -19,16 +19,21 @@ declared pause and reconnection; distinguish activity continuing during movement
 - Apply when task context still points at resources from the previous location.
 - Route continuity during the movement itself to `mobility`.
 - Route software runtime migration to `portability`.
+- Route restoring a crashed or disrupted service to its usable condition to `recoverability`.
 - Ask the user which subject relocates and what work must resume; do not infer that
   a successful reconnect has restored useful operation.
 
 ## Workflow
 
-1. Clarify: Read saved task/context formats, local persistence, connection bootstrap,
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Is this resuming after relocation, uninterrupted work while
+   moving, or restoring a disrupted service?", then Ask the user that question and,
+   if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read saved task/context formats, local persistence, connection bootstrap,
    identity checks, endpoint selection, and post-connect behavior before specifying.
    Identify the pre-move task, pause boundary, new environment, and useful resumed action.
-   If the request requires no pause during movement, then clarify the `mobility`
-   boundary rather than presenting a suspend/resume design as equivalent.
+   Do not present a suspend/resume design as uninterrupted movement.
 
 2. Specify: Record saved work, acknowledged state, pending changes, endpoint rebinding,
    revalidation, conflicts, and the resumed action's required result.

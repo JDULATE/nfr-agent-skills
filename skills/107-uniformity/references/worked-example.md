@@ -21,6 +21,8 @@ confirm with the user/stakeholder before adopting them.
 ## Before peer divergence
 
 Input {page_limit:2} yields products=[pen,book].
+Input {pageSize:2} yields products=MissingLimit; the products handler read only
+page_limit before remediation.
 The orders handler reads only pageSize and returns MissingLimit.
 The operations are comparable under the selected convention, so the peer surface
 is not aligned despite matching documentation.

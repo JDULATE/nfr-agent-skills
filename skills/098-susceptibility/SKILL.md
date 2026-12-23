@@ -19,10 +19,16 @@ and active adversarial intervention (`defensibility`).
 - Route a mechanism-backed exclusion claim to `immunity`.
 - Route threat/control prioritization beyond the scoped exposure path to
   `security-control-and-security`; exposure evidence is an input, not a complete security verdict.
+- Route designing controlled behavior under the adverse condition to `robustness`;
+  locating the exposure path does not bound the system's response.
 
 ## Workflow
 
-1. Clarify: Read entrypoint/data-flow code, deployment and permission config,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Are you locating exposure/preconditions, supporting class exclusion, or
+   designing controlled adverse behavior?", then Ask the user that question and, if
+   the answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Read entrypoint/data-flow code, deployment and permission config,
    dependency docs and adverse-condition evidence before classifying exposure.
    If the influence, affected effect or relevant environment is unknown, then
    Ask the user rather than inferring exposure from a component name alone.
@@ -36,20 +42,21 @@ and active adversarial intervention (`defensibility`).
    Scope: stated adverse influence and actual repository/deployment context.
    Path: source -> entrypoint -> prerequisites -> affected operation/result.
    States: reachable, blocked by verified condition, or unknown; do not collapse unknown to safe.
-   Trial gate: 0 unsupported exposure classifications in the agreed path fixtures.
+   Trial gate: 0 unsupported exposure classifications in the agreed path fixtures,
+   and each path classified reachable or blocked wherever the evidence allows;
+   "unknown" passes only with the missing fact named.
    Evidence: source/config/permission observations and synthetic precondition challenges.
    Limits: reachability is not evidence of successful exploitation or a universal immunity claim.
    Output: located paths, missing facts and candidate control boundaries, not invented severity scores.
    ```
 
-   Ask at most three groups about influence/effect/environment; capabilities and
-   configuration; and classification, validation or control-priority needs.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about influence/effect/environment; capabilities and configuration;
+   and classification, validation or control-priority needs), and stop for the user's
+   reply only when a decision goes beyond the smallest version.
    Continue to a source-backed path map with unobserved deployment facts marked unknown.
    If no criterion exists, then propose the illustrative classification gate and
    confirm with the user/stakeholder before accepting its fixture/environment scope.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [exposure-path practices](./references/design-patterns.md)
    when distinguishing prerequisites, apparent blockers and actual affected boundaries.

@@ -1,7 +1,7 @@
 ---
 name: transferability
 description: >-
-  Hands assets to recipients when asked "handoff project files", "map recipient owners", or "preserve transfer links". Ask the user: asset ownership, execution hosts, or data exchange? Not for moving execution platforms (see portability), ongoing system exchange (see interoperability), or rebuilding an experiment (see replicability).
+  Hands project assets to new owners when asked "handoff project files", "map recipient owners", or "the recipient lost the linked documents". Not for moving execution platforms (see portability), ongoing system exchange (see interoperability), or rebuilding an experiment (see replicability).
 ---
 
 # Transferability
@@ -25,7 +25,11 @@ platform migration (`portability`), ongoing protocol exchange
 
 ## Workflow
 
-1. Clarify: Read export/import paths, asset references, identity mappings, ownership
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is this handing assets and responsibility to a recipient, moving execution
+   platforms, or ongoing system exchange?", then Ask the user that question and, if
+   the answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Read export/import paths, asset references, identity mappings, ownership
    policy, recipient capabilities, and existing handoff documentation first.
    Identify the transferable unit, recipient, allowed data, and copy-versus-handoff intent.
    If responsibility or source disposition is unclear, then Ask the user before
@@ -85,6 +89,8 @@ confirm with the user/stakeholder. Do not invent a universal transfer deadline.
   successful package creation alone cannot establish that the recipient can use it.
 - Do separate source release from package creation; only the confirmed handoff
   policy can end the source's responsibility after the acceptance condition is met.
+- Do map every source owner, assignee, and permission to a recipient principal or
+  record it as unmapped; silently dropping one changes the transferred project.
 
 ## Verification
 

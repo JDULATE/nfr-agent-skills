@@ -1,7 +1,7 @@
 ---
 name: configurability
 description: >-
-  Defines valid settings when asked "list supported options", "resolve config conflicts", or "show default precedence". Ask the user if options vs tuning vs transitions is unclear. Not for tuning a value (see adjustability), switching state (see reconfigurability), or user-authored behavior (see customizability).
+  Defines valid settings, defaults, and precedence when asked "list supported options", "resolve config conflicts", or "show default precedence". Ask the user if options vs tuning vs transitions is unclear. Not for tuning a value (see adjustability), switching state (see reconfigurability), or user-authored behavior (see customizability).
 ---
 # Configurability
 
@@ -23,9 +23,14 @@ separate tuning an exposed control (`adjustability`), applying another arrangeme
 
 ## Workflow
 
-1. Clarify: Read setting readers, default/override code, schema docs, sample
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Do you need a valid settings menu, tuning of an existing knob,
+   or application of a changed arrangement?", then Ask the user that question and,
+   if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read setting readers, default/override code, schema docs, sample
    configurations, and consumers before defining a supported option space.
-   If no runtime setting surface exists, then first read `configurability`'s
+   If no runtime setting surface exists, then first read the
    [choice patterns](./references/design-patterns.md) to settle where the value
    lives and who may change it; then apply `adjustability` to the semantics of
    applying a new value. Do not assume a writable runtime interface already exists.
@@ -52,9 +57,8 @@ separate tuning an exposed control (`adjustability`), applying another arrangeme
    resolver design while unconfirmed option meanings remain proposals.
    If no target is provided, then offer the illustrative unknown-key bound and
    confirm with the user/stakeholder before treating it as the accepted policy.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   State every assumption and proposed default to the user before building; stop for
+   the user's reply only when a decision goes beyond the smallest version.
 
 3. Design/Implement: Read [choice patterns](./references/design-patterns.md) when
    defining combinations, absence semantics, or effective-choice evidence.

@@ -1,7 +1,7 @@
 ---
 name: adjustability
 description: >-
-  Tunes existing controls when asked "lower this threshold", "change the polling interval", or "adjust batch size". Ask the user if tuning vs new options is unclear. Not for defining options (see configurability) or switching arrangements (see reconfigurability).
+  Tunes the values of existing controls when asked "lower this threshold", "change the polling interval", or "adjust batch size". Ask the user if tuning vs new options is unclear. Not for defining options (see configurability) or switching arrangements (see reconfigurability).
 ---
 # Adjustability
 
@@ -22,7 +22,11 @@ distinguish the settings menu (`configurability`), a changed arrangement
 
 ## Workflow
 
-1. Clarify: Inspect operating code, the parameter reader, effective-value caches,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Are you tuning an existing parameter, defining available settings, or changing
+   the operating arrangement?", then Ask the user that question and, if the answer
+   names a sibling in Use when / Don't use when, hand off to that skill.
+   Inspect operating code, the parameter reader, effective-value caches,
    configuration docs, and current work traces before specifying a tuning change.
    If no runtime setting surface exists, then first read `configurability`'s
    `skills/027-configurability/references/design-patterns.md` from the repo root.
@@ -57,15 +61,14 @@ distinguish the settings menu (`configurability`), a changed arrangement
      or response headers require the user's yes before being added.
    ```
 
-   Ask at most three questions, only for a valid domain (including unknown units)
-   and running-work semantics that the user did not state and inspected code
-   cannot establish. Do not invent these or implement while they are unresolved.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions, only for a valid domain (including unknown units) and running-work
+   semantics that the user did not state and inspected code cannot establish, and stop
+   for the user's reply only when a decision goes beyond the smallest version. Do not
+   invent these or implement while they are unresolved.
    Use labeled proposals for defaultable decisions instead of asking about each.
    Show the settled consolidated block before implementing the authorized minimum;
    do not turn the block into a blanket approval request for ordinary scoped work.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [tuning patterns](./references/design-patterns.md) when
    tracing value precedence, work boundaries, reversal, or exposing a hardcoded value.

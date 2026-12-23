@@ -7,6 +7,8 @@ contracts to check in a real repository, not facts about a database or generator
 Initial rule source maps `queued` to `pending`. A cached parcel `parcel-lilac`
 still says `ready` although its canonical label is `pending`. The supported lookup
 must return the canonical label under this fixture's agreed freshness contract.
+The cache stores lookup results at runtime; it is not one of the generated lookup
+artifacts, so regenerating from the rule source does not refresh it.
 
 Propose: "The declared maintainer context shall complete `{diagnosis_repair_and_rule_task}`
 from `{documented_checkout_and_inputs}`, retaining `{earlier_repair_outcomes}` and
@@ -15,8 +17,13 @@ from `{documented_checkout_and_inputs}`, retaining `{earlier_repair_outcomes}` a
 | Task and carried start | Action / concrete expected result | Retained artifact for later work |
 | --- | --- | --- |
 | Diagnose lookup: cached `ready`, canonical `pending` | Trace `parcel-lilac` lookup to stale cache; recorded lookup result is wrong | `lookup-stale` fixture with both values and canonical-result oracle |
-| Repair from diagnosed state | Lookup returns `pending`; regenerate from rule source and replay with the same result | Corrected source/procedure plus passing `lookup-stale`, not just hand-edited output |
+| Repair from diagnosed state | Lookup returns `pending`; regenerate from rule source and replay with the same result | Fixture rule change below plus passing `lookup-stale`, not just a hand-wiped cache |
 | Modify rules with repaired checkout retained | Add `held -> review`; public lookup of a held parcel returns `review`; queued still returns `pending` | New held-case fixture plus still-passing stale/queued cases |
+
+Repair (fixture rule). Before: a cache entry changes only on manual wipe, so the
+canonical change to `pending` leaves `parcel-lilac` cached as `ready`. After: a
+canonical-state write invalidates that parcel's cache entry, so the next lookup
+reads `pending` and regeneration plus replay keep returning `pending`.
 
 Illustrative ledger only, in active minutes; confirm with the user/stakeholder.
 The values are invented worked arithmetic, not measured team effort or estimates.

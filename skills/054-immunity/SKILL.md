@@ -23,7 +23,11 @@ distinguish controlled behavior under exposure (`robustness`), locating exposure
 
 ## Workflow
 
-1. Clarify: Read relevant execution code, alternate entrypoints, configuration,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Do you need mechanism-backed class exclusion, current exposure classification,
+   or controlled behavior during exposure?", then Ask the user that question and, if
+   the answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Read relevant execution code, alternate entrypoints, configuration,
    dependency docs and proposed exclusion arguments before specifying immunity.
    If the class or reachability boundary is undefined, then narrow the claim
    with the user instead of inferring universal exclusion from a clean test report.
@@ -37,19 +41,19 @@ distinguish controlled behavior under exposure (`robustness`), locating exposure
    Class/boundary: exact prohibited interpretation or fault path under review.
    Mechanism: source-backed removal/separation of the enabling path, not a label.
    Assumptions: entrypoints, config, loaders, dependencies and permitted environmental state.
-   Trial gate: 0 unresolved counterexamples to the scoped exclusion argument.
+   Trial gate: 0 unresolved counterexamples to the scoped exclusion argument, and every
+   enabling path closed by a named mechanism with its supporting evidence.
    Evidence: reachable-path inspection plus synthetic bypass/config-change tests.
    Invalidation: any new path or changed assumption reopens the claim.
    Status: proposed local exclusion case; finite tests alone never establish universal immunity.
    ```
 
-   Ask at most three groups about exact class/effect; mechanism and assumptions;
-   and bypasses, claim criteria or permitted validation. Continue to a bounded path argument.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about exact class/effect; mechanism and assumptions; and bypasses,
+   claim criteria or permitted validation), and stop for the user's reply only when a
+   decision goes beyond the smallest version. Continue to a bounded path argument.
    If no criterion exists, then offer the illustrative counterexample gate and
    confirm with the user/stakeholder before accepting the exclusion scope.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [exclusion-argument practices](./references/design-patterns.md)
    when removing an enabling path or checking the assumptions behind it.

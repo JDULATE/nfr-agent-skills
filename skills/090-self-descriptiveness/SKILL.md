@@ -1,7 +1,7 @@
 ---
 name: self-descriptiveness
 description: >-
-  Explains state/actions when asked "explain disabled submit", "label pending work", or "name this record". For screen help, Ask the user: current state/actions or standalone explanation? Not for later notifications (see communicativeness), standalone explanations (see comprehensibility), or backend diagnosis (see observability).
+  Makes screens explain state and actions when asked "explain disabled submit", "label pending work", or "show which record this action affects". Not for later notifications (see communicativeness), standalone explanations (see comprehensibility), or backend diagnosis (see observability).
 ---
 # Self-Descriptiveness
 
@@ -23,7 +23,11 @@ feedback timing (`communicativeness`), and backend inference (`observability`).
 
 ## Workflow
 
-1. Clarify: Read state/action code, eligibility rules, UI or CLI view code, response
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is the missing information current state/action context, feedback timing, or
+   standalone explanation meaning?", then Ask the user that question and, if the
+   answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Read state/action code, eligibility rules, UI or CLI view code, response
    handling, and interaction docs before specifying what the artifact should explain.
    If the actual state or action effect is unknown, then Ask the user or inspect its
    authoritative source rather than inventing a reassuring status or next step.
@@ -43,14 +47,13 @@ feedback timing (`communicativeness`), and backend inference (`observability`).
    Open items: state source, audience, accepted cues, action authority and trial owner.
    ```
 
-   Ask at most three groups about confusing states/objects; available actions and
-   actual effects; and audience context or defaults that should change.
+   Ask at most three questions, one per group: confusing states/objects; available
+   actions and actual effects; and audience context or defaults that should change.
    Proceed to view/state mappings while unknown action meanings stay unresolved.
    If no acceptance bound exists, then offer the illustrative inference trial and
    confirm with the user/stakeholder before declaring the cues sufficient.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   State every assumption and proposed default to the user before building; stop for
+   the user's reply only when a decision goes beyond the smallest version.
 
 3. Design/Implement: Read [state-cue patterns](./references/design-patterns.md) when
    exposing object context, disabled reasons, or pending/confirmed status.

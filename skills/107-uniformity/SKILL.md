@@ -1,7 +1,7 @@
 ---
 name: uniformity
 description: >-
-  Aligns conventions across comparable peers when tickets say "list routes name the same limit differently", "use the same paging fields on these routes", or "why does only this list take pageSize". Not for selecting a common convention (see standardizability-standardization-standard) or value agreement (see consistency).
+  Aligns conventions across comparable peers for their callers when tickets say "list routes name the same limit differently", "use the same paging fields on these routes", or "why does only this list take pageSize". Not for selecting a common convention (see standardizability-standardization-standard) or value agreement (see consistency).
 ---
 
 # Uniformity
@@ -25,10 +25,16 @@ Separate peer convention alignment from selecting that convention
 - Route conflicting state values at a defined revision to `consistency`.
 - Route one artifact's pass against supplied rules to `conformance`; this
   skill compares a declared peer set and justified variation across it.
+- Route reducing the number of distinct mechanisms, rather than aligning peers
+  on one, to `simplicity`.
 
 ## Workflow
 
-1. Clarify: Read peer interfaces, handlers, callers, convention docs, and
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Are peer conventions mismatched, does a convention need choosing, or do values
+   disagree at the same revision?", then Ask the user that question and, if the
+   answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Read peer interfaces, handlers, callers, convention docs, and
    known exceptions before specifying alignment.
    Verify that the apparently similar options actually mean the same thing.
    If the peer set or convention is missing, then Ask the user which comparable
@@ -39,11 +45,10 @@ Separate peer convention alignment from selecting that convention
    If no target exists, then propose a labeled illustrative default:
    equivalent paging operations accept the same canonical fields and meaning,
    with aliases and exceptions visible; confirm with the user/stakeholder.
-   Ask at most three questions about comparability, convention authority,
-   and caller compatibility before changing interfaces.
    State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   three questions (the Clarify routing question excluded) about comparability,
+   convention authority, and caller compatibility, and stop for the user's reply only
+   when a decision goes beyond the smallest version.
 
 3. Design/Implement: Read [peer-alignment decisions](./references/design-guide.md)
    when normalizing equivalent surfaces or retaining exceptions.
@@ -80,10 +85,14 @@ absent; confirm with the user/stakeholder rather than imposing a universal style
 
 - Group peers by equivalent operation before aligning their surface; a byte budget
   and an item count must not acquire the same meaning merely by sharing a name.
-- Apply the canonical convention to actual handlers as well as examples;
-  documentation-only alignment leaves callers facing different peer contracts.
+- Align the whole interaction of the canonical field (accepted range,
+  missing-value result, and error shape) on every peer, or record the difference
+  as a named exception; identical names with different refusals still force
+  callers to relearn each peer.
 - Keep compatibility aliases subordinate to one declared canonical surface;
   conflicting alias values need an explicit resolution or refusal on every peer.
+- Keep aligned peer conventions separate from agreement between values; matching
+  field names do not show that peers return the same state (see `consistency`).
 
 ## Verification
 

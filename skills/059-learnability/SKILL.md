@@ -1,7 +1,7 @@
 ---
 name: learnability
 description: >-
-  Checks learning through product use when tickets say "new users never get the hang of it", "people still need help after practicing", or "can beginners do it unaided next time". Not for courses (see trainability), experienced task performance (see usability), or reading flow (see readability).
+  Checks learning through product use when tickets say "new users never get the hang of it", "people still need help after practicing", or "can beginners do it unaided next time". Not for courses or exercises (see trainability) or experienced task performance (see usability).
 ---
 # Learnability
 
@@ -22,7 +22,11 @@ performance without a learning claim (`usability`).
 
 ## Workflow
 
-1. Clarify: Inspect task-flow code, onboarding docs, existing hints, help content,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Are people acquiring ability through product use, receiving structured training,
+   or simply trying to complete the task?", then Ask the user that question and, if
+   the answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Inspect task-flow code, onboarding docs, existing hints, help content,
    and novice feedback before choosing a learning intervention.
    If prior exposure or expert coaching is unknown, then Ask the user and record
    that uncertainty rather than calling the audience untrained beginners.
@@ -43,14 +47,13 @@ performance without a learning claim (`usability`).
    Limits: no delayed-retention claim without an agreed later probe.
    ```
 
-   Ask at most three groups about newcomer background and task; permitted practice
+   Ask at most three questions, one each on newcomer background and task; permitted practice
    and help; and independent success or delayed-retention needs. Start a reversible
    hint or onboarding design while scope decisions remain recorded as proposals.
    If no learning criterion exists, then propose the illustrative acquisition
    sequence and confirm with the user/stakeholder before treating it as acceptance.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   State every assumption and proposed default to the user before building; stop for
+   the user's reply only when a decision goes beyond the smallest version.
 
 3. Design/Implement: Read [acquisition patterns](./references/design-patterns.md)
    when changing progressive hints, safe practice, or transfer probes.
@@ -87,14 +90,10 @@ with the user/stakeholder. Ask the user before adding any delayed-retention prom
 
 - Do inspect what users discover before a walkthrough supplies the procedure;
   teaching the answer can conceal whether ordinary product use permits acquisition.
-- Don't credit a copied practice answer as transfer; change the task instance
-  while holding the acquired skill demand stable.
-- Do record hint use against each attempt instead of erasing failed starts;
-  the independence claim depends on what support the learner actually received.
+- Don't let product-embedded help contain the practice answer; a cue that names
+  the values replaces discovery through use.
 - Do place discovery cues where newcomers first choose between task alternatives;
   a detached course is not a repair for an unexplained first-use product decision.
-- Don't infer retained ability from an immediate repeat; any later-use claim needs
-  a separately agreed interval and a probe after it.
 - Do distinguish domain knowledge from product exposure when choosing first-use
   trials; requiring expert inference can hide the product discovery barrier for genuine newcomers.
 
@@ -103,8 +102,10 @@ with the user/stakeholder. Ask the user before adding any delayed-retention prom
 Use novice task observation, controlled-assistance trials, and changed-instance
 probes. Capture task inputs, existing knowledge, failed starts, help openings,
 facilitator cues, result state, and whether the probe demanded the same skill.
-Check onboarding code cannot pre-complete the assessed outcome. Distinguish
-immediate acquisition, assisted success, transfer, and delayed retention.
+Check onboarding code cannot pre-complete the assessed outcome. Record hint use
+against each attempt instead of erasing failed starts. Distinguish immediate
+acquisition, assisted success, transfer, and delayed retention; claim retained
+ability only after a separately agreed interval and a probe after it.
 
 ## Done checklist
 

@@ -15,7 +15,7 @@ Illustrative pseudocode for the supplied stakeholder model.
 
 ```text
 renewal_recommendation(cycle, policy):
-    if cycle.value_evidence_missing or cycle.owner_unconfirmed:
+    if cycle.value_record_absent or cycle.owner_unconfirmed:
         return "decision-required"
     if cycle.valued_outcomes < policy.minimum_outcomes:
         return "redesign-or-exit-review"
@@ -25,6 +25,7 @@ renewal_recommendation(cycle, policy):
 ```
 
 This returns evidence-based recommendations, not approval to renew or retire.
+An observed empty outcome list is zero outcomes, not missing evidence.
 The actual horizon, outcome value, capacity, and authority require confirmation.
 
 ## Change boundary

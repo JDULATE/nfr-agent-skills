@@ -30,6 +30,22 @@ a normal row count or healthy process. If order-amber may already have caused an
 external effect, classify that uncertainty before retry; the example supplies no
 external deduplication primitive and cannot promise exactly-once execution.
 
+## Filled rehearsal trace (fictional values)
+
+| Milestone | Clock (from disruption) | Replay position | State evidence |
+| --- | --- | --- | --- |
+| Disruption observed | 00:00 | n/a | journey probe fails |
+| Bootstrap done | 00:06 | n/a | keys and config fetched from the declared vault |
+| Snapshot imported | 00:14 | snapshot ends at log seq 1180 | order-slate present once |
+| Replay inspected | 00:16 | log seq 1175-1190 | seq 1178 is order-slate (skip); seq 1186 is order-amber |
+| Replay interrupted, then resumed | 00:19 / 00:21 | checkpoint seq 1183 | resume from 1184, not 1175; order-slate still once |
+| order-amber resolved | 00:24 | seq 1186 applied | provider lookup finds no prior charge, so one charge is made |
+| Journey validated | 00:27 | seq 1190 | order read and new order accepted through the real path |
+
+This trace meets the illustrative 30-minute deadline only together with the state
+checks: replaying from 1175 after the interruption would have duplicated
+order-slate, a failure the timing alone would not show.
+
 Retain bootstrap, import, replay, and validation timestamps through the agreed
 endpoint. Disclose a rehearsal that preloaded keys unavailable in the declared
 scenario. No backup restore, elapsed result, or recovered state was measured here.

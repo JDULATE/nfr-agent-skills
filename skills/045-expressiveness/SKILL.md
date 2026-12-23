@@ -1,7 +1,7 @@
 ---
 name: expressiveness
 description: >-
-  Adds unrepresentable distinctions when asked "express owner-only access", "add a deny rule", or "keep policies distinct". Ask the user which meaning cannot be expressed before routing notation changes. Not for shortening adequate notation (see conciseness) or setting precision alone (see formality).
+  Lets a notation or model express distinctions it cannot yet represent when asked "express owner-only access", "add a deny rule", or "keep policies distinct". Not for shortening adequate notation (see conciseness), setting precision alone (see formality), or covering more cases with one abstraction (see generality).
 ---
 
 # Expressiveness
@@ -26,7 +26,14 @@ Separate missing semantic capability from shortening adequate notation
 
 ## Workflow
 
-1. Clarify: Read the notation/schema, parser, interpreter, serialization, and
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is a needed distinction impossible to express, is existing notation ambiguous,
+   or must one abstraction cover more related cases?", then Ask the user that
+   question and, if the answer names a sibling in Use when / Don't use when, hand
+   off to that skill.
+   If the answer is that adequate notation is merely verbose, hand off to
+   `conciseness`; no distinction is missing.
+   Read the notation/schema, parser, interpreter, serialization, and
    domain examples before proposing new constructs.
    Collect pairs of intentions that must mean different things.
    If "more expressive" identifies no missing meaning, then Ask the user which
@@ -37,10 +44,9 @@ Separate missing semantic capability from shortening adequate notation
    If no target is supplied, then propose a labeled illustrative default:
    each named contrasting intention has a distinct representation and the
    intended evaluation outcome; confirm with the user/stakeholder.
-   Ask at most three questions covering domain distinctions, interpretation,
-   and backward handling before changing the notation.
    State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
+   three questions, covering domain distinctions, interpretation, and backward
+   handling, and stop for the user's reply only when a decision goes beyond the
    smallest version.
 
 3. Design/Implement: Read [representation decisions](./references/design-guide.md)
@@ -78,10 +84,12 @@ absent; confirm with the user/stakeholder rather than inventing a language score
 
 - Preserve distinct intentions through serialization; extra syntax is useless
   if its meaning collapses onto the same stored form.
-- Give a needed restriction an explicit representation instead of requiring
-  callers to infer it from an omitted field with unrelated meanings.
+- Refuse unknown or partially parsed constructs instead of widening them; a
+  dropped qualifier must not silently become the broadest permission.
 - Keep explicit denial distinct from absence of a rule when later composition
   assigns them different effects; collapsing them loses an intended policy choice.
+- Trace each new construct through the interpreter to a distinct effect; syntax
+  that parses but changes no evaluation adds no expressible meaning.
 
 ## Verification
 

@@ -11,7 +11,7 @@ confirm with the user/stakeholder before adopting them.
 | Initial persistent state | store=old |
 | Initial cache state | cache=old |
 | Initial notification state | [] |
-| Supported flag values | refresh and notify independently false or true |
+| Supported flag values | refresh and notify independently false or true in the main trace; see the coupled-flag control |
 | Required persistence | store becomes fresh |
 | Required refresh | cache becomes fresh only when refresh is enabled |
 | Required notification | [saved:fresh] when notify is enabled, otherwise [] |
@@ -55,6 +55,20 @@ Each run resets store=old, cache=old, and notices=[].
 | true / true | store=fresh, cache=fresh, notices=[saved:fresh] | absent |
 
 The modeled save reentry obligation is removed while the named effects remain.
+
+## Coupled-flag control
+
+Add the illustrative constraint "notify=true requires the notification to
+report the refreshed cache, so notify=true with refresh=false is unsupported";
+confirm with the user/stakeholder. Reset store=old, cache=old, notices=[].
+
+Before: scattered checks evaluate each flag alone, so save(fresh, false, true)
+runs and ends with store=fresh, cache=old, notices=[saved:fresh], a notice
+published over a stale cache.
+After: an explicit supported-combination record lists false/false, true/false,
+and true/true as supported and false/true as refused. The refused call returns
+unsupported-combination with store=old, cache=old, notices=[].
+The ledger now has three supported combinations and one refused.
 
 ## Failing control
 

@@ -19,17 +19,24 @@ write_report(stream):
     stream.write("body")
 
 run_chain(stream):
+    primary = none
     try:
         write_header(stream)
         write_report(stream)
         write_footer(stream)
-    finally:
-        owner_close(stream)
+    except error as e:
+        primary = e
+    cleanup = owner_close_capturing(stream)  // returns error or none, never raises
+    if primary:
+        return Failure(primary, cleanup_finding=cleanup)
+    if cleanup:
+        return Failure(cleanup)
+    return Success
 ```
 
-The sketch establishes a lifetime arrangement, not a complete error envelope.
-When primary and cleanup failures can coexist, preserve both under the agreed
-boundary policy instead of relying on an unspecified language exception default.
+The last two branches follow the agreed boundary policy; confirm it with the
+user/stakeholder. Avoid a bare `finally` close that can raise, because in many
+languages its error replaces the primary one.
 
 ## Whole-path acceptance
 

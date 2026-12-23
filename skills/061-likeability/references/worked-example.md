@@ -31,6 +31,18 @@ retain the negative judgment and the successful result together. `case-amber`
 supplies failed submission plus a positive response; retain the task failure
 even though the sentiment is positive. Neither row is an audience preference result.
 
+## Before and after remediation (invented rows)
+
+| Version | Interaction during `report-slate` editing | Submitted result | Scripted response | Stated reason |
+| --- | --- | --- | --- | --- |
+| Original (before) | 4 confirmation prompts after non-final edits | report-slate submitted | 2 (negative) | "repeated confirmations" |
+| Candidate (after) | 1 confirmation at the final submit action | Same report-slate submitted | 4 (positive) | "only asked once at the end" |
+
+The task result is identical, so the response change is attributable to the
+interaction only as a possible explanation: one scripted respondent per version
+cannot establish causation or an audience preference. The final confirmation
+is retained, so no required check was traded for the better response.
+
 ## Interpretation and rejection
 
 If a user completes the task but rates the experience negatively, retain both

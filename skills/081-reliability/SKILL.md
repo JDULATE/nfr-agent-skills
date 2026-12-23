@@ -20,10 +20,17 @@ failure (`recoverability`).
 - Route outage duration and service-calendar ratios to `availability`.
 - Route controlled rejection of unexpected input to `robustness`; a defined
   valid rejection is not automatically a reliability failure.
+- Route restoring service and state after a failure to `recoverability`; a fast restore
+  does not reduce how often failures occur.
 
 ## Workflow
 
-1. Clarify: Read execution code, lifecycle/state handling, incident docs, failure
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Is acceptance failure occurrence over exposure, usable-time
+   accounting, or restoration after failure?", then Ask the user that question and,
+   if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read execution code, lifecycle/state handling, incident docs, failure
    records, workload definitions, and existing tests before choosing a trial.
    If different sources disagree on required behavior or failure granularity,
    then Ask the user to resolve that boundary before comparing counts.
@@ -44,14 +51,13 @@ failure (`recoverability`).
    Limits: a bounded observed trial, not a production failure probability estimate.
    ```
 
-   Ask at most three groups about required behavior/failure unit; operating
-   profile and interval; and allowed retries, resets, observation, and target rules.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about required behavior/failure unit; operating profile and
+   interval; and allowed retries, resets, observation, and target rules), and stop for
+   the user's reply only when a decision goes beyond the smallest version.
    Proceed to a scoped defect investigation or trial design using proposed fields.
    If no target is given, then offer the illustrative continuous trial and confirm
    with the user/stakeholder before using it as the acceptance gate.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [failure-occurrence practices](./references/design-patterns.md)
    when changing lifecycle behavior, reproducing repeated defects, or retaining failure evidence.

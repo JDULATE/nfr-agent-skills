@@ -1,7 +1,7 @@
 ---
 name: consistency
 description: >-
-  Aligns representations when tickets say "the list and detail page disagree", "the cache shows an older status", or "these views conflict at the same revision". Not for external reference error (see accuracy) or unauthorized edits (see integrity).
+  Aligns representations of the same data when tickets say "the list and detail page disagree", "the cache shows an older status", or "these views conflict at the same revision". Not for external reference error (see accuracy), unauthorized edits (see integrity), or peer naming conventions (see uniformity).
 ---
 
 # Consistency
@@ -25,10 +25,20 @@ protection against alteration (`integrity`).
 - Route choosing common vocabulary to
   `standardizability-standardization-standard`; matching spelling alone does
   not establish agreement about the underlying state.
+- Route aligning naming or field conventions across peer interfaces to
+  `uniformity`; matching conventions does not establish that values agree.
 
 ## Workflow
 
-1. Clarify: Read writers, read models, cache keys, invalidation paths, revision
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Are representations disagreeing at the same revision, is a value wrong against
+   reality, or was data altered incorrectly?", then Ask the user that question and,
+   if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Treat a cache or view that returns an older revision than the read boundary
+   requires as the first option (representations of the same state disagreeing
+   under the required revision), not as a value wrong against reality; keep it here.
+   Read writers, read models, cache keys, invalidation paths, revision
    metadata, and coordination docs before specifying.
    Trace the disagreement to actual entity and revision pairs.
    If the user asks for "consistent" without a comparison model, then Ask the
@@ -40,10 +50,9 @@ protection against alteration (`integrity`).
    named views agree for the requested revision or explicitly report unavailable
    evidence for it; confirm with the user/stakeholder.
    Do not silently promise instantaneous agreement across all readers.
-   Ask at most three grouped questions about authority, comparison semantics,
-   and stale/unknown behavior before a practical remediation.
    State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
+   three questions, about authority, comparison semantics, and stale/unknown
+   behavior, and stop for the user's reply only when a decision goes beyond the
    smallest version.
 
 3. Design/Implement: Read [agreement decisions](./references/design-guide.md)
@@ -82,10 +91,10 @@ confirm with the user/stakeholder, including whether any staleness is acceptable
 
 - Compare agreement only at the declared state boundary; different revisions must
   not be called contradictory snapshots without applying the chosen freshness rule.
-- Define semantic equivalence for each compared field; different labels may agree,
-  while identical labels can conceal different state meanings.
-- Do not use mutual agreement as evidence of factual accuracy; two views can share
-  the same wrong source and still satisfy their agreement contract.
+- Apply a label-equivalence map only after the revision boundary is satisfied;
+  an alias match between different revisions is staleness, not agreement.
+- Write a read-model value and its revision in one update; a refresh that can fail
+  between them can stamp new revisions onto old values.
 - Keep the revision attached to the returned state; updating its label without
   updating its values fabricates agreement at a revision the view never held.
 

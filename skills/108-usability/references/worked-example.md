@@ -10,6 +10,24 @@ subject empty. Report `report-mint` and its body are valid synthetic work.
 The candidate shows the chosen team at final review and retains permitted input
 when subject validation fails. It does not remove recipient or subject checks.
 
+Critical task error for this scenario (illustrative; confirm with the
+user/stakeholder): any dispatch to a team other than the intended one, or loss
+of the report body.
+
+Before (original behavior, fictional):
+
+| Event | Original output | Carried state / oracle |
+| --- | --- | --- |
+| Submit invalid form | Subject error; report body and team cleared | Valid work lost: critical error |
+| Re-enter body, pick team again | Dropdown defaults to first entry, team-amber | Mistake not visible before send |
+| Confirm | Report dispatched to team-amber | Wrong recipient: critical error |
+
+The original trace fails the trial with 2 critical errors. The fixture shows
+that cleared input and a hidden selection precede the wrong dispatch; it does
+not establish why the participant missed the team.
+
+After (candidate behavior):
+
 | Event | Candidate output | Carried state / oracle |
 | --- | --- | --- |
 | Submit invalid form | Subject error, retained report body and selected team | Nothing dispatched |

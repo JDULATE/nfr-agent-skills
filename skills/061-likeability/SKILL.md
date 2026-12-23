@@ -1,7 +1,7 @@
 ---
 name: likeability
 description: >-
-  Evaluates post-use sentiment when asked "compare workflow preferences", "collect user frustration", or "review session satisfaction". Before routing enjoyment complaints, Ask the user: feelings, visual appeal, or task success? Not for visual appeal (see attractiveness), task completion (see usability), or acquiring skill (see learnability).
+  Evaluates how users feel after use when asked "compare workflow preferences", "collect user frustration", or "review session satisfaction". For enjoyment complaints, Ask the user: feelings, visual appeal, or task success? Not for visual appeal (see attractiveness), task completion (see usability), or acquiring skill (see learnability).
 ---
 # Likeability
 
@@ -18,10 +18,16 @@ appeal (`attractiveness`), achieved task outcomes (`usability`), and acquired ab
 - Route a judgment about a screenshot's appearance alone to `attractiveness`.
 - Route a completion defect to `usability`; retain any preference question here
   without treating sentiment as a substitute for the task result.
+- Route whether newcomers acquire ability through use to `learnability`; a
+  liked first session does not show that the skill was learned.
 
 ## Workflow
 
-1. Clarify: Read interaction code, existing feedback docs, complaint context,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is acceptance subjective response after use, static visual appeal, or achieved
+   task outcomes?", then Ask the user that question and, if the answer names a
+   sibling in Use when / Don't use when, hand off to that skill.
+   Read interaction code, existing feedback docs, complaint context,
    and task traces before inferring what users like or dislike.
    If feedback concerns only appearance without use, then route aesthetic
    evaluation separately rather than labeling it a post-interaction judgment.
@@ -38,18 +44,19 @@ appeal (`attractiveness`), achieved task outcomes (`usability`), and acquired ab
    Response trial: 5-point scale, low = negative, middle = neutral, high = positive.
    Follow-up: which moment shaped that response, and what would change it?
    Evidence: response, stated reason, actual task outcome, assistance, and exposure order.
-   Decision: present mixed responses and reasons; no universal positive cutoff assumed.
+   Decision: using post-task responses only, prefer a flow only if, within each named
+   audience, more respondents rate it above than below the original; report task
+   outcomes, distributions, reasons, and ties beside it; otherwise report no preference.
    Status: proposed subjective-response protocol, not a product-wide approval claim.
    ```
 
-   Ask at most three groups about audience/scenario; the complained-about moments
+   Ask at most three questions, one each on audience/scenario; the complained-about moments
    and permitted changes; and response criteria or comparison constraints.
    Continue to a reversible interaction proposal tied to the reported experience.
    If no measure exists, then propose the illustrative anchored response and
    confirm with the user/stakeholder before selecting a pass rule.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   State every assumption and proposed default to the user before building; stop for
+   the user's reply only when a decision goes beyond the smallest version.
 
 3. Design/Implement: Read [experience-response practices](./references/design-patterns.md)
    when changing disliked interactions or comparing preference evidence.
@@ -79,8 +86,8 @@ appeal (`attractiveness`), achieved task outcomes (`usability`), and acquired ab
   using `{order_and_exposure_protocol}`; report `{preference_distribution}` separately
   from `{observed_success_errors_and_assistance}`.
 
-Use the illustrative anchored question if there is no response measure and
-confirm with the user/stakeholder. Ask the user before turning preference into a release gate.
+Use the illustrative anchored question and per-audience decision rule if there is
+no response measure and confirm with the user/stakeholder. Ask the user before turning preference into a release gate.
 
 ## Rules of thumb
 
@@ -88,8 +95,9 @@ confirm with the user/stakeholder. Ask the user before turning preference into a
   required use can coexist with an explicitly disliked interaction.
 - Do preserve negative sentiment beside successful task evidence; changing a
   user's answer to agree with the outcome erases the property being evaluated.
-- Do ask about the experienced interaction before naming a proposed redesign;
-  soliciting approval of the author's solution contaminates the sentiment baseline.
+- Do compare sentiment only between flows whose participants met equivalent result
+  and error conditions; a flow that happened to fail less earns a better feeling
+  for its outcome, not for its interaction.
 - Don't blend screenshot preference into post-task sentiment; an attractive
   surface may leave the actual interaction disliked for entirely different reasons.
 - Do retain the moment and reason attached to a preference, not just its rating;
@@ -99,7 +107,8 @@ confirm with the user/stakeholder. Ask the user before turning preference into a
 
 Use post-interaction response collection, complaint-to-flow tracing, and comparable
 experience trials. Inspect actual exposure, task result, assistance, presentation
-order, and whether the question suggests an answer. Preserve neutral and missing
+order, and whether the question suggests an answer; ask about the experienced
+interaction before naming any proposed redesign. Preserve neutral and missing
 responses without scoring silence as approval. Separate self-reported feeling,
 visual judgment, observed behavior, and the author's proposed causal explanation.
 

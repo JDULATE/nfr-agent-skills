@@ -35,6 +35,23 @@ and obtain the scope decision rather than hiding that reader outside the source 
 | Verification | Retained parcel cases and export-consumer observations |
 | Coordination / waiting | Reporting owner's decision and elapsed wait kept distinct |
 
+## Illustrative effort comparison
+
+Illustrative units only; confirm with the user/stakeholder. Predicted versus
+rehearsed effort in agreed engineer-hours, with the bound proposed as 6:
+
+| Category | Predicted | Rehearsed | Why it changed |
+| --- | ---: | ---: | --- |
+| Investigation | 1 | 2 | export reader's label filter found late |
+| Implementation | 2 | 3 | reporting fix added |
+| Migration | 0 | 2 | old `ready` rows need a chosen meaning |
+| Verification | 1 | 2 | export-consumer checks added |
+| Total | 4 | 9 | exceeds the proposed 6 |
+
+The rehearsal fails the proposed bound, so report the overrun and its two causes,
+then Ask the user whether to accept the larger envelope or narrow the edit
+(for example, keep the stored value and translate it at the writer).
+
 Keep measured time in a stakeholder-agreed unit; these task entries are not invented
 hours or observations of a real team. A completed code edit with unresolved old-row
 semantics is not a demonstrated bounded modification. Return forecast errors,

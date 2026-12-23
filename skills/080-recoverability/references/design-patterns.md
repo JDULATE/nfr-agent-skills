@@ -40,5 +40,7 @@ Choose the recovered journey/state endpoint before optimizing restore commands.
 - Use when the procedure may be interrupted or exercise inputs are prewarmed.
 - Trade-off: resumable recovery needs progress/ownership handling; a warm exercise
   can be useful diagnostically but does not test cold bootstrap work it bypasses.
+- Sketch: persist the last applied replay position after each committed item and
+  resume from position + 1 under one recovery owner; never restart from the start.
 - Verify: inspect intermediate state, retry/resume effects, and all shortcuts;
   use an isolated target and disclose dependencies not actually removed by the exercise.

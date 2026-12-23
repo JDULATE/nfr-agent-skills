@@ -18,6 +18,24 @@ recipient context, which could materially affect the delegation decision.
 | Stakeholder reads evidence card | Decision support only | Draft-only permission remains in force |
 | Unattended publication attempted | Follow actual granted boundary/fallback | Card does not grant authority |
 
+## Filled corrected decision view
+
+Before: a green badge reading `Ready to publish automatically`.
+
+After (literal text of the proposed card):
+
+```text
+Draft generation: supported - 40 reviewed drafts from template weekly-ops, rev 12.
+Automatic publication: not supported - no evidence for unattended sends.
+Unknown: behavior when the recipient list changes between draft and send.
+Current permission: create drafts only. Publishing still needs your preview.
+Decision needed: grant unattended publication? Owner: report admin.
+```
+
+Decision probe: give the stakeholder this card and ask what the tool may do
+tonight without them. Expected answer: "make drafts, not send them". If they say
+it can publish, the card still hides a material limit, whatever they think of it.
+
 ## Proposed decision-review gate
 
 Illustrative example; confirm with the user/stakeholder:

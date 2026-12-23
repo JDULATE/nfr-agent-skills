@@ -27,9 +27,16 @@ fit (`affordability`), and environmental stewardship (`sustainability`).
 
 ## Workflow
 
-1. Clarify: Read product goals, recipient-use evidence, recurring work,
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Are we assessing continued value, whether a candidate can
+   initially be built, or a spending ceiling?", then Ask the user that question and,
+   if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read product goals, recipient-use evidence, recurring work,
    maintenance dependencies, ownership docs, and exit plans before specifying.
    Identify the continuation horizon and whose value decision is being made.
+   If the concern is energy, device life, or another environmental objective,
+   then hand off to `sustainability`.
    If the user only asks whether to keep it, then Ask the user what continued
    value, obligations, and decision authority should govern that choice.
 
@@ -38,11 +45,10 @@ fit (`affordability`), and environmental stewardship (`sustainability`).
    If no rule is supplied, then propose a labeled illustrative default:
    recommend continuation only when the selected value and upkeep conditions
    are supported, otherwise request a renewal decision; confirm with the user/stakeholder.
-   Ask at most three grouped questions on value/horizon, ongoing obligations,
-   and renewal or exit authority before proposing changes.
    State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   three questions (the Clarify routing question excluded) about value/horizon, ongoing
+   obligations, and renewal or exit authority, and stop for the user's reply only when a
+   decision goes beyond the smallest version.
 
 3. Design/Implement: Read [continuation decisions](./references/design-guide.md)
    when narrowing unvalued output scope or recording renewal evidence.

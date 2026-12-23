@@ -12,7 +12,9 @@ Treat adoption criteria as illustrative defaults; confirm with the user/stakehol
 | Candidate B | {kind: "started", task: "task-cedar"} |
 | Required concepts | event is task execution started; identity is task-cedar |
 | Selected vocabulary | {kind: "task_started", task_key: "task-cedar"} |
-| Selection reason | separate event meaning from task identity with explicit local field definitions |
+| Candidate A rejected | `job` collides with the scheduler's job-definition concept, per the collision rule |
+| Candidate B rejected | `started` does not name the subject type; `task` is not documented as an execution identity |
+| Selection reason | `task_started` names subject and event; `task_key` is documented as execution identity |
 | Decision authority | event-contract maintainer role; approval proposed |
 | Adoption scope | runner producer and scheduler producer |
 | Legacy consumer | board expects event_name=task.begin and job=task-cedar |

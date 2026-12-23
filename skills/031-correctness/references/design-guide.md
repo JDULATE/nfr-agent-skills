@@ -7,6 +7,7 @@ Obtain the rule before choosing a code change.
 | Equality takes the wrong branch under an inclusive rule | Align the comparison operator with that rule | May change an externally visible boundary result | Check below, equal, and above inputs against independent expectations |
 | An already-used token is accepted again | Add the contract's state precondition before applying the normal operation | Callers need a distinct refused outcome | Repeat the operation and inspect both response and protected state |
 | Response is correct but state transitions incorrectly | Place the required mutation on the accepted path and preserve refusal state | More explicit state/effect handling | Compare initial and final state for accepted and rejected cases |
+| Expiry check reads the wall clock directly | Inject the clock and compare at the contract's inclusive or exclusive expiry instant | Callers and tests must supply time explicitly | Check at expiry minus one unit, at expiry, and at expiry plus one unit |
 | Regression expectations repeat the current branching logic | Replace the circular oracle with a rule-derived decision table | Expected cases require separate maintenance and review | Introduce the known wrong predicate and confirm the case detects it |
 
 ## Fixture behavior sketch

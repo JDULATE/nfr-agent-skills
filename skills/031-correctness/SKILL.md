@@ -1,7 +1,7 @@
 ---
 name: correctness
 description: >-
-  Checks specified behavior when asked "fix this boundary case", "match the decision table", or "reject expired requests". Ask the user if contract failure vs reference error is unclear. Not for error against measured truth (see accuracy), missing required members (see completeness), or selected-rule audits (see conformance).
+  Checks behavior against its specification when asked "fix this boundary case", "match the decision table", or "reject expired requests". Not for error against measured truth (see accuracy), missing required members (see completeness), or selected-rule audits (see conformance).
 ---
 
 # Correctness
@@ -26,7 +26,12 @@ required-set omissions (`completeness`), and selected-rule checking (`conformanc
 
 ## Workflow
 
-1. Clarify: Read source, specifications, relevant tests, domain examples, and
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Is behavior wrong against its contract, is a measured value
+   inaccurate, or are required items missing?", then Ask the user that question and,
+   if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read source, specifications, relevant tests, domain examples, and
    callers before proposing expected behavior.
    Identify the authoritative input/output and state-transition rules.
    If sources conflict or expected behavior is missing, then Ask the user
@@ -37,11 +42,10 @@ required-set omissions (`completeness`), and selected-rule checking (`conformanc
    If the user provides no target, then propose a labeled illustrative default:
    every enumerated contract case matches its stated output and state effect;
    confirm with the user/stakeholder.
-   For a practical defect, ask at most three questions covering the authoritative
-   rule, relevant boundaries, and permitted side effects before implementing.
    State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   three questions, covering the authoritative rule, relevant boundaries, and
+   permitted side effects, and stop for the user's reply only when a decision goes
+   beyond the smallest version.
 
 3. Design/Implement: Read [behavior decisions](./references/design-guide.md)
    when fixing predicates, state guards, or result/effect ordering.
@@ -82,6 +86,8 @@ exists; confirm with the user/stakeholder before accepting the behavior contract
   a correct response with the wrong transition still violates the specified behavior.
 - Keep precondition failures distinct from valid-input results; returning a plausible
   normal value for a prohibited state can conceal the missing contract guard.
+- Resolve conflicting specification sources before writing expectations; a test
+  table encoding one of two disagreeing sources proves agreement only with that choice.
 
 ## Verification
 
@@ -89,8 +95,6 @@ Use specification-based examples, boundary tests, and state-transition review.
 Derive expected outcomes before running the changed implementation.
 Exercise accepted and refused states, equality boundaries, and repeated operations
 when their contract defines them. Compare unchanged neighboring behavior.
-For inclusive or exclusive bounds, test equality itself; nearby values cannot
-settle the boundary predicate.
 Keep original failure inputs and observable state in regression evidence.
 Use generated cases only with a justified oracle or stated invariant.
 Do not infer complete input coverage from branch execution counts.

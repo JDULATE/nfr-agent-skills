@@ -1,7 +1,7 @@
 ---
 name: formality
 description: >-
-  Defines precise notation when asked "define allowed transitions", "give states one meaning", or "specify missing values". Ask the user if notation precision vs explanation clarity is unclear. Not for proving the stated property (see provability) or choosing acceptance evidence (see verifiability).
+  Makes a specification's notation precise when asked "define allowed transitions", "give states one meaning", or "specify missing values". Ask the user: precise notation, a proof, or clearer wording? Not for proving the stated property (see provability), choosing acceptance evidence (see verifiability), or clearer wording (see comprehensibility).
 ---
 
 # Formality
@@ -24,7 +24,11 @@ how to establish a requirement (`verifiability`).
 
 ## Workflow
 
-1. Clarify: Read requirement text, schemas, enums, transition code, tests, and
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Do we need precise notation, a proof built from it, or a clearer explanation in
+   ordinary language?", then Ask the user that question and, if the answer names a
+   sibling in Use when / Don't use when, hand off to that skill.
+   Read requirement text, schemas, enums, transition code, tests, and
    existing notation conventions before introducing a new representation.
    Identify the precise disagreement and the decision it changes.
    If the problem is missing domain meaning rather than notation, then Ask the user

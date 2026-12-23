@@ -1,7 +1,7 @@
 ---
 name: replicability
 description: >-
-  Supports independent reconstruction when asked "rebuild this experiment elsewhere", "share the experiment setup", or "remove laptop-only assumptions". Ask the user if reconstruction vs ordinary reruns is unclear. Not for reruns in the original setup (see repeatability) or moving the product to another platform (see portability).
+  Supports independent reconstruction when asked "rebuild this experiment elsewhere", "share the experiment setup", or "remove laptop-only assumptions". Not for reruns in the original setup (see repeatability) or moving the product to another platform (see portability).
 ---
 
 # Replicability
@@ -24,7 +24,11 @@ needed for an independent attempt; distinguish reruns in the original setup
 
 ## Workflow
 
-1. Clarify: Read the procedure, setup code, input fixtures, configuration sources,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Must another executor reconstruct the experiment, must the same setup rerun it,
+   or must the product move platforms?", then Ask the user that question and, if the
+   answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Read the procedure, setup code, input fixtures, configuration sources,
    environment assumptions, and handoff docs before promising independent results.
    Identify the independent executor and what they can obtain without author access.
    If that executor or allowed environment difference is unknown, then Ask the user
@@ -81,10 +85,11 @@ and confirm with the user/stakeholder. Do not invent a universal replication suc
 
 - Do package semantic defaults as inputs; an author's shell setting must not
   silently determine how an independent executor interprets the fixture.
-- Do require a newly produced result from the reconstructed procedure; copying
-  the reference artifact establishes transfer, not an independent reconstruction.
+- Do have the independent executor obtain every input through the declared package
+  or an authorized source, and record each source; an input passed privately makes
+  the handoff insufficient even when the result matches.
 - Don't count a different host as independent if it still reads undeclared files
-  from the author's mounted workspace.
+  from the author's mounted workspace; such a run still depends on author-private state.
 - Do expose setup assistance as part of the attempt record; private author repairs
   cannot support a claim that the published handoff was sufficient unaided.
 

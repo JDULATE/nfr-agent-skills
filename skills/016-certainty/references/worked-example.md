@@ -16,7 +16,7 @@ No probability or real delivery guarantee is asserted.
 | Conflict rule | current delivered and not-delivered assertions conflict |
 | Labels | supported, unverified, conflicting, contradicted |
 | UI mapping | supported: supported delivery; unverified: delivery unverified; conflicting: delivery evidence conflicts; contradicted: delivery contradicted |
-| Allowed action | show status; do not trigger automated settlement |
+| Allowed action | supported: settlement may be triggered; all other states: show status only, no settlement |
 | Initial cached state | no cache entry |
 | Policy revision | claim-policy maple |
 | Owner | tracking feature maintainer role |
@@ -37,14 +37,14 @@ was in fact delivered or not delivered.
 Replace the unconditional default with explicit qualification.
 Each row starts with no cache entry and the same requested claim.
 
-| Evidence in current revision birch | Qualified output | UI text | Carried output state |
-| --- | --- | --- | --- |
-| [] | unverified | Delivery unverified | cedar/unverified/maple/birch |
-| [cedar, delivered, source receiver-ledger] | supported | Supported delivery | cedar/supported/maple/birch |
-| [cedar, dispatch, source receiver-ledger] | unverified | Delivery unverified | cedar/unverified/maple/birch |
-| [oak, delivered, source receiver-ledger] | unverified | Delivery unverified | cedar/unverified/maple/birch |
-| [cedar, not-delivered, source receiver-ledger] | contradicted | Delivery contradicted | cedar/contradicted/maple/birch |
-| [cedar, delivered] and [cedar, not-delivered], both receiver-ledger | conflicting | Delivery evidence conflicts | cedar/conflicting/maple/birch |
+| Evidence in current revision birch | Qualified output | UI text | Carried output state | Settlement calls |
+| --- | --- | --- | --- | --- |
+| [] | unverified | Delivery unverified | cedar/unverified/maple/birch | 0 |
+| [cedar, delivered, source receiver-ledger] | supported | Supported delivery | cedar/supported/maple/birch | 1 |
+| [cedar, dispatch, source receiver-ledger] | unverified | Delivery unverified | cedar/unverified/maple/birch | 0 |
+| [oak, delivered, source receiver-ledger] | unverified | Delivery unverified | cedar/unverified/maple/birch | 0 |
+| [cedar, not-delivered, source receiver-ledger] | contradicted | Delivery contradicted | cedar/contradicted/maple/birch | 0 |
+| [cedar, delivered] and [cedar, not-delivered], both receiver-ledger | conflicting | Delivery evidence conflicts | cedar/conflicting/maple/birch | 0 |
 
 For the conflict row both records have revision birch.
 Neither record is counted as a stronger vote because the assertion is repeated.
@@ -58,7 +58,8 @@ Under the illustrative refresh contract, mismatched evidence revision requires
 qualification again before display; confirm with the user/stakeholder.
 The old cache-only display says supported and fails that contract.
 The revised path returns cedar/unverified/maple/birch and displays
-`Delivery unverified`.
+`Delivery unverified`, with 0 settlement calls; the old path's stale supported
+label would have triggered settlement.
 
 ## Requirement example and limits
 

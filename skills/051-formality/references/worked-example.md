@@ -52,17 +52,24 @@ running + finish = completed, accepted
 any other state/event pair = same state, rejected
 ```
 
-Now read the complete case set:
+Now read the complete case set (4 states x 3 events = 12 pairs):
+
 | Initial state | Event | Next state | Event result |
 | --- | --- | --- | --- |
 | queued | claim | running | accepted |
 | queued | cancel | cancelled | accepted |
-| running | finish | completed | accepted |
-| cancelled | finish | cancelled | rejected |
-| completed | cancel | completed | rejected |
+| queued | finish | queued | rejected |
+| running | claim | running | rejected |
 | running | cancel | running | rejected |
+| running | finish | completed | accepted |
+| cancelled | claim | cancelled | rejected |
+| cancelled | cancel | cancelled | rejected |
+| cancelled | finish | cancelled | rejected |
+| completed | claim | completed | rejected |
+| completed | cancel | completed | rejected |
+| completed | finish | completed | rejected |
 
-The last row exposes another policy decision: running cancellation is not allowed
+The running + cancel row exposes another policy decision: running cancellation is not allowed
 by this proposed table. If the stakeholder intends it, change the table and its
 examples together instead of treating the missing row as implicit permission.
 

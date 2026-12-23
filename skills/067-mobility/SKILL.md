@@ -24,7 +24,11 @@ after relocation (`nomadicity`) and moving execution platforms (`portability`).
 
 ## Workflow
 
-1. Clarify: Read client task state, transport construction, routing/identity,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Must the task continue during movement, resume after a pause elsewhere, or run
+   on a different software platform?", then Ask the user that question and, if the
+   answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Read client task state, transport construction, routing/identity,
    acknowledgment handling, permissions, and existing movement behavior first.
    Identify the moving subject, logical activity, handoff conditions, and required continuity.
    If an interruption budget or allowed fallback is unknown, then Ask the user
@@ -83,6 +87,8 @@ and confirm with the user/stakeholder. Keep an unspecified time budget unaccepte
   keeping both paths connected does not authorize both to advance the task.
 - Do keep path reconnection inside the active task lifecycle when continuity is
   required; a successful suspend-and-reopen flow meets a different acceptance question.
+- Don't retire the old path until the replacement meets its declared readiness
+  condition; an early teardown turns a handover into an interruption.
 
 ## Verification
 

@@ -1,7 +1,7 @@
 ---
 name: comprehensibility
 description: >-
-  Clarifies intended meaning when asked "explain this error", "identify the actor", or "define this term". Before routing clarity complaints, Ask the user: misunderstood meaning, reading flow, or missing topics? Not for reading flow (see readability), the whole system model (see understandability), or in-context state cues (see self-descriptiveness).
+  Clarifies what a message means when asked "explain this error", "identify the actor", or "define this term". Ask the user: one explanation's meaning, reading flow, or the whole-system model? Not for reading flow (see readability), the whole system model (see understandability), or in-context state cues (see self-descriptiveness).
 ---
 # Comprehensibility
 
@@ -18,11 +18,17 @@ model (`understandability`), and in-context state cues (`self-descriptiveness`).
   explanation even though they can recognize and read its words.
 - Route unnecessary repetition to `conciseness` and absent topic coverage to
   `comprehensiveness`; more or fewer words alone cannot establish correct interpretation.
+- Route reading effort, naming or ordering to `readability` and a whole-system
+  causal model to `understandability`; this skill accepts one explanation's meaning.
 - Route a visual symbol-recognition problem to `legibility`.
 
 ## Workflow
 
-1. Clarify: Read the relevant code, contracts, policy docs, glossary, and surrounding
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is the problem this explanation's meaning, reading structure, or a whole-system
+   mental model?", then Ask the user that question and, if the answer names a
+   sibling in Use when / Don't use when, hand off to that skill.
+   Read the relevant code, contracts, policy docs, glossary, and surrounding
    explanation before deciding what the artifact should mean.
    If sources disagree on behavior or obligation, then Ask the user which meaning
    is authoritative; do not fix that conflict by inventing a confident explanation.
@@ -42,14 +48,14 @@ model (`understandability`), and in-context state cues (`self-descriptiveness`).
    Open items: authoritative meaning, reader prerequisites, accepted questions and owner.
    ```
 
-   Ask at most three groups: audience and misunderstanding; source meaning and
-   retained obligations; and allowed context or proposed trial needing revision.
+   Ask at most three questions, one per group: audience and misunderstanding; source
+   meaning and retained obligations; and allowed context or proposed trial needing
+   revision.
    Proceed to a scoped explanation alternative while disputed meaning stays open.
    If no acceptance bound exists, then offer the illustrative question-bound above
    and confirm with the user/stakeholder before treating it as an agreed reader criterion.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   State every assumption and proposed default to the user before building; stop for
+   the user's reply only when a decision goes beyond the smallest version.
 
 3. Design/Implement: Read [interpretation patterns](./references/design-patterns.md)
    when resolving ambiguous actors, domain concepts, or implied permissions.

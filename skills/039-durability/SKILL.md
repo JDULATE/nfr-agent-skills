@@ -22,7 +22,11 @@ and reconstructing usable service after loss or interruption (`recoverability`).
 
 ## Workflow
 
-1. Clarify: Read acknowledgement-producing code, write/flush/replication paths,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is the promise acknowledged-state preservation, all-or-none visibility, or
+   reconstruction of usable service?", then Ask the user that question and, if the
+   answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Read acknowledgement-producing code, write/flush/replication paths,
    storage config, state-version docs, and loss incidents before choosing a promise.
    If acknowledgement means only queued or accepted work, then distinguish it
    from the user's claimed durable commit and Ask the user which promise is required.
@@ -36,21 +40,21 @@ and reconstructing usable service after loss or interruption (`recoverability`).
    Unit: acknowledged change plus identity/version and its defined business contents.
    Promise: existing documented completion acknowledgement; actual persistence point unverified.
    Trial event: process restart after observed acknowledgement, with storage assumptions explicit.
-   Trial gate: 0 missing acknowledged versions in the agreed event/retrieval checks.
+   Trial gate: 0 missing acknowledged versions in the agreed event/retrieval checks,
+   with normal writes still acknowledged within their agreed response path.
    Supersession: approved later change is distinguished from lost earlier persistence.
    Read evidence: post-event authoritative retrieval; bypass unverified warm-process evidence.
    Limits: no device/site-loss claim inferred from a process-restart exercise.
    Status: proposed event-scoped preservation contract, not a property of a storage label.
    ```
 
-   Ask at most three groups about acknowledgement/content; subsequent events
-   and persistence assumptions; and supersession, loss and retrieval requirements.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about acknowledgement/content; subsequent events and persistence
+   assumptions; and supersession, loss and retrieval requirements), and stop for the
+   user's reply only when a decision goes beyond the smallest version.
    Continue to a persistence-path design while the actual promise remains proposed.
    If no loss criterion exists, then offer the illustrative missing-version gate
    and confirm with the user/stakeholder before adopting the event scope.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [acknowledged-state practices](./references/design-patterns.md)
    when aligning the response, persistence boundary, and post-event retrieval.

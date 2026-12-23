@@ -1,7 +1,7 @@
 ---
 name: modifiability
 description: >-
-  Bounds one code change and its ripple effects when tickets say "how much code will this edit touch", "changing this rule breaks other modules", or "estimate the work for this code change". Not for recurring upkeep (see maintainability), request progress (see changeability), or successive changes (see evolvability).
+  Bounds the effort and impact of one code change and its ripple effects when tickets say "how much code will this edit touch", "changing this rule breaks other modules", or "estimate the work for this code change". Not for recurring upkeep (see maintainability), request progress (see changeability), or successive changes (see evolvability).
 ---
 # Modifiability
 
@@ -20,10 +20,16 @@ distinguish continuing maintenance (`maintainability`), request progress
 - Route new core capability admission to `extendability`; this skill can separately
   bound its implementation impact. Route an existing-result refinement surface
   to `enhanceability` where that capability's improvement is the acceptance question.
+- Route a change's progress from request through approval, delivery, and adoption to
+  `changeability`; bounded code impact does not show the change was adopted.
 
 ## Workflow
 
-1. Clarify: Inspect target code, dependencies, ownership docs, contract tests,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is success bounded impact of one implementation change, continuing maintenance,
+   or request-to-adoption progress?", then Ask the user that question and, if the
+   answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Inspect target code, dependencies, ownership docs, contract tests,
    generated outputs, and past related diffs before bounding an edit.
    If no particular edit is known, then Ask the user for a representative change
    instead of inferring universal ease of modification from a small module count.
@@ -43,14 +49,13 @@ distinguish continuing maintenance (`maintainability`), request progress
    Open decisions: counted units, scope/effort bound, exceptions, estimate confidence.
    ```
 
-   Ask up to three questions: which edit and retained meanings; which surface or
-   effort limit matters; and which consumer/migration obligations exist.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (covering which edit and retained meanings; which surface or effort
+   limit matters; and which consumer/migration obligations exist), and stop for the
+   user's reply only when a decision goes beyond the smallest version.
    Proceed to an impact map with forecasts separate from measured work.
    If no bound is supplied, then offer the labeled component example and confirm
    with the user/stakeholder; obtain a separate time bound when effort is the goal.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [impact patterns](./references/design-patterns.md) when
    tracing semantic fan-out, choosing an edit seam, or accounting for work.

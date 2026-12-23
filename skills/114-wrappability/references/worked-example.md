@@ -59,8 +59,9 @@ The effect and call-count checks reject that wrapper.
 With initial pen=1, request pen/2/sync produces native insufficient without mutation.
 The declared mapping returns {state:rejected, reason:insufficient-stock};
 stock stays {pen:1}, trace=[reserve(pen,2)].
-An implementation must add this native variant to the mapping rather than let
-a generic fallback imply success.
+The sketch's explicit insufficient branch is required; without it the result
+falls to unresolved/unknown-native-outcome, which is not success but loses the
+rejection reason.
 
 ## Limits
 

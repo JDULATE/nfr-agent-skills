@@ -30,6 +30,16 @@ Expected domain amount is 12 items from the supplied pack definition.
 The fixture proves a semantic mismatch and shows the mapper dropping the unit;
 it does not claim a real service has this defect.
 
+Second failing case, with the queueing receiver and a unit-correct mapper:
+```text
+receiver response: accepted
+receiver queue: [order-elm -> pen, 12 items]
+allocated state: pen=0
+old caller maps any non-error response to completed
+caller state: order-elm=completed   (while the queue still holds the request)
+```
+The caller claims an allocation that does not exist; the remediation shows pending.
+
 ## Remediation and carried state
 
 Add the unit-aware conversion and preserve distinct response states.

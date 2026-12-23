@@ -22,7 +22,11 @@ and accommodating changed operating conditions (`adaptability`).
 
 ## Workflow
 
-1. Clarify: Read delivery docs, backlog history, release code/configuration,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Are priorities changing, is one unchanged request stuck in delivery, or is a
+   code edit too costly?", then Ask the user that question and, if the answer names
+   a sibling in Use when / Don't use when, hand off to that skill.
+   Read delivery docs, backlog history, release code/configuration,
    acceptance gates, and decision records before specifying responsiveness.
    If no priority actually changed, then Ask the user whether the problem is an
    individual stuck request or implementation effort instead of reprioritization.
@@ -34,7 +38,10 @@ and accommodating changed operating conditions (`adaptability`).
    ```text
    Illustrative replanning record; confirm with the user/stakeholder:
    Trigger: recorded stakeholder decision changing ordered delivery priorities.
-   Example bound: accepted revised plan within 2 working days of that event.
+   Example bound: accepted revised plan within 2 working days of that event (a team
+   process target outside the agent's sole control; report it, do not claim it).
+   Repository record: interrupted patch saved on its own branch or commit, its last
+   test result, and a restart note naming the next step; urgent slice on a fresh branch.
    Clock: stakeholder working calendar; waits remain visible, not silently removed.
    Constraints: existing acceptance, release, and decision-authority gates.
    Consequences: paused commitments, preserved artifacts, owners, restart conditions.
@@ -42,17 +49,21 @@ and accommodating changed operating conditions (`adaptability`).
    Open decisions: calendar, timing, scope, displaced-work acceptance, owner approval.
    ```
 
-   Ask at most three question groups: changed priority; retained/displaced
-   commitments; and response endpoints, calendar, or defaults needing revision.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (covering changed priority; retained/displaced commitments; and
+   response endpoints, calendar, or defaults needing revision), and stop for the user's
+   reply only when a decision goes beyond the smallest version.
    Proceed to a reversible plan alternative without approving commitments yourself.
    If no target is supplied, then offer the illustrative planning bound above
    and confirm with the user/stakeholder; do not imply that it commits delivery time.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [response patterns](./references/design-patterns.md) when
    slicing an urgent outcome or preserving interrupted work.
+   In the checkout, first preserve the interrupted work: commit or branch the
+   in-progress patch with its failing or passing test state and a restart note,
+   then start the urgent slice from the agreed base so neither change absorbs the other.
+   If the interrupted patch cannot be saved cleanly, then Ask the user before
+   discarding or mixing any of it.
    If an urgent slice bypasses a retained gate, then revise its scope or obtain
    the owner's explicit constraint decision rather than calling the omission agility.
    If the new order blocks another commitment, then expose its displaced result,
@@ -62,6 +73,8 @@ and accommodating changed operating conditions (`adaptability`).
 
 4. Verify: Replay a priority event through plan revision and a scoped delivery
    rehearsal; compare commitments and gate evidence before and after the event.
+   Check out the saved interrupted patch and confirm its recorded test state and
+   restart note reproduce, so the displaced work can actually resume.
    If only backlog ordering changed, then leave delivery responsiveness unverified
    until the new slice crosses its accepted outcome boundary.
 

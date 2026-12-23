@@ -1,7 +1,7 @@
 ---
 name: auditability
 description: >-
-  Prepares review evidence when asked "reconstruct this approval", "explain audit gaps", or "export review records". Ask the user if review evidence vs actor identity is unclear. Not for actor identity (see accountability), artifact links (see traceability), or checking selected rules (see conformance).
+  Prepares evidence an independent reviewer can examine when asked "reconstruct this approval", "explain audit gaps", or "export review records". Ask the user if review evidence vs actor identity is unclear. Not for actor identity (see accountability), artifact links (see traceability), or checking selected rules (see conformance).
 ---
 # Auditability
 
@@ -22,7 +22,11 @@ artifact history (`traceability`), and satisfying selected rules (`conformance`)
 
 ## Workflow
 
-1. Clarify: Read evidence-producing code, retention/access/query docs, control
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Does the problem concern independent examination, actor attribution, or
+   navigating artifact relationships?", then Ask the user that question and, if the
+   answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Read evidence-producing code, retention/access/query docs, control
    records, and actual reviewer questions before prescribing more logs.
    If the examination question or reviewer's permitted view is unknown, then
    Ask the user; do not infer audit sufficiency from the existence of an event store.
@@ -36,19 +40,20 @@ artifact history (`traceability`), and satisfying selected rules (`conformance`)
    Question: named action/control claim over an explicitly bounded review scope.
    Reviewer: independent permitted role, using the approved evidence view and retrieval route.
    Evidence: source/revision, actor/action/result where needed, exceptions, and known gaps.
-   Trial gate: 0 unsupported affirmative conclusions in the agreed examination fixtures.
+   Trial gate: 0 unsupported affirmative conclusions in the agreed examination fixtures,
+   and each answerable fixture question reconstructed from the approved evidence view;
+   an unanswerable question passes only with its named evidence gap.
    Retention/access: stakeholder-approved policy; missing durations or authority remain open.
    Method: reviewer reconstructs the answer without private author explanations.
    Status: proposed examination contract, not a legal audit or compliance verdict.
    ```
 
-   Ask at most three groups about question/reviewer; evidence scope, provenance
-   and gaps; and retention, access or answer criteria. Continue to a retrieval/evidence design.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about question/reviewer; evidence scope, provenance and gaps; and
+   retention, access or answer criteria), and stop for the user's reply only when a
+   decision goes beyond the smallest version. Continue to a retrieval/evidence design.
    If no criterion exists, then propose the illustrative unsupported-conclusion
    gate and confirm with the user/stakeholder before accepting the fixture scope.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [examination practices](./references/design-patterns.md)
    when retaining evidence, exposing retrieval, or distinguishing absent records.

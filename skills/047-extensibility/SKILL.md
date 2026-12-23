@@ -1,7 +1,7 @@
 ---
 name: extensibility
 description: >-
-  Checks hooks when asked "plugins without core edits", "customer report plugins", or "register another provider". Ask the user whether core edits are allowed if unstated; inspect the hook before accepting. Not for building or widening the hook (see extendability) or composing component contracts (see composability).
+  Adds extensions through an existing host contract (admission, activation, cleanup) when asked "plugins without core edits", "customer report plugins", or "register another provider". Ask the user whether core edits are allowed. Not for building or widening the hook (see extendability) or composing component contracts (see composability).
 ---
 # Extensibility
 
@@ -20,10 +20,18 @@ through core edits (`extendability`) and general assembly (`composability`).
   that work only after editing the host for each new case.
 - Route a missing hook or required core protocol change to `extendability`.
 - Route the long-term sequence of extension-contract migrations to `evolvability`.
+- Route stakeholder-authored behavior or presentation beyond standard settings to
+  `customizability`; there the question is what stakeholders may introduce, not hook
+  adequacy.
 
 ## Workflow
 
-1. Clarify: Read the host code, hook documentation, registration configuration,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is an adequate extension contract already present, must it be built, or is
+   stakeholder-authored behavior the real concern?", then Ask the user that question
+   and, if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read the host code, hook documentation, registration configuration,
    existing extensions, and contract tests before proposing another implementation.
    Identify which contract actually predates the requested addition and who owns it.
    If no usable contract exists for the new behavior, then Ask the user about a
@@ -44,14 +52,13 @@ through core edits (`extendability`) and general assembly (`composability`).
    Open decisions: unsupported contract features, trust model, revisions, and contract owner.
    ```
 
-   Keep questions to three groups: which existing contract fits the new behavior;
-   what the extension may access or return; and what registration, lifecycle, or
-   compatibility limits apply. Proceed to an adapter design against inspected contracts.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (covering which existing contract fits the new behavior; what the
+   extension may access or return; and what registration, lifecycle, or compatibility
+   limits apply), and stop for the user's reply only when a decision goes beyond the
+   smallest version. Proceed to an adapter design against inspected contracts.
    If the source-edit bound was not given, then propose the illustrative bound
    above and confirm with the user/stakeholder before using it as acceptance evidence.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [extension-contract patterns](./references/design-patterns.md)
    when selecting registration, contract adapters, dispatch, and lifecycle boundaries.

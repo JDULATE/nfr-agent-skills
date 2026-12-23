@@ -42,10 +42,16 @@ Make the control reader apply an absolute intake state before publishing feedbac
 | command-pause | order 7, paused | paused | job-active continues; job-next unclaimed |
 | duplicate command-pause | order 7, paused | paused | no new claim |
 | active job finishes | order 7, paused | paused | active empty; job-next still queued |
-| command-resume | order 8, running | running | job-next may now be claimed |
+| command-resume | order 8, running | running | job-next unclaimed until the next claim |
+| job-next claimed | order 8, running | running | job-next active |
 
 Worker-birch remains running and receives no command in this sequence.
 The same command reader remains reachable during pause.
+
+## Authorization probe
+
+Operator-elm sends command-pause to worker-birch. The result is denied, birch
+intake stays running, and the denial is kept in the command ledger.
 
 ## Supersession failure probe
 
@@ -56,7 +62,9 @@ Without the ordering fence, the delayed command could undo the newer intent.
 ## Missing-feedback probe
 
 Accept command-pause but suppress its applied feedback.
-The operator-facing result is unconfirmed, even if inspection later finds intake paused.
+The command result stays unconfirmed until applied feedback arrives, or until a
+worker-state inspection reports intake paused for incarnation moss with applied
+order 7 or later. A receipt alone never confirms it.
 Do not infer the outcome from receipt or automatically issue a reversing toggle.
 
 ## Requirement example and limits

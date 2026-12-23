@@ -65,6 +65,17 @@ With observed=[cedar, maple] and traversal interrupted before the final page,
 missing={oak}; traversal status remains incomplete.
 Do not relabel oak as excluded after the run.
 
+## Conditional member
+
+Use a separate run with membership predicate "rows in inventory amber, plus
+archived rows when include_archived=true", include_archived=true, and an added
+archived source row elm. The export filter drops archived rows.
+
+The faulty expected list is built after the export filter, so it is
+{cedar, maple, oak}, matches the output, and reports missing={}.
+The corrected expected list, derived from the condition table independently of
+the export, is {cedar, maple, oak, elm} and reports missing={elm}.
+
 ## Requirement example and limits
 
 For inventory amber, every required identity shall appear at the export boundary;

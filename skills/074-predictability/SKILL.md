@@ -1,7 +1,7 @@
 ---
 name: predictability
 description: >-
-  Bounds variation when asked "limit timing spread", "compare matched runs", or "bound pauses". Ask the user: spread across runs or an absolute deadline? Not for an absolute tail-latency limit (see performance-efficiency-time-or-space-bounds), control flapping (see stability), or product options (see variability).
+  Bounds run-to-run variation in timing or results when asked "limit timing spread", "compare matched runs", or "bound pauses". Ask the user: spread across runs or an absolute deadline? Not for an absolute tail-latency limit (see performance-efficiency-time-or-space-bounds), control flapping (see stability), or product options (see variability).
 ---
 # Predictability
 
@@ -22,7 +22,11 @@ control drift/oscillation (`stability`) and product-family options (`variability
 
 ## Workflow
 
-1. Clarify: Read execution and queue code, timing/measurement docs, warm-state
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Do you want a spread/outlier rule, an absolute tail deadline, or control
+   drift/oscillation behavior?", then Ask the user that question and, if the answer
+   names a sibling in Use when / Don't use when, hand off to that skill.
+   Read execution and queue code, timing/measurement docs, warm-state
    behavior and raw outcome traces before attributing variation to a cause.
    If observations mix different inputs or conditions, then separate relevant
    groups with the user instead of calling their combined spread unexplained jitter.
@@ -42,14 +46,13 @@ control drift/oscillation (`stability`) and product-family options (`variability
    Evidence: per-group outcomes, extremes, coverage and proposed causes, not a smooth average alone.
    ```
 
-   Ask at most three groups about variable and surprising behavior; condition
-   groups/window/missing outcomes; and range, absolute constraints or acceptance.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about variable and surprising behavior; condition
+   groups/window/missing outcomes; and range, absolute constraints or acceptance), and
+   stop for the user's reply only when a decision goes beyond the smallest version.
    Continue to a scoped variation analysis with unconfirmed groups/bounds visible.
    If no target exists, then offer the illustrative observed-range trial and
    confirm with the user/stakeholder before treating its sample set as sufficient.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [variation practices](./references/design-patterns.md)
    when reducing variable work or separating warm, queued and competing conditions.

@@ -20,7 +20,7 @@ confirm with the user/stakeholder before accepting the schema or that bound.
 | Request overlay | Expected resolved result / response |
 | --- | --- |
 | No keys | `direct,false`, both values from team |
-| `review_required=false` | `direct,false`; explicit false is not absence |
+| `review_required=false` | `direct,false`; same as absence here, see second fixture |
 | `route=guided` only | Reject `guided,false`; no silent repair to review=true |
 | `route=guided, review_required=true` | `guided,true`, both values from request |
 | `route=null` | Reject invalid route domain, not default guided |
@@ -30,6 +30,14 @@ Feed resolved valid pairs through the route consumer. Check guided selects its
 review path and direct does not request review under these invented meanings.
 A UI showing the request value while a downstream reader still uses defaults is
 an accepted-but-unused choice, not successful configurability.
+
+Second fixture: the team layer supplies only `{"route":"guided"}`, so review
+inherits `true` from defaults. This is where explicit false and absence diverge.
+
+| Resolver | Request `review_required=false` result |
+| --- | --- |
+| Before (truthiness merge treats false as absent) | `guided,true`; review source wrongly `defaults` |
+| After (supplied-aware merge) | Reject `guided,false`; key `review_required`, source `request` |
 
 Carry the supplied/absent distinction and winning-source record through resolution;
 do not use a truthiness merge that replaces false with true. This fixture tests

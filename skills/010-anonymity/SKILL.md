@@ -1,7 +1,7 @@
 ---
 name: anonymity
 description: >-
-  Tests identity linkage when asked "check fake IDs", "test identity joins", or "compare releases". Ask the user which observer and linking data apply before routing identification concerns. Not for data purpose/lifecycle (see privacy), recipient permissions (see confidentiality), or actor attribution (see accountability).
+  Tests whether shared data can be linked back to a person when asked "can these pseudonyms be re-identified", "test identity joins", or "compare releases". Ask the user which observer and linking data apply. Not for data purpose/lifecycle (see privacy), recipient permissions (see confidentiality), or actor attribution (see accountability).
 ---
 # Anonymity
 
@@ -22,7 +22,11 @@ approved personal-data handling (`privacy`), recipient disclosure permission
 
 ## Workflow
 
-1. Clarify: Read release/serializer code, join keys, mapping stores, capture paths,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is the goal observer-specific identity/linkage resistance, permitted disclosure,
+   or approved personal-data handling?", then Ask the user that question and, if the
+   answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Read release/serializer code, join keys, mapping stores, capture paths,
    repeated-release docs, and recipient context before choosing transformations.
    If the observer's auxiliary knowledge or desired unlinkability is unknown,
    then Ask the user; do not turn missing names into an anonymity guarantee.
@@ -36,21 +40,22 @@ approved personal-data handling (`privacy`), recipient disclosure permission
    Scope: named release and intended recipient observer, not every possible observer.
    Inputs: direct fields, stable tokens, context/timing, joins, mapping access, and prior releases.
    Goal: prevent the confirmed subject-identity or cross-context linkage in that model.
-   Trial gate: 0 successful named-identity links in the agreed synthetic linkage fixtures.
+   Trial gate: 0 successful links for each confirmed goal in the agreed synthetic
+   fixtures: named-identity recovery, and cross-context joins of an unnamed profile;
+   the release must still deliver the confirmed utility output below.
    Utility: stakeholder-confirmed output use; removing all content is not assumed acceptable.
    Copies: recipient-visible errors, URLs, logs, exports, and follow-up releases in scope.
    Evidence: attempted joins/inferences, remaining clues, transformation, and model exclusions.
    Limits: a fixture result is not proof of universal anonymity or legal status.
    ```
 
-   Ask at most three groups about observer/subjects and linkage goal; auxiliary
-   data, copies and repeated releases; and utility, transformation or acceptance limits.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about observer/subjects and linkage goal; auxiliary data, copies and
+   repeated releases; and utility, transformation or acceptance limits), and stop for
+   the user's reply only when a decision goes beyond the smallest version.
    Continue to a scoped release design while unknown observer capabilities remain explicit.
    If no target exists, then propose the illustrative linkage-fixture gate and
    confirm with the user/stakeholder before adopting its attack/model scope.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [observer-and-linkage practices](./references/design-patterns.md)
    when choosing field removal, scoped identifiers, grouping, or release restrictions.

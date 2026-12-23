@@ -1,7 +1,7 @@
 ---
 name: affordability
 description: >-
-  Checks budget fit when asked "price this workload", "cap running costs", or "include setup costs". Before routing cost concerns, Ask the user: spending ceiling, delivery constraints, or continued value? Not for delivery under all constraints (see feasibility) or continued value (see viability).
+  Checks whether a workload fits a cost budget when asked "price this workload", "cap running costs", or "include setup costs". For cost concerns, Ask the user: spending ceiling, delivery constraints, or continued value? Not for delivery under all constraints (see feasibility) or continued value (see viability).
 ---
 
 # Affordability
@@ -28,7 +28,12 @@ and continued stakeholder value (`viability`).
 
 ## Workflow
 
-1. Clarify: Read workload code, deployment/configuration, cost records, ownership
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Is the decision about a spending limit, whether a design can be
+   built, or whether it remains worth running?", then Ask the user that question
+   and, if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read workload code, deployment/configuration, cost records, ownership
    docs, and any supplied rate model before specifying a budget requirement.
    Identify which actions generate each charge.
    If a rate, period, currency, or cost owner is missing, then Ask the user;
@@ -39,11 +44,10 @@ and continued stakeholder value (`viability`).
    If the user supplies no cap, then propose a labeled illustrative default:
    compare candidate totals without assigning an affordability pass until the
    budget owner confirms the boundary and cap; confirm with the user/stakeholder.
-   Ask at most three grouped questions on the cost boundary, workload/rates,
-   and required behavior before proposing an engineering change.
    State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   three questions (the Clarify routing question excluded) about the cost boundary,
+   workload/rates, and required behavior, and stop for the user's reply only when a
+   decision goes beyond the smallest version.
 
 3. Design/Implement: Read [cost-fit decisions](./references/design-guide.md)
    when evaluating batching, retention scope, or cost admission.

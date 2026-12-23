@@ -1,7 +1,7 @@
 ---
 name: replaceability
 description: >-
-  Substitutes components while preserving caller contracts when asked "retire this backend", "keep callers unchanged", or "migrate its saved state". For bare swaps, Ask the user: substitute the implementation, wrap the retained one, or coexist? Not for coexistence alone (see compatibility).
+  Substitutes components while preserving caller contracts when asked "retire this backend", "keep callers unchanged", or "migrate its saved state". Not for coexistence alone (see compatibility) or adding an adapter around a retained implementation (see wrappability).
 ---
 
 # Replaceability
@@ -25,7 +25,11 @@ around an implementation that remains in use (`wrappability`).
 
 ## Workflow
 
-1. Clarify: Inspect caller interfaces, adapters, stored-state formats, error
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Will the old implementation be replaced, run alongside another, or remain behind
+   a new wrapper?", then Ask the user that question and, if the answer names a
+   sibling in Use when / Don't use when, hand off to that skill.
+   Inspect caller interfaces, adapters, stored-state formats, error
    handling, dependency configuration, and cutover docs before specifying.
    Enumerate obligations callers rely on, including negative outcomes.
    If "swap provider" lacks a retirement boundary, then Ask the user what must
@@ -36,11 +40,10 @@ around an implementation that remains in use (`wrappability`).
    If no acceptance target exists, then propose a labeled illustrative default:
    unchanged caller contracts and named old-state reads after old dependency
    removal; confirm with the user/stakeholder.
-   Ask at most three grouped questions covering obligations, state/migration,
-   and cutover permissions before beginning reversible adapter work.
    State every assumption and proposed default to the user before building; ask at most
    three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   smallest version. Cover obligations, state/migration, and cutover
+   permissions in those questions before beginning reversible adapter work.
 
 3. Design/Implement: Read [substitution decisions](./references/design-guide.md)
    when choosing contract adapters, state conversion, or a cutover gate.

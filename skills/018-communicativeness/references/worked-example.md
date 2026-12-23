@@ -8,6 +8,23 @@ User `user-slate` requests export `export-amber`. The accepted event means queue
 only a committed ready result means the export is downloadable. Task history is
 an assumed candidate feature, not an existing repository capability.
 
+### Before: original failing trace (fictional)
+
+| Input/event | Message output | Screen shown to user-slate |
+| --- | --- | --- |
+| Request accepted | Toast "Export requested; preparing result" | Preparing result |
+| User leaves screen | None | Not viewing |
+| Ready result committed | Transient toast "Export ready", expired unseen | Not viewing |
+| Old progress arrives | Progress handler rewrites latest message | Preparing result |
+| User returns | No history; latest message only | Preparing result |
+
+Observed failed requirement: the returning user is told the export is still
+preparing although it completed, and has no route to the result. The fixture
+shows the overwrite and the missing retrieval point; it does not establish why
+the old progress was queued late.
+
+### After: candidate trace
+
 | Input/event | Message output | Carried task state |
 | --- | --- | --- |
 | Request accepted | Export requested; preparing result | export-amber pending |

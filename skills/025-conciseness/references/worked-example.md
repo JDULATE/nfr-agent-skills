@@ -14,9 +14,10 @@ becomes mandatory once they are checked. Keep those implications out of the rewr
 
 Illustrative target only: 10% fewer whitespace-separated words;
 confirm with the user/stakeholder before adopting that target or this source meaning.
-The illustrative counts are 36 before and 18 after, removing 18 words;
-confirm with the user/stakeholder. These are literal-text counts, not measured
-reading improvement or a universal requirement for shorter explanations.
+Whitespace-separated counts are 36 before and 18 after (50% fewer); this meets
+the illustrative 10% target, which still needs confirmation with the
+user/stakeholder. These literal-text counts are not measured reading improvement
+or a universal requirement for shorter explanations.
 
 | Retained proposition | Candidate location / boundary check |
 | --- | --- |

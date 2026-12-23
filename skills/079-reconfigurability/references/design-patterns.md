@@ -16,32 +16,22 @@ not label that owner's work applied until the owner actually adopts it.
 Use existing components; offer any added authentication, persistence, server,
 or response headers separately and obtain the user's yes unless already authorized.
 
-## Admission boundary and retained owners
+## Transition decisions
 
-- **Use when:** New work can enter during a drain or transfer. Name when the old
-  arrangement stops accepting it and which owner records the target admission.
-- **Trade-off:** Pausing admission can delay work; continuing it needs a declared
-  route that prevents accepted tasks from falling between arrangements.
-- **How to verify:** Submit work before, during, and after cutover and reconcile
-  its arrangement identity, accepted owner, and required completed outcome.
+| Observed evidence | Intervention | Trade-off | How to verify |
+| --- | --- | --- | --- |
+| New work can enter during a drain or transfer | Name when the old arrangement stops accepting work and which owner records target admission | Pausing admission delays work; continuing needs a declared route so accepted tasks cannot fall between arrangements | Submit work before, during, and after cutover; reconcile arrangement identity, owner, and completed outcome |
+| Application can stop after ownership begins changing | Keep old in-flight and target-accepted work in separate resumable stage records (sketch below) | Checkpoints depend on real storage/acknowledgement semantics; a persisted target file does not show the receiver accepted the work | Interrupt after transfer begins, resume from retained records, and detect missing owners or repeated effects |
+| Target processing writes state the old arrangement may not read | Compare actual new writes with the old reader before choosing rollback; otherwise design forward recovery | Forward recovery keeps the changed arrangement longer; reversal may need state conversion and more disruption | Rehearse from a partly processed target task, check old/new reader meanings, and record any unsupported reversal |
 
-## Partial-application checkpoint
+Per-task checkpoint record sketch (field names illustrative; map to real storage):
 
-- **Use when:** Application can stop after ownership begins changing. Retain old
-  in-flight work and target-accepted work separately with a resumable stage record.
-- **Trade-off:** Checkpoints depend on real storage/acknowledgement semantics;
-  persisting a target file alone may not establish the receiver accepted the work.
-- **How to verify:** Interrupt after transfer begins, resume from retained records,
-  and detect missing owners or repeated effects under the accepted policy.
-
-## State-compatible reversal or forward recovery
-
-- **Use when:** Target processing writes state that an old arrangement may not
-  understand. Compare actual new writes with the old reader before selecting rollback.
-- **Trade-off:** Forward recovery can retain a changed arrangement longer; reversal
-  may need state conversion and more disruption than a configuration-file restore.
-- **How to verify:** Rehearse the chosen action from a partly processed target task,
-  check old/new reader meanings, and retain the unsupported reversal case explicitly.
+```text
+checkpoint { id, arrangement, owner, step, ack }
+transfer(task):  task.owner = old, task.step = "transferring"   # old keeps it
+on target ack:   task.owner = target, task.arrangement = target, task.ack = true
+reconcile():     every accepted id has exactly one owner at each checkpoint
+```
 
 An illustrative rehearsal bound is 0 unexplained lost accepted identities;
 confirm with the user/stakeholder. Choose interruption and duplicate-effect rules

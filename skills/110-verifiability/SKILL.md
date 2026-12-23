@@ -1,7 +1,7 @@
 ---
 name: verifiability
 description: >-
-  Designs acceptance methods when asked "replace an impossible check", "choose claim evidence", or "define a pass rule". Ask the user: feasible check, test controls, proof, or existing-result review? Not for adding test seams (see testability), defining units (see measurability), or constructing proofs (see provability).
+  Designs feasible ways to check that a requirement is met when asked "replace an impossible check", "choose claim evidence", or "define a pass rule". Ask the user: acceptance evidence, test seams, or a proof? Not for adding test seams (see testability), defining units (see measurability), or constructing proofs (see provability).
 ---
 
 # Verifiability
@@ -25,7 +25,11 @@ designing that acceptance route.
 
 ## Workflow
 
-1. Clarify: Read the requirement source, related code and interfaces, existing
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Do we need an acceptance evidence method, test-control seams, or a proof for all
+   modeled cases?", then Ask the user that question and, if the answer names a
+   sibling in Use when / Don't use when, hand off to that skill.
+   Read the requirement source, related code and interfaces, existing
    tests, evidence stores, and environment docs before inventing acceptance checks.
    Identify the claimed behavior, conditions, owner, and actual decision needed.
    If "prove it works" lacks a requirement boundary, then Ask the user whether
@@ -36,7 +40,9 @@ designing that acceptance route.
    If numeric targets are absent, then propose labeled illustrative defaults:
    use the requested behavior's explicit success/refusal predicates, select
    feasible evidence for those predicates, and leave an unstated deadline open;
-   confirm with the user/stakeholder.
+   for example, pass when {consequence_artifact} shows {required_effect}, fail when
+   it shows {forbidden_effect}, inconclusive when the artifact is absent; confirm
+   with the user/stakeholder.
    Never turn the absence of a deadline into permission for arbitrary completion.
    State every assumption and proposed default to the user before building; ask at most
    three questions, and stop for the user's reply only when a decision goes beyond the
@@ -88,6 +94,9 @@ that changes the required outcome; do not replace it with a guessed number.
   preparing a method must not close the product's acceptance decision.
 - Do keep an unavailable acceptance input as a feasibility gap; replacing a required
   consequence with an easier proxy changes the requirement's evidence contract.
+- Do give the acceptance rule three outcomes, pass, fail and inconclusive, and bind
+  inconclusive to named missing artifacts; a two-valued gate turns absent evidence
+  into a pass or a false failure.
 
 ## Verification
 

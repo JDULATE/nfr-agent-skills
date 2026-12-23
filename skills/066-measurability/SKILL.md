@@ -1,7 +1,7 @@
 ---
 name: measurability
 description: >-
-  Defines a measure when asked "define queue-delay units", "choose counting boundaries", or "check instrument resolution". Ask the user which property needs measuring and whether units or acceptance evidence are missing. Not for inferring hidden runtime state (see observability) or selecting acceptance evidence (see verifiability).
+  Defines how a property is measured (units, boundaries, resolution) when asked "define queue-delay units", "choose counting boundaries", or "check instrument resolution". Ask the user: measurement procedure, runtime-state inference, or acceptance evidence? Not for hidden runtime state (see observability) or acceptance evidence (see verifiability).
 ---
 
 # Measurability
@@ -25,7 +25,11 @@ requirement's acceptance (`verifiability`).
 
 ## Workflow
 
-1. Clarify: Read existing queries, event producers, schemas, clock sources, and
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Do we need a measurement procedure, an inference about runtime state, or an
+   acceptance evidence plan?", then Ask the user that question and, if the answer
+   names a sibling in Use when / Don't use when, hand off to that skill.
+   Read existing queries, event producers, schemas, clock sources, and
    metric documentation before defining a new number. Identify the intended
    property and the decision a measurement must support.
    If the user asks for "better numbers" without a property or decision, then
@@ -102,10 +106,7 @@ Distinguish a recorded zero from a value below the instrument's resolution;
 the latter cannot establish absence of the measured phenomenon.
 Report numerator, denominator, raw samples, predeclared exclusions, and unresolved
 or censored observations where those are part of the chosen measure.
-Keep incomplete work visible; excluding it from a completed-pair duration is not
-evidence that it had zero delay.
 Separate instrument overhead or missing events from the property's actual value.
-A defined measure does not, by itself, diagnose why the measured value occurred.
 
 ## Done checklist
 

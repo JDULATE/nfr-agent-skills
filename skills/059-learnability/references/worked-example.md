@@ -10,6 +10,9 @@ The synthetic record fixture is fixed for this example:
 | --- | --- | --- |
 | item-slate | pending | self |
 | item-amber | completed | teammate-mint |
+| item-fern | pending | teammate-mint |
+| item-moss | completed | self |
+
 The task skill is combining status and owner conditions, then saving the filter.
 The candidate product exposes a cue explaining that both conditions must match.
 No lesson package or instructor intervention is part of this candidate.
@@ -21,6 +24,16 @@ No lesson package or instructor intervention is part of this candidate.
 | Probe | Select completed items owned by a named teammate | Different values; same condition-combination skill | item-amber; completed AND teammate-mint saved |
 | Assisted probe | Facilitator supplies the owner condition | Assistance retained | Result may be correct; independence unverified |
 
+Row oracle for each filter the learner might save:
+
+| Filter saved | Selected rows | Verdict |
+| --- | --- | --- |
+| Initial: pending AND self (correct) | item-slate | Pass |
+| Initial: pending only (wrong) | item-slate, item-fern | Fail: extra row item-fern |
+| Probe: completed AND teammate-mint (correct) | item-amber | Pass |
+| Probe: completed only (wrong) | item-amber, item-moss | Fail: extra row item-moss |
+| Probe: owner teammate-mint only (wrong) | item-amber, item-fern | Fail: extra row item-fern |
+
 ## Trial proposal
 
 Illustrative scope; confirm with the user/stakeholder:
@@ -30,7 +43,14 @@ Ask whether ordinary in-product help remains allowed during the probe.
 
 ## Failure and evidence boundary
 
-If the overlay preselects both predicates, the user has not demonstrated choosing
+Before and after for an overlay that preselects predicates (fictional attempts):
+
+| Version | Probe screen state | Learner action | Saved filter / rows | Credit |
+| --- | --- | --- | --- | --- |
+| Before | Overlay preselects completed AND teammate-mint | Selects Save | completed AND teammate-mint / item-amber | None: no choice made |
+| After | No preselection; cue explains both conditions must match | Picks completed, adds teammate-mint, saves | completed AND teammate-mint / item-amber | Unaided transfer |
+
+With the overlay preselecting both predicates, the user has not demonstrated choosing
 them. Remove the preselection from the probe, while preserving the same task demand.
 If the new probe adds an unfamiliar logical operator, it no longer isolates the
 original skill; mark that changed demand rather than declaring learning failure.

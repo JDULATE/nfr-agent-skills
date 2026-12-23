@@ -59,7 +59,14 @@ Remove the mapping: staging returns unmapped-assignee and cannot emit acceptance
 Remove the asset: staging returns unresolved-attachment and cannot emit acceptance.
 
 If final disposition fails after acceptance, report pending disposition rather
-than a fully completed handoff. Do not infer a receipt from a successful export.
+than a fully completed handoff:
+```text
+receipt = accepted
+ledger = team-moss staged-accepted; team-fern active (disposition pending)
+result = disposition-pending
+```
+Retry only the disposition step; no second acceptance is requested from team-moss.
+Do not infer a receipt from a successful export.
 
 ## Requirement example and limits
 

@@ -11,13 +11,13 @@ Propose: "For `{report_state}`, `{submission_view}` shall expose
 `{current_state_real_prerequisite_and_next_action}`, verified by `{guard_view_and_reader_key}`
 without changing `{submission_permission_or_effect}`."
 
-| Source state / event | View output | Available action and expected inference |
-| --- | --- | --- |
-| Draft, attachment absent | `Draft -- add an attachment to enable Submit` | Submit disabled; draft has not been submitted |
-| Draft, attachment present | `Draft -- ready to submit` | Submit enabled; enabling alone did not submit it |
-| Submit initiated, response pending | `Submitting -- waiting for confirmation` | Pending, not submitted; any further action follows the inspected contract |
-| Confirmed completion | `Submitted` | Completion evidenced; available actions reflect submitted state |
-| Failed submission, draft retained | `Submission failed; report remains a draft` | Retry only under the real retry policy; no success implied |
+| Source state / event | Original view (before) | View output (after) | Available action and expected inference |
+| --- | --- | --- | --- |
+| Draft, attachment absent | `Submit` disabled, no reason (fails: cause not inferable) | `Draft -- add an attachment to enable Submit` | Submit disabled; draft has not been submitted |
+| Draft, attachment present | `Submit` | `Draft -- ready to submit` | Submit enabled; enabling alone did not submit it |
+| Submit initiated, response pending | `Submitted` (fails: implies completion) | `Submitting -- waiting for confirmation` | Pending, not submitted; any further action follows the inspected contract |
+| Confirmed completion | `Submitted` | `Submitted` | Completion evidenced; available actions reflect submitted state |
+| Failed submission, draft retained | `Error` (fails: retained draft not shown) | `Submission failed; report remains a draft` | Retry only under the real retry policy; no success implied |
 
 Carry report identity and attachment/submission state through the view. A stale
 label for another report is not rescued by correct wording; check object context

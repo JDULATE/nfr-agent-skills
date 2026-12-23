@@ -14,8 +14,9 @@ Use this guide for the same executor and held setup, not independent reconstruct
 
 ```text
 for label in planned_run_labels:
-  restore_fixture_state(rows=invoice_fixture, next_id=40)
+  restore_fixture_state(rows=invoice_fixture, last_issued=40)
   start = inspect_run_state()
+  require start.last_issued == 40
   result = execute_invoice(quantity=3, unit_price=10)
   record(label, start, result)
 compare_required_fields(all_recorded_runs)

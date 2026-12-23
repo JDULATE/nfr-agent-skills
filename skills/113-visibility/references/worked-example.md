@@ -14,7 +14,7 @@ confirm with the user/stakeholder before using them as project criteria.
 | View clock | 200 ms on fixture-clock |
 | Source clock | same fixture-clock |
 | Freshness budget | 50 ms, illustrative example; confirm with the user/stakeholder |
-| Requested source | export-elm, team-fern, writing, 3 of 8 chunks committed, observed at 100 ms |
+| Requested source | export-elm, team-fern, revision fern, writing, 3 of 8 chunks committed, observed at 100 ms |
 | Unrelated source | export-birch, team-moss, completed, 8 of 8 chunks, observed at 190 ms |
 | Projection order | observation revision, increasing within each export |
 | Missing policy | unknown, never another export's row |
@@ -56,6 +56,7 @@ Show that observed state and time; do not claim the display caused more work to 
 
 For the missing probe, remove export-elm while keeping export-birch.
 Return export-elm unknown, with no progress counter; do not show completed.
+If the projection read itself fails, show could-not-read, distinct from unknown.
 
 For the estimate probe, keep the 5-of-8 source and add predicted finish=soon.
 Changing that prediction to later must not change the observed committed counter.
@@ -65,6 +66,8 @@ For the terminal probe, publish a newer bloom revision for export-elm: completed
 8 of 8 chunks, observed_at 195 ms. Then deliver the older leaf revision again.
 At view time 200 ms, retain bloom's completed projection across reloads.
 The declared order is fern before leaf before bloom; arrival order cannot revive leaf.
+At view time 300 ms, bloom still shows completed at 195 ms, without a stale marker,
+under the proposed terminal rule; confirm with the user/stakeholder.
 
 ## Requirement example and limits
 

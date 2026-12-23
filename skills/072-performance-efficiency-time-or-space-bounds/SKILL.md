@@ -1,7 +1,7 @@
 ---
 name: performance-efficiency-time-or-space-bounds
 description: >-
-  Sets fixed-load bounds when asked "set an export deadline", "cap operation memory", or "specify completion percentiles". Ask the user if absolute latency vs variation is unclear. Not for run-to-run variation (see predictability), resources per result (see efficiency-device-efficiency), or competing service classes (see quality-of-service).
+  Sets fixed-load latency and memory bounds when asked "set an export deadline", "cap operation memory", or "specify completion percentiles". Ask the user: absolute latency or variation? Not for run-to-run variation (see predictability), resources per result (see efficiency-device-efficiency), or competing service classes (see quality-of-service).
 ---
 # Performance/Efficiency/Time or Space Bounds
 
@@ -20,10 +20,16 @@ result and measurement envelope; distinguish resource per useful result
 - Route resource consumption ratios alone to `efficiency-device-efficiency`.
 - Route competing service-class treatment to `quality-of-service`; a single
   aggregate latency number cannot establish every class's contract.
+- Route variation or outlier spread around a central target to `predictability`; meeting
+  an absolute tail limit does not bound that variability.
 
 ## Workflow
 
-1. Clarify: Read the critical-path code, request/job boundaries, queries, queues,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is the tail complaint an absolute completion limit, variation/spread, or
+   resource cost per useful result?", then Ask the user that question and, if the
+   answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Read the critical-path code, request/job boundaries, queries, queues,
    cancellation and measurement docs before choosing a performance target.
    If start/end or required completion is unclear, then Ask the user; transport
    acceptance or a partial result must not silently replace business completion.
@@ -44,13 +50,12 @@ result and measurement envelope; distinguish resource per useful result
    Status: proposed timing trial, not a universal endpoint budget or measured result.
    ```
 
-   Ask at most three groups about operation/workload; timing/space boundaries
-   and outcome rules; and target, environment or constraints. Continue to a measured-path design.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about operation/workload; timing/space boundaries and outcome rules;
+   and target, environment or constraints), and stop for the user's reply only when a
+   decision goes beyond the smallest version. Continue to a measured-path design.
    If no criterion exists, then offer the illustrative elapsed-time trial and
    confirm with the user/stakeholder before accepting its percentile, budget or workload.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [operation-envelope practices](./references/design-patterns.md)
    when inspecting queues, dependency work, data access or space growth.

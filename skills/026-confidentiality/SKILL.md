@@ -19,10 +19,18 @@ distinguish permitted handling purpose/lifecycle (`privacy`), identity unlinkabi
 - Route broader personal-data collection and retention decisions to `privacy`.
 - Route non-reading action permission policy to `accessibility-access-control`;
   authorizing an operation does not automatically permit every response field.
+- Route a claim that specified observers cannot identify or link a subject to
+  `anonymity`; restricting readers does not make an authorized reader unable to
+  identify.
 
 ## Workflow
 
-1. Clarify: Read query/serializer code, field policies, caches, exports, error/log
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Is acceptance recipient disclosure permission, personal-data
+   purpose/lifecycle, or identity unlinkability?", then Ask the user that question
+   and, if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Read query/serializer code, field policies, caches, exports, error/log
    paths, and recipient docs before specifying a disclosure boundary.
    If recipient or field classification is unclear, then Ask the user rather
    than deriving permission from an existing payload or a successful login.
@@ -35,7 +43,8 @@ distinguish permitted handling purpose/lifecycle (`privacy`), identity unlinkabi
    Illustrative defaults; confirm with the user/stakeholder:
    Boundary: named protected fields and actual recipient/object scope under existing policy.
    Channels: normal responses, exports, previews, errors, logs, caches, and background delivery.
-   Trial gate: 0 protected-field disclosures to forbidden recipients in the agreed scenarios.
+   Trial gate: 0 protected-field disclosures to forbidden recipients in the agreed scenarios,
+   with each authorized recipient still receiving the fields it needs.
    Allowed controls: confirm permitted recipients still receive their approved field subset.
    State changes: account for scope/permission changes and cached or delayed output.
    Observation: recipient-visible payload/content, not only the source query or UI mask.
@@ -43,14 +52,13 @@ distinguish permitted handling purpose/lifecycle (`privacy`), identity unlinkabi
    Status: proposed scoped boundary; no purpose approval, anonymity, or compliance inferred.
    ```
 
-   Ask at most three groups about protected fields/recipients; copies, object
-   scope and policy changes; and utility, evidence or proposed acceptance cases.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about protected fields/recipients; copies, object scope and policy
+   changes; and utility, evidence or proposed acceptance cases), and stop for the user's
+   reply only when a decision goes beyond the smallest version.
    Continue to a payload/cache/path design without silently choosing unknown field policy.
    If no criterion exists, then offer the illustrative disclosure gate and confirm
    with the user/stakeholder before accepting its recipient/channel scope.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [disclosure-boundary practices](./references/design-patterns.md)
    when narrowing views, isolating cache entries, or filtering alternate output.

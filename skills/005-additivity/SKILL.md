@@ -1,7 +1,7 @@
 ---
 name: additivity
 description: >-
-  Checks summed gains when asked "compare combined savings", "avoid double-counting", or "measure each contribution". Ask the user if sums vs joined behavior is unclear. Not for assembly contracts (see composability) or admitting resources (see expandability).
+  Checks whether separate gains still add up when combined, when asked "compare combined savings", "avoid double-counting", or "measure each contribution". Ask the user if summed gains vs joined behavior is unclear. Not for assembly contracts (see composability) or admitting resources (see expandability).
 ---
 # Additivity
 
@@ -20,10 +20,17 @@ not this repository's additivity convention.
 - Route interface wiring without a contribution claim to `composability`.
 - Route extra deployment capacity to `expandability`; an added instance does not
   establish that its measured contribution combines as expected.
+- Route adding a separately accepted supporting capability to `augmentability`; it has
+  its own acceptance criteria rather than a combined-contribution rule.
 
 ## Workflow
 
-1. Clarify: Read the existing calculation code, metric definitions, experiment docs,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Must combined increments preserve separately measured contributions, or is
+   success adding a capability or assembling parts?", then Ask the user that
+   question and, if the answer names a sibling in Use when / Don't use when, hand
+   off to that skill.
+   Read the existing calculation code, metric definitions, experiment docs,
    and combination paths before defining an additive requirement.
    Identify what is combined and which outcome each increment claims to change.
    If the user has not defined an aggregation rule, then Ask the user whether
@@ -44,14 +51,13 @@ not this repository's additivity convention.
    Owner/open items: metric owner; unresolved aggregation or measurement noise stays open.
    ```
 
-   Ask no more than three grouped questions: which increments and outcome matter;
-   how shared contributions and order should count; and what tolerance and conditions
-   are acceptable. Continue with a comparison design while answers are pending.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (covering which increments and outcome matter; how shared
+   contributions and order should count; and what tolerance and conditions are
+   acceptable), and stop for the user's reply only when a decision goes beyond the
+   smallest version. Continue with a comparison design while answers are pending.
    If no numeric target is provided for a formal spec, then use the labeled proposal
    above and confirm with the user/stakeholder before accepting its tolerance.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [combination patterns](./references/design-patterns.md) when
    separating contribution accounting from shared state and overlap.

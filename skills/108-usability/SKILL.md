@@ -1,7 +1,7 @@
 ---
 name: usability
 description: >-
-  Checks task interaction when asked "observe checkout errors", "test unaided completion", or "measure recovery effort". Before routing ease complaints, Ask the user: task success/effort, learning, feelings, or appearance? Not for learning (see learnability), feelings after use (see likeability), or visual appeal (see attractiveness).
+  Evaluates how easily users complete tasks when asked "observe checkout errors", "test unaided completion", or "measure recovery effort". For ease complaints, Ask the user: task success/effort, learning, or feelings? Not for learning (see learnability), feelings after use (see likeability), or visual appeal (see attractiveness).
 ---
 # Usability
 
@@ -17,6 +17,8 @@ subjective response (`likeability`), and visual appeal (`attractiveness`).
 - Apply when users cannot achieve a goal, select the wrong object, lose work,
   or need avoidable intervention to finish an interaction.
 - Route improvement of novice acquisition specifically to `learnability`.
+- Route how users feel after the interaction to `likeability`, and static visual
+  appeal to `attractiveness`; keep task outcomes here.
 - Route visual recognition obstacles to `legibility` and interaction barriers
   for specified audiences to `accessibility-access-control` as appropriate.
 - Route failed backend business rules to `correctness`; include them as task
@@ -24,7 +26,12 @@ subjective response (`likeability`), and visual appeal (`attractiveness`).
 
 ## Workflow
 
-1. Clarify: Inspect task-flow code, forms, state persistence, error paths, docs,
+1. Clarify: Confirm this is the right skill before reading further: if the request
+   does not settle "Is acceptance current task completion, ability learned through
+   use, or subjective response after interaction?", then Ask the user that question
+   and, if the answer names a sibling in Use when / Don't use when, hand off to that
+   skill.
+   Inspect task-flow code, forms, state persistence, error paths, docs,
    and existing user/task evidence before proposing an interaction change.
    If the stated goal is merely a button click, then identify the actual result
    the user needs and inspect how the system establishes that result.
@@ -37,7 +44,9 @@ subjective response (`likeability`), and visual appeal (`attractiveness`).
    Illustrative defaults; confirm with the user/stakeholder:
    Audience/context: intended users, documented device/context, requested workflow.
    Success: authoritative task result for the correct object, not a completion animation.
-   Trial: 0 unrecovered critical task errors across the agreed synthetic scenarios.
+   Trial: 0 unrecovered critical task errors across the agreed synthetic scenarios,
+   with each scenario's task completed by the participant without outside help.
+   Critical error: a final effect on the wrong object, or loss of valid user work.
    Effort: record elapsed task time, backtracking, corrections, and help separately.
    Assistance: existing documented aids; facilitator rescue is an assisted outcome.
    Recovery: preserve valid work after a correctable input error, subject to task rules.
@@ -46,14 +55,13 @@ subjective response (`likeability`), and visual appeal (`attractiveness`).
    Status: proposed scenario criteria; audience observations are not yet available.
    ```
 
-   Ask at most three groups about users/goals/context; success, mistakes and
+   Ask at most three questions, one each on users/goals/context; success, mistakes and
    consequences; and support, effort or recovery constraints. Continue to a
    reversible interaction design grounded in observed blockers.
    If no numeric target exists, then use the illustrative error trial and confirm
    with the user/stakeholder before accepting its scenario scope or criterion.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   State every assumption and proposed default to the user before building; stop for
+   the user's reply only when a decision goes beyond the smallest version.
 
 3. Design/Implement: Read [task-outcome practices](./references/design-patterns.md)
    when reducing selection errors, preserving work, or exposing correction paths.

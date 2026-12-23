@@ -23,7 +23,11 @@ general outcome variation (`predictability`), and ordinary timing targets
 
 ## Workflow
 
-1. Clarify: Read feedback/control code, scheduling and measurement windows,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is the issue control drift/flapping, general outcome variation, or qualifying
+   operational failures?", then Ask the user that question and, if the answer names
+   a sibling in Use when / Don't use when, hand off to that skill.
+   Read feedback/control code, scheduling and measurement windows,
    configuration docs, time-series evidence, and operating-envelope assumptions first.
    If the apparent drift coincides with changed demand or environment, then
    separate that response from unexplained behavior under held conditions.
@@ -43,14 +47,13 @@ general outcome variation (`predictability`), and ordinary timing targets
    Unknowns: settling/bands and acceptable response delay remain stakeholder choices.
    ```
 
-   Ask at most three groups about the drifting/flapping variable and inputs;
-   envelope/settling/allowed change; and response obligations or proposed criteria.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (about the drifting/flapping variable and inputs;
+   envelope/settling/allowed change; and response obligations or proposed criteria), and
+   stop for the user's reply only when a decision goes beyond the smallest version.
    Continue to a bounded control/measurement design with unknown limits visible.
    If no target exists, then propose the illustrative held-input trial and confirm
    with the user/stakeholder before adopting its duration or no-reversal criterion.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [drift-and-oscillation practices](./references/design-patterns.md)
    when choosing transition bands, dwell, measurement alignment, or feedback checks.

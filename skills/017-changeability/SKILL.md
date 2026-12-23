@@ -22,7 +22,11 @@ continuing maintenance effort (`maintainability`).
 
 ## Workflow
 
-1. Clarify: Inspect change records, implementation/release code, approval docs,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is one request's lifecycle blocked, have priorities changed, or is
+   implementation impact the issue?", then Ask the user that question and, if the
+   answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Inspect change records, implementation/release code, approval docs,
    rollout configuration, and use evidence before specifying lifecycle progress.
    If adoption is undefined, then Ask the user whether completion means deployed,
    enabled, actually used, or another observable endpoint for the intended audience.
@@ -35,22 +39,23 @@ continuing maintenance effort (`maintainability`).
    Illustrative request record; confirm with the user/stakeholder:
    Identity: named request linked to decision, delivered artifact, and audience.
    Path: requested, decided, implemented, deployed, enabled, adoption evidenced.
-   Example handoff bound: owner accepts or records a blocker within 1 working day.
+   Example handoff bound: owner accepts or records a blocker within 1 working day;
+   a recorded blocker restarts the clock only with a named unblock action and owner.
    Clock: ready-for-handoff event and stakeholder working calendar.
    Gates: existing decision authority and release conditions still apply.
-   Adoption: named audience performs the changed journey in a controlled check.
+   Adoption: named audience performs the changed journey in a controlled check; real
+   uptake needs production use evidence, which a fixture cannot supply.
    Evidence: transition records, receiver, blockers, artifact identity, use outcome.
    Open items: actual path, calendar, timing, and authority to accept the change.
    ```
 
-   Ask up to three questions: request and blocker; owners and decision gates;
-   and what adoption, timing, or proposed states need revision. Begin handoff
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (covering request and blocker; owners and decision gates; and what
+   adoption, timing, or proposed states need revision), and stop for the user's reply
+   only when a decision goes beyond the smallest version. Begin handoff
    diagnosis with missing decisions visibly pending.
    If a deadline is absent, then offer the illustrative handoff bound and
    confirm with the user/stakeholder; do not present it as a universal approval SLA.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [handoff patterns](./references/design-patterns.md) when
    separating state evidence, receiving responsibility, and adoption checks.
@@ -58,6 +63,10 @@ continuing maintenance effort (`maintainability`).
    ready evidence; a sent notification cannot establish an accepted handoff.
    If deployment occurred without audience use, then inspect enablement and
    adoption conditions separately instead of closing the request as delivered-to-use.
+   In the repository, confirm the deployed artifact contains the approved change
+   (release tag or commit), find the flag, rollout, or audience setting that keeps it
+   from the intended users, and prepare that change for its owner's approval;
+   do not enable it yourself without that approval.
    Build the smallest version that meets the request; list larger extensions as offers
    and add them only with the user's yes.
 

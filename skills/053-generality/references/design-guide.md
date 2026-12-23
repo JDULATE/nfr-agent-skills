@@ -15,6 +15,10 @@ Illustrative pseudocode for finite numeric values in matching units.
 
 ```text
 contains(rule, record):
+    if not valid_rule(rule):          # numeric bounds, lower < upper, declared unit
+        return UnsupportedFamily
+    if rule.field not in record:
+        return UnsupportedFamily
     value = record[rule.field]
     if not finite_numeric(value):
         return UnsupportedFamily

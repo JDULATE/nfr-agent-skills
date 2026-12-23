@@ -20,10 +20,18 @@ result (`enhanceability`) and a general plug-in contract (`extensibility`).
 - Route changes solely to the original function's output quality to `enhanceability`.
 - Route implementing a named new function inside core source to `extendability`
   when preserving a separately accepted supporting role is not the question.
+- Route behavior attached through an existing extension contract with the core unchanged
+  to `extensibility` when hook adequacy, not a separately accepted role, is the
+  question.
 
 ## Workflow
 
-1. Clarify: Inspect the original code path, user-flow docs, side-effect boundaries,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Is the addition a separately accepted supporting capability, refinement of the
+   original result, or an existing-hook implementation?", then Ask the user that
+   question and, if the answer names a sibling in Use when / Don't use when, hand
+   off to that skill.
+   Inspect the original code path, user-flow docs, side-effect boundaries,
    and ownership of the proposed helper before defining what it may add.
    Identify a complete original journey and the helper's separately observable result.
    If those results cannot be separated, then Ask the user whether this is an
@@ -44,13 +52,12 @@ result (`enhanceability`) and a general plug-in contract (`extensibility`).
    Open choices: recipient/data scope, who may accept helper output, and ownership.
    ```
 
-   Ask up to three groups: helper result; original-role and dependency constraints;
-   and allowed data, adoption effects, and timing. Proceed to attachment design.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (covering helper result; original-role and dependency constraints;
+   and allowed data, adoption effects, and timing), and stop for the user's reply only
+   when a decision goes beyond the smallest version. Proceed to attachment design.
    If a preservation target is absent, then confirm the illustrative bound above
    with the user/stakeholder before adoption; leave unresolved permissions unimplemented.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Use [attachment patterns](./references/design-patterns.md) when
    choosing separate presentation, a read-only projection, or explicit adoption.

@@ -41,10 +41,10 @@ start inventory: {cedar:5}
 run import({maple:3}):
   result = Imported(maple)
   inventory = {cedar:5,maple:3}
-  role context ends
+  role context ends (import ctx discarded)
 
 run audit(expected={cedar:5,maple:4}):
-  context = read-only
+  context = new RoleContext(audit, can_write=false)
   report = [{key:maple, expected:4, actual:3}]
   inventory = {cedar:5,maple:3}
 ```
@@ -66,6 +66,8 @@ Import is accepted by its upsert result and preserved cedar value.
 Audit is accepted by the maple discrepancy and unchanged inventory.
 The same output file format or shared helper would not establish those distinct
 outcomes by itself.
+If audit were provided by a separate stock-checker tool, the claim is bounded to
+two products, and inventory-tool alone is not versatile for audit.
 
 ## Limits
 

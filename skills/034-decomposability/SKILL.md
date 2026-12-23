@@ -1,7 +1,7 @@
 ---
 name: decomposability
 description: >-
-  Separates responsibilities when asked "extract billing from rendering", "give this part its own state", or "run the validator alone". Ask the user if splitting duties vs organizing imports is unclear. Not for dependency layout alone (see structuredness) or joining components (see composability).
+  Separates responsibilities into independently usable parts when asked "extract billing from rendering", "give this part its own state", or "run the validator alone". Ask the user if splitting duties, organizing imports, or joining parts is unclear. Not for dependency layout alone (see structuredness) or joining components (see composability).
 ---
 
 # Decomposability
@@ -26,7 +26,11 @@ and preservation of behavior when parts are assembled (`composability`).
 
 ## Workflow
 
-1. Clarify: Read candidate modules, shared state, constructors, callers,
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Are we making responsibilities independently separable, organizing dependency
+   layers, or joining components?", then Ask the user that question and, if the
+   answer names a sibling in Use when / Don't use when, hand off to that skill.
+   Read candidate modules, shared state, constructors, callers,
    transaction boundaries, and responsibility docs before proposing a split.
    Identify the task each proposed part must perform independently.
    If the requested split has no responsibility or state boundary, then Ask the
@@ -37,11 +41,10 @@ and preservation of behavior when parts are assembled (`composability`).
    If no target is provided, then propose a labeled illustrative default:
    each named part runs its declared task through boundary data without reaching
    into another part's private state; confirm with the user/stakeholder.
-   Ask at most three questions about responsibilities, state/coordination,
-   and preserved whole behavior before extracting code.
    State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
+   three questions, about responsibilities, state/coordination, and preserved
+   whole behavior, and stop for the user's reply only when a decision goes beyond
+   the smallest version.
 
 3. Design/Implement: Read [split decisions](./references/design-guide.md)
    when selecting responsibility cuts and removing hidden dependencies.
@@ -78,8 +81,9 @@ budget exists; confirm with the user/stakeholder before accepting the split.
 
 - Cut by responsibility and state ownership, not by equal file sizes; a balanced
   file split can leave both halves dependent on the same hidden mutable object.
-- Pass the information a responsibility needs through its boundary rather than
-  handing it the original object's entire private state.
+- Pass only the fields a responsibility consumes in its boundary value; handing it
+  the whole original object lets it keep reading private state and silently
+  restores the coupling.
 - Keep an invariant with its actual state owner unless the proposed split supplies
   the coordination needed to preserve it; a new process boundary is not that evidence.
 - Challenge a split whose isolated fixture reconstructs the neighbor's internals;

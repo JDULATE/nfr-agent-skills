@@ -64,6 +64,12 @@ Setup must report a missing semantic input rather than fall back to a private de
 If Bramble receives only a file containing total=4, that is a transferred answer,
 not evidence of reconstructed computation.
 
+## Mounted-workspace probe
+
+Bramble runs on another host with Aster's workspace mounted; the procedure reads
+include_adjustments from Aster's profile and returns 4. Classify the attempt as
+not independent and keep it in the attempt record.
+
 ## Requirement example and limits
 
 The ledger handoff shall let an independent executor compute the exact declared

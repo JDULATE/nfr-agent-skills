@@ -12,7 +12,7 @@ confirm with the user/stakeholder before adopting them.
 | Existing export capability | emit a structured object behind a remote retrieval token |
 | Existing output | RemoteArtifact(cedar), containing the source rows |
 | Receiver | fixture line importer, network unavailable |
-| Required local format | header sku|units; each following line has sku then integer units |
+| Required local format | header `sku\|units`; each following line has sku then integer units |
 | Separator/line contract | pipe separator, newline terminator, no escaping supported |
 | Accepted source domain | nonempty sku without pipe/newline; units are nonnegative integers |
 | Manual workarounds | no re-entry; receiver replacement not accepted |
@@ -54,6 +54,14 @@ manual re-entry: none
 
 The named task now has a compatible artifact path and preserved field meaning.
 This is not evidence of real-world adoption or reconciliation success.
+
+## Option comparison
+
+Compare both candidates against the same filled task record.
+Option A, RemoteArtifact(cedar): receiver returns LocalArtifactRequired,
+staged_rows=[]; it does not fit.
+Option B, the local line adapter: staged_rows equals the source rows; it fits
+this receiver only.
 
 ## Failing value and separator controls
 

@@ -20,10 +20,16 @@ and greater deployment capacity (`expandability`).
 - Route an addition that already fits a supported hook to `extensibility`.
 - Route a better result for the same accepted operation to `enhanceability`, and
   broad ongoing repair effort without a new capability to `maintainability`.
+- Route adding resources or units to an installation through planned capacity additions
+  to `expandability`; more capacity is not a new capability.
 
 ## Workflow
 
-1. Clarify: Inspect the core code, public-interface docs, dispatch paths, existing
+1. Clarify: Confirm this is the right skill first: if the request does not settle
+   "Does an existing hook already admit the behavior, or must the core/interface
+   first change?", then Ask the user that question and, if the answer names a
+   sibling in Use when / Don't use when, hand off to that skill.
+   Inspect the core code, public-interface docs, dispatch paths, existing
    hooks, dependency ownership, and consumer tests before prescribing an addition.
    Identify the requested new result and the owner modules that currently prevent it.
    If a documented extension contract already supports the request, then route
@@ -44,13 +50,12 @@ and greater deployment capacity (`expandability`).
    Open items: actual owner boundaries, accepted scope limit, and consumer coordination.
    ```
 
-   Ask at most three groups of questions: what new behavior is required; which old
-   callers or meanings must remain; and which modules or interface changes are permitted.
+   State every assumption and proposed default to the user before building; ask at most
+   three questions (covering what new behavior is required; which old callers or
+   meanings must remain; and which modules or interface changes are permitted), and stop
+   for the user's reply only when a decision goes beyond the smallest version.
    If a numeric change-scope limit is missing, then offer the labeled module-count
    example above and confirm with the user/stakeholder; do not optimize that count by concealment.
-   State every assumption and proposed default to the user before building; ask at most
-   three questions, and stop for the user's reply only when a decision goes beyond the
-   smallest version.
 
 3. Design/Implement: Read [core-addition patterns](./references/design-patterns.md)
    when choosing dispatch ownership; use the receipt example's owner/interface ledger
