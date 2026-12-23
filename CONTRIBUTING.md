@@ -67,6 +67,11 @@ pass does not replace manual review of the authoring contract.
   `skills/015-availability/SKILL.md`. Use the unprefixed slug in frontmatter `name`.
 - Follow Clarify, Specify, Design/Implement, Verify, Report in that order. Put
   an imperative instruction and an explicit conditional decision in every step.
+- Open the Clarify step with the sibling-boundary guard: quote the skill's
+  `routing_question` from its eval file and tell the agent to Ask the user that
+  question, then hand off to the sibling the answer names. Agent hosts load a skill
+  from its description and have no separate "ask" choice, so a vague request reaches
+  the skill itself. `tests/test_routing_guard.py` enforces this.
 - Include 2-3 measurable specification patterns. Let content determine item counts:
   use 4-6 NFR-specific rules, 6-10 objective done checks, and 3-6 concrete
   failure modes. Do not impose a fixed shape across skills or add filler to reach
@@ -193,6 +198,18 @@ python scripts/score_routing.py path/to/results.json --key path/to/key.json
 Replace those paths with the intended results and matching key. Missing answers
 count as misses against that key; held-out and remaining accuracy are separate.
 Preserve frozen prompts, keys, and held-out cases unless the user authorizes a change.
+
+Rebuild the index after changing any description: `build_index.py` also writes
+the selector's bundled catalogue, `skills/000-nfr-selector/references/catalog.md`,
+and CI fails if either generated file is stale.
+
+Install skills into an agent's skills directory with the Agent Skills layout,
+where each folder is named exactly like its frontmatter `name`:
+
+```sh
+python scripts/install_skills.py --dest path/to/.agents/skills
+python scripts/install_skills.py --dest path/to/.agents/skills --only 0,15,75 --dry-run
+```
 
 Preview scaffolding or rebuild the index only when the task calls for it:
 
